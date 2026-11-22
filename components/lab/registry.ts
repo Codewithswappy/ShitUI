@@ -1,6 +1,8 @@
 import React from 'react';
+import AIMessageFeedbackDemo from './drafts/ai-message-feedback';
 import SplitFaqDemo from './drafts/SplitFaq';
 import ChatOnboardingDemo from './drafts/ChatOnboarding';
+import InviteFieldDemo from './drafts/inviteField';
 
 export interface LabDraft {
   id: string;
@@ -12,6 +14,24 @@ export interface LabDraft {
 }
 
 export const LAB_DRAFTS: LabDraft[] = [
+  {
+    id: 'invite-field',
+    name: 'Invite Field & Avatar Stack',
+    category: 'inputs',
+    description:
+      'Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack.',
+    component: InviteFieldDemo,
+    tags: ['motion', 'avatar-stack', 'invite', 'spring', 'swiftui', 'micro-interactions', 'accessible'],
+  },
+  {
+    id: 'ai-message-feedback',
+    name: 'AI Message Feedback',
+    category: 'chat',
+    description:
+      'Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.',
+    component: AIMessageFeedbackDemo,
+    tags: ['ai', 'chat', 'feedback', 'actions', 'versioning', 'equalizer', 'micro-interactions'],
+  },
   {
     id: 'chat-onboarding',
     name: 'Chat Onboarding',

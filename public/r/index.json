@@ -1,6 +1,7 @@
 {
   "name": "@shitui",
   "components": [
+    "ai-message-feedback",
     "animated-tab",
     "book-3d",
     "chat-onboarding",

@@ -40,9 +40,11 @@ const SPECIAL_KEBAB: Record<string, string> = {
   PremiumButton: 'premium-button',
   RetroPixelButton: 'retro-pixel-button',
   SplitFaq: 'split-faq',
+  AiMessageFeedback: 'ai-message-feedback',
 };
 
 const COMPONENT_TITLES: Record<string, string> = {
+  'ai-message-feedback': 'AI Message Feedback',
   'split-faq': 'Split FAQ',
   'book-3d': 'Book 3D',
   'animated-tab': 'Animated Tab',
@@ -64,6 +66,7 @@ const COMPONENT_TITLES: Record<string, string> = {
 };
 
 const COMPONENT_DESCRIPTIONS: Record<string, string> = {
+  'ai-message-feedback': 'Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.',
   'animated-tab': 'A set of animated navigation tabs with smooth sliding pill highlight.',
   'book-3d': 'An interactive 3D book component with realistic hover perspective tilt.',
   'dynamic-island-nav': 'An iOS-inspired adaptive Dynamic Island navigation bar with fluid physics.',

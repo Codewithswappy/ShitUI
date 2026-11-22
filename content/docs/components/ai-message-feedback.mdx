@@ -1,0 +1,154 @@
+---
+title: AI Message Feedback
+category: Components
+badge: New
+description: Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { AiMessageFeedbackDemo } from '@/components/demos/ai-message-feedback-demo';
+
+<Preview component="ai-message-feedback" cliCommand="npx shadcn@latest add @shitui/ai-message-feedback">
+  <AiMessageFeedbackDemo />
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { AIMessageFeedback } from '@/components/shitui/AiMessageFeedback';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Render the action bar below your AI message response.',
+      code: `export default function AssistantMessage({ message, onRegenerate }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm leading-relaxed">{message.text}</p>
+      
+      <AIMessageFeedback
+        content={message.text}
+        versions={message.versions?.length || 1}
+        currentVersion={0}
+        onRegenerate={onRegenerate}
+        onFeedback={(feedback) => {
+          // Captures user reaction: { type: 'up' } or { type: 'down', reasons: [...], comment: '...' }
+          console.log('User feedback:', feedback);
+        }}
+      />
+    </div>
+  );
+}`,
+    },
+    {
+      title: 'Custom Feedback Reasons',
+      description: 'Customize the chips shown when thumbs down is selected.',
+      code: `const customReasons = [
+  'Factually incorrect',
+  'Code does not compile',
+  'Repetitive answer',
+  'Off-topic',
+  'Other',
+];
+
+<AIMessageFeedback
+  content="Hello world response"
+  reasons={customReasons}
+  onFeedback={(data) => sendTelemetry(data)}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Particle Burst Kinetics',
+      description: 'Playful floating heart particle burst with physics sway and opacity fades on thumbs up.',
+    },
+    {
+      title: 'Morphing Copy Button',
+      description: 'Smooth morphing pill transition from "Copy" to "Copied!" with icon feedback.',
+    },
+    {
+      title: 'Interactive Audio Equalizer',
+      description: 'Real-time animated wave equalizer simulation during text-to-speech audio playback.',
+    },
+    {
+      title: 'Response Version Pagination',
+      description: 'Pagination controls to cycle through previous response regenerations seamlessly.',
+    },
+    {
+      title: 'Tailwind CSS Native & Fully Accessible',
+      description: 'Touch-aware tooltips that avoid sticking on mobile devices, ARIA live region announcements, and keyboard navigable controls.',
+    },
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'content',
+      type: 'string',
+      default: "''",
+      description: 'The response text content used for clipboard copying and text-to-speech reading.',
+    },
+    {
+      name: 'versions',
+      type: 'string[] | number',
+      default: '1',
+      description: 'Total number of generated variations or array of response strings.',
+    },
+    {
+      name: 'currentVersion',
+      type: 'number',
+      default: '0',
+      description: 'Currently selected 0-based version index in the response pagination.',
+    },
+    {
+      name: 'onVersionChange',
+      type: '(index: number) => void',
+      default: 'undefined',
+      description: 'Callback fired when the user steps through response versions using the chevron arrows.',
+    },
+    {
+      name: 'onRegenerate',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Callback fired when clicking the regenerate prompt button.',
+    },
+    {
+      name: 'isRegenerating',
+      type: 'boolean',
+      default: 'false',
+      description: 'Whether a response is currently regenerating (spins the refresh icon).',
+    },
+    {
+      name: 'onFeedback',
+      type: '(data: FeedbackData | null) => void',
+      default: 'undefined',
+      description: 'Callback fired when a positive or negative vote with optional reason tags and comment is submitted.',
+    },
+    {
+      name: 'reasons',
+      type: 'string[]',
+      default: "['Not accurate', 'Too long', \"Didn't follow instructions\", 'Other']",
+      description: 'Custom tag options displayed in the negative feedback expansion popover.',
+    },
+    {
+      name: 'showSpeak',
+      type: 'boolean',
+      default: 'true',
+      description: 'Whether to show the read aloud audio speaker button with animated equalizer.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional additional Tailwind CSS class names for the outer container.',
+    },
+  ]}
+/>

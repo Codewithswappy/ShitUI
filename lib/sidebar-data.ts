@@ -20,6 +20,11 @@ export const sidebarData = [
     "title": "Components",
     "items": [
       {
+        "title": "AI Message Feedback",
+        "href": "/docs/components/ai-message-feedback",
+        "badge": "New"
+      },
+      {
         "title": "Animated Tab",
         "href": "/docs/components/animated-tab"
       },

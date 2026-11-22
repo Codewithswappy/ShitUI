@@ -42,6 +42,21 @@ export function getSortedShowcaseItems(category: string = 'all'): ShowcaseCompon
 
 export const SHOWCASE_REGISTRY: ShowcaseComponent[] = [
   {
+    id: 'chat-onboarding',
+    name: 'Chat Onboarding',
+    order: 1,
+    category: 'components',
+    tag: 'Blocks',
+    slug: 'components/chat-onboarding',
+    showOnHome: false,
+    preview: {
+      poster: '',
+      video: '',
+      width: 1200,
+      height: 900,
+    },
+  },
+  {
     id: 'split-faq',
     name: 'Split FAQ',
     order: 2,

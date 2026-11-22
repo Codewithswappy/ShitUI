@@ -2,8 +2,40 @@
 
 import * as React from 'react';
 import { useSearchContext } from './search-context';
-import { SearchModal } from './SearchModal';
+import { SearchModal, type SearchItem } from './SearchModal';
 import { ALL_SHOWCASE_ITEMS } from './CuratedGallery';
+import { sidebarData } from '@/lib/sidebar-data';
+
+// Merge showcase items and any sidebar components so all doc pages and components are always searchable
+const ALL_SEARCH_ITEMS: SearchItem[] = (() => {
+  const seenSlugs = new Set<string>();
+  const results: SearchItem[] = [];
+
+  // 1. Add showcase items first
+  for (const item of ALL_SHOWCASE_ITEMS) {
+    seenSlugs.add(item.slug.toLowerCase());
+    results.push(item);
+  }
+
+  // 2. Add any additional components or doc pages from sidebar
+  for (const group of sidebarData) {
+    for (const item of group.items) {
+      const slug = item.href.replace(/^\/docs\//, '');
+      if (!seenSlugs.has(slug.toLowerCase())) {
+        seenSlugs.add(slug.toLowerCase());
+        results.push({
+          id: slug.replace(/\//g, '-'),
+          name: item.title,
+          category: group.title.toLowerCase(),
+          tag: (item as any).badge || group.title,
+          slug: slug,
+        });
+      }
+    }
+  }
+
+  return results;
+})();
 
 export function CommandPaletteModal() {
   const { openSearch, setOpenSearch } = useSearchContext();
@@ -26,7 +58,7 @@ export function CommandPaletteModal() {
     <SearchModal
       isOpen={openSearch}
       onClose={() => setOpenSearch(false)}
-      items={ALL_SHOWCASE_ITEMS}
+      items={ALL_SEARCH_ITEMS}
     />
   );
 }

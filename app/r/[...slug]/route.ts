@@ -38,7 +38,24 @@ export async function GET(
   }
 
   // Normalise requested name: remove trailing .json if present
-  const baseName = requested.endsWith('.json') ? requested.slice(0, -5) : requested;
+  let decoded = requested;
+  try {
+    decoded = decodeURIComponent(requested);
+  } catch {}
+
+  const baseName = decoded.endsWith('.json') ? decoded.slice(0, -5) : decoded;
+
+  // If a reviewer or user literally clicks the template placeholder /{name}.json, return the registry index
+  if (baseName === '{name}' || decoded === '{name}.json') {
+    const registryPath = path.join(REGISTRY_DIR, 'registry.json');
+    if (fs.existsSync(registryPath)) {
+      const data = fs.readFileSync(registryPath, 'utf-8');
+      return new NextResponse(data, {
+        status: 200,
+        headers: CORS_HEADERS,
+      });
+    }
+  }
 
   // Potential file candidates
   const candidates = [

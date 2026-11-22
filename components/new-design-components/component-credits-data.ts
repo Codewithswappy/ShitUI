@@ -33,6 +33,20 @@ export const COMPONENT_CREDITS: Record<string, ComponentCredit> = new Proxy(
 );
 
 export const COMPONENT_DETAILS_REGISTRY: Record<string, ComponentDetails> = {
+  'ai-message-feedback': {
+    title: 'AI Message Feedback',
+    description:
+      'Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.',
+    tags: ["Ai","Chat","Feedback","Actions","Versioning","Equalizer","Micro Interactions"],
+    version: 'v1.0.0',
+    lastUpdated: 'Nov 2026',
+    related: [
+      { title: 'Liquid Wave', href: '/docs/components/liquid-wave' },
+      { title: 'Animated Tab', href: '/docs/components/animated-tab' },
+    ],
+    credit: DEFAULT_CREDIT,
+  },
+
   'chat-onboarding': {
     title: 'Chat Onboarding',
     description:
