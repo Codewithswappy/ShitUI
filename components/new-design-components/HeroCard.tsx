@@ -43,6 +43,7 @@ export function HeroCard({ onSurpriseMe, componentCount = 30 }: HeroCardProps) {
           {/* View Components solid primary button */}
           <Link
             href="/docs/components/animated-tab"
+            prefetch={false}
             className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground shadow-pill-glow transition-all hover:opacity-95 active:scale-98 md:px-6 md:py-2.5 md:text-sm"
           >
            

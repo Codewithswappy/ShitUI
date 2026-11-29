@@ -43,6 +43,11 @@ export const sidebarData = [
         "badge": "New"
       },
       {
+        "title": "Invite Field & Avatar Stack",
+        "href": "/docs/components/invite-field",
+        "badge": "New"
+      },
+      {
         "title": "Liquid Button",
         "href": "/docs/components/liquid-button"
       },

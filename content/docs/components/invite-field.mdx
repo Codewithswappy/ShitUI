@@ -1,0 +1,130 @@
+---
+title: Invite Field & Avatar Stack
+category: Components
+badge: New
+description: Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { InviteField } from '@/components/shitui/InviteField';
+
+<Preview component="invite-field" cliCommand="npx shadcn@latest add @shitui/invite-field">
+  <div className="w-full flex items-center justify-center py-6 sm:py-10">
+    <InviteField />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { InviteField } from '@/components/shitui/InviteField';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Render the fluid invite field and avatar stack with default mock members or handle submissions.',
+      code: `export default function TeamSection() {
+  return (
+    <InviteField
+      onInvite={async (email, role) => {
+        console.log('Inviting:', email, 'as', role);
+        // await api.teams.invite({ email, role });
+      }}
+    />
+  );
+}`,
+    },
+    {
+      title: 'Custom Roles & Initial Members',
+      description: 'Pass predefined team members and customize available role choices.',
+      code: `const team = [
+  { id: '1', name: 'Elena Rostova', email: 'elena@vogue.fr', role: 'Admin' },
+  { id: '2', name: 'Marcus Vance', email: 'marcus@infra.dev', role: 'Member' },
+];
+
+<InviteField
+  members={team}
+  roles={['Admin', 'Member', 'Viewer']}
+  defaultRole="Member"
+  maxVisible={4}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Physics-Based Avatar Launch',
+      description: 'Upon sending, the entered email vaporizes character by character and glides smoothly across to physically join the avatar stack.',
+    },
+    {
+      title: 'Compact Overflow Members Card',
+      description: 'Hovering over the +N count pill seamlessly expands a dense, beautiful popover list of additional team members with outside-click dismissal.',
+    },
+    {
+      title: 'Adaptive Role Selector',
+      description: 'Inline role dropdown selector seamlessly floats below the input field during typing.',
+    },
+    {
+      title: 'Critically Damped Spring Physics',
+      description: 'Engineered with 0% layout distortion or jumping during open and close transitions.',
+    },
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'members',
+      type: 'TeamMember[]',
+      default: 'DEFAULT_MEMBERS',
+      description: 'Initial array of team members rendered in the overlapping avatar stack.',
+    },
+    {
+      name: 'onInvite',
+      type: '(email: string, role: MemberRole) => Promise<boolean | void> | boolean | void',
+      default: 'undefined',
+      description: 'Async or sync callback fired upon invitation submission. Return false to indicate rejection.',
+    },
+    {
+      name: 'maxVisible',
+      type: 'number',
+      default: '4',
+      description: 'Maximum number of avatar circles to show before collapsing remaining members into the +N counter.',
+    },
+    {
+      name: 'roles',
+      type: 'MemberRole[]',
+      default: "['Member', 'Admin', 'Viewer']",
+      description: 'Allowed permission roles selectable in the dropdown.',
+    },
+    {
+      name: 'defaultRole',
+      type: 'MemberRole',
+      default: "'Member'",
+      description: 'Initially selected role when the invite input opens.',
+    },
+    {
+      name: 'labels',
+      type: 'InviteFieldLabels',
+      default: '{}',
+      description: 'Custom labels for trigger button, placeholder, send button, and overflow counter.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Disables user interaction and opening.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Additional Tailwind CSS classes applied to the root element.',
+    },
+  ]}
+/>

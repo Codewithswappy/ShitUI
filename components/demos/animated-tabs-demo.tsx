@@ -19,4 +19,5 @@ export function AnimatedTabsDemo() {
   );
 }
 
+export const AnimatedTabDemo = AnimatedTabsDemo;
 export default AnimatedTabsDemo;

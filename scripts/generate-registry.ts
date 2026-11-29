@@ -41,9 +41,11 @@ const SPECIAL_KEBAB: Record<string, string> = {
   RetroPixelButton: 'retro-pixel-button',
   SplitFaq: 'split-faq',
   AiMessageFeedback: 'ai-message-feedback',
+  InviteField: 'invite-field',
 };
 
 const COMPONENT_TITLES: Record<string, string> = {
+  'invite-field': 'Invite Field & Avatar Stack',
   'ai-message-feedback': 'AI Message Feedback',
   'split-faq': 'Split FAQ',
   'book-3d': 'Book 3D',
@@ -66,6 +68,8 @@ const COMPONENT_TITLES: Record<string, string> = {
 };
 
 const COMPONENT_DESCRIPTIONS: Record<string, string> = {
+  'invite-field':
+    'Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack.',
   'ai-message-feedback': 'Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.',
   'animated-tab': 'A set of animated navigation tabs with smooth sliding pill highlight.',
   'book-3d': 'An interactive 3D book component with realistic hover perspective tilt.',

@@ -33,6 +33,20 @@ export const COMPONENT_CREDITS: Record<string, ComponentCredit> = new Proxy(
 );
 
 export const COMPONENT_DETAILS_REGISTRY: Record<string, ComponentDetails> = {
+  'invite-field': {
+    title: 'Invite Field & Avatar Stack',
+    description:
+      'Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack.',
+    tags: ["Motion","Avatar Stack","Invite","Spring","Swiftui","Micro Interactions","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Nov 2026',
+    related: [
+      { title: 'Liquid Wave', href: '/docs/components/liquid-wave' },
+      { title: 'Animated Tab', href: '/docs/components/animated-tab' },
+    ],
+    credit: DEFAULT_CREDIT,
+  },
+
   'ai-message-feedback': {
     title: 'AI Message Feedback',
     description:

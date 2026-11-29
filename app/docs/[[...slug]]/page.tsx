@@ -256,6 +256,51 @@ interface PageProps {
   }>;
 }
 
+function resolveDocPage(slug: string[]) {
+  let page = source.getPage(slug);
+
+  // Fallback 1: Resolve legacy category URLs (e.g. /docs/3d-elements/book-3d -> /docs/components/book-3d)
+  if (!page && slug.length >= 2) {
+    const legacyCategories = ['3d-elements', 'text-animation', 'interactive-background', 'sections'];
+    if (legacyCategories.includes(slug[0])) {
+      page = source.getPage(['components', slug[1]]);
+    }
+  }
+
+  // Fallback 2: Direct component without 'components/' prefix (e.g. /docs/animated-tab -> /docs/components/animated-tab)
+  if (!page && slug.length === 1) {
+    page = source.getPage(['components', slug[0]]);
+  }
+
+  // Fallback 3: Match case-insensitively, ignoring hyphens/underscores, and tolerant of singular/plural 's'
+  if (!page) {
+    const allPages = source.getPages();
+    const joined = slug.join('/').toLowerCase().replace(/[-_]/g, '');
+    const joinedSingular = joined.endsWith('s') ? joined.slice(0, -1) : joined;
+    const lastSlug = slug[slug.length - 1]?.toLowerCase().replace(/[-_]/g, '') || '';
+    const lastSlugSingular = lastSlug.endsWith('s') ? lastSlug.slice(0, -1) : lastSlug;
+
+    const matched = allPages.find((p) => {
+      const pJoined = p.slugs.join('/').toLowerCase().replace(/[-_]/g, '');
+      const pJoinedSingular = pJoined.endsWith('s') ? pJoined.slice(0, -1) : pJoined;
+      const pLast = p.slugs[p.slugs.length - 1]?.toLowerCase().replace(/[-_]/g, '') || '';
+      const pLastSingular = pLast.endsWith('s') ? pLast.slice(0, -1) : pLast;
+
+      return (
+        pJoined === joined ||
+        pJoinedSingular === joinedSingular ||
+        pLast === lastSlug ||
+        pLastSingular === lastSlugSingular
+      );
+    });
+    if (matched) {
+      page = matched;
+    }
+  }
+
+  return page;
+}
+
 export default async function Page(props: PageProps) {
   const params = await props.params;
   const slug = params.slug ?? [];
@@ -275,28 +320,7 @@ export default async function Page(props: PageProps) {
     redirect('/docs/installation');
   }
 
-  let page = source.getPage(slug);
-
-  // Fallback 1: Resolve legacy category URLs (e.g. /docs/3d-elements/book-3d -> /docs/components/book-3d)
-  if (!page && slug.length >= 2) {
-    const legacyCategories = ['3d-elements', 'text-animation', 'interactive-background', 'sections'];
-    if (legacyCategories.includes(slug[0])) {
-      page = source.getPage(['components', slug[1]]);
-    }
-  }
-
-  // Fallback 2: match case-insensitively or normalized without hyphens/underscores
-  if (!page) {
-    const allPages = source.getPages();
-    const joined = slug.join('/').toLowerCase().replace(/[-_]/g, '');
-    const matched = allPages.find((p) => {
-      const pJoined = p.slugs.join('/').toLowerCase().replace(/[-_]/g, '');
-      return pJoined === joined;
-    });
-    if (matched) {
-      page = matched;
-    }
-  }
+  const page = resolveDocPage(slug);
 
   if (!page) {
     notFound();
@@ -505,7 +529,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
-  const page = source.getPage(params.slug ?? []);
+  const page = resolveDocPage(params.slug ?? []);
 
   if (!page) {
     return {};

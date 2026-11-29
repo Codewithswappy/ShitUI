@@ -95,4 +95,6 @@ export const AnimatedTabs: React.FC<AnimatedTabsProps> = ({
   );
 };
 
+export const AnimatedTab = AnimatedTabs;
+export type { AnimatedTabsProps, AnimatedTabsProps as AnimatedTabProps };
 export default AnimatedTabs;
