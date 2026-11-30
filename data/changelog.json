@@ -1,9 +1,58 @@
 {
   "versions": [
     {
+      "version": "2.1.0",
+      "date": "Nov 30, 2026",
+      "latest": true,
+      "highlights": ["5 New Components", "WCAG 2.2 AA", "Routing Fixes"],
+      "groups": [
+        {
+          "title": "New Components",
+          "entries": [
+            "Added Kinetic OTP Input — single-input 6-digit verification field with #3a7bff sliding focus ring, left-to-right shimmer wave, emerald confirmation borders, merged Verified state, and collapse-shake error feedback.",
+            "Added Invite Field & Avatar Stack — overlapping avatar stack with morphing invite pill, vapor character dissolution, flying avatar launch, and hoverable compact overflow members card.",
+            "Added AI Message Feedback — compact AI chat action bar featuring morphing copy pill, version pagination, thumbs up/down reason sheet, and audio playback equalizer.",
+            "Added Chat Onboarding — fluid multi-step onboarding flow morphing from a single input pill into an interactive chat experience.",
+            "Added Split FAQ — grouped FAQ accordion that detaches active questions into standalone cards with spring physics."
+          ]
+        },
+        {
+          "title": "Routing & Reliability",
+          "entries": [
+            "Unified animated-tab routing and added singular/plural fallback resolution in docs to eliminate 404s.",
+            "Improved /r/[...slug] registry endpoint error handling and placeholder support."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "Nov 15, 2026",
+      "latest": false,
+      "highlights": ["ShitUI Rebrand", "shadcn Registry", "Curated Gallery"],
+      "groups": [
+        {
+          "title": "RareUI → ShitUI Rebrand",
+          "entries": [
+            "Rebranded RareUI to ShitUI across branding, metadata, documentation, and the new RebrandBanner.",
+            "Added Curated Gallery, ShowcaseCard, Testimonials page, and updated documentation layout.",
+            "Added llms.txt for AI agent context indexing alongside sitemap.xml and robots.txt."
+          ]
+        },
+        {
+          "title": "Official shadcn CLI Registry & Platform",
+          "entries": [
+            "Shipped official @shitui registry support for one-command installs via npx shadcn@latest add @shitui/[component].",
+            "Added automated build:registry, build:sidebar, and build:latest generation scripts and StageCliButton.",
+            "Added Pricing & Sponsor pages with CurrencySelector and Dodo Payments subscription integration."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "Apr 07, 2026",
-      "latest": true,
+      "latest": false,
       "highlights": ["1 New Feature", "3 Improvements"],
       "groups": [
         {

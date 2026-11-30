@@ -55,7 +55,7 @@ export default function ChangelogPage() {
             </h1>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground tracking-normal leading-relaxed">
-            New components, design updates, and improvements shipped to RareUI.
+            New components, design updates, and improvements shipped to ShitUI.
           </p>
         </motion.header>
 
