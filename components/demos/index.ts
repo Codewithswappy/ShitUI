@@ -5,3 +5,4 @@ export { InteractiveContactButtonDemo } from './interactive-contact-button-demo'
 export { ChatOnboardingDemo } from './chat-onboarding-demo';
 export { AiMessageFeedbackDemo } from './ai-message-feedback-demo';
 export { InviteFieldDemo } from './invite-field-demo';
+export { KineticOtpInputDemo } from './kinetic-otp-input-demo';

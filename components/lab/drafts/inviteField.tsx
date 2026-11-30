@@ -119,7 +119,7 @@ export function AvatarItem({
     >
       <div
         className={cn(
-          'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none bg-white dark:bg-neutral-900',
+          'relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white select-none dark:bg-neutral-900',
           isSmall ? 'h-6 w-6' : 'h-8 w-8'
         )}
         style={{
@@ -136,7 +136,7 @@ export function AvatarItem({
         ) : (
           <span
             className={cn(
-              'flex items-center justify-center leading-none font-semibold uppercase text-white drop-shadow-xs',
+              'flex items-center justify-center leading-none font-semibold text-white uppercase drop-shadow-xs',
               isSmall ? 'text-[9.5px]' : 'text-[11px]'
             )}
           >
@@ -484,7 +484,7 @@ export function InviteField({
         <div
           className={cn(
             'relative inline-flex h-12 items-center gap-2 rounded-full px-1 select-none',
-            'border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900',
+            'border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900',
             'shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.85)] dark:shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.12)]'
           )}
         >
@@ -528,7 +528,7 @@ export function InviteField({
                   aria-label={`View ${overflowCount} more members`}
                   aria-expanded={isOverflowOpen}
                   className={cn(
-                    'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tracking-tight select-none ring-0',
+                    'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tracking-tight ring-0 select-none',
                     'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300',
                     'cursor-pointer leading-none transition-colors hover:bg-neutral-200 dark:hover:bg-neutral-700',
                     'outline-none focus-visible:ring-1 focus-visible:ring-neutral-900 dark:focus-visible:ring-white',
@@ -552,7 +552,7 @@ export function InviteField({
                       transition={{ duration: 0.12 }}
                       className={cn(
                         'absolute bottom-10 z-50 mb-1.5 w-56 rounded-xl p-1.5',
-                        'before:absolute before:-bottom-3 before:left-0 before:right-0 before:h-3 before:content-[""]',
+                        'before:absolute before:right-0 before:-bottom-3 before:left-0 before:h-3 before:content-[""]',
                         'border border-neutral-200/90 bg-white dark:border-neutral-800 dark:bg-neutral-900',
                         'shadow-xl shadow-black/10 dark:shadow-black/50',
                         'flex max-h-44 flex-col gap-0.5 overflow-y-auto'
@@ -567,7 +567,7 @@ export function InviteField({
                             setIsOverflowOpen(false);
                           }}
                           aria-label="Close members list"
-                          className="flex h-4 w-4 cursor-pointer items-center justify-center rounded text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200 transition-colors"
+                          className="flex h-4 w-4 cursor-pointer items-center justify-center rounded text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
                         >
                           <IconX className="h-4 w-4 stroke-2" />
                         </button>
@@ -578,9 +578,14 @@ export function InviteField({
                           key={m.id}
                           className="flex items-center gap-2 rounded-lg px-1 py-1 transition-colors hover:bg-neutral-100/80 dark:hover:bg-neutral-800/70"
                         >
-                          <AvatarItem member={m} index={maxVisible + idx} size="sm" showTooltip={false} />
+                          <AvatarItem
+                            member={m}
+                            index={maxVisible + idx}
+                            size="sm"
+                            showTooltip={false}
+                          />
                           <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="truncate text-[11px] font-medium leading-tight text-neutral-900 dark:text-neutral-100">
+                            <span className="truncate text-[11px] leading-tight font-medium text-neutral-900 dark:text-neutral-100">
                               {m.name || m.email}
                             </span>
                             <span className="truncate font-mono text-[9px] leading-tight text-neutral-400 dark:text-neutral-500">
@@ -615,8 +620,8 @@ export function InviteField({
               className={cn(
                 'relative flex h-10 items-center overflow-hidden rounded-full border transition-colors select-none',
                 isOpen
-                  ? 'border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900'
-                  : 'border-neutral-200/80 dark:border-neutral-700/80 bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-700/70',
+                  ? 'border-neutral-300 bg-white dark:border-neutral-700 dark:bg-neutral-900'
+                  : 'border-neutral-200/80 bg-white hover:bg-neutral-50 dark:border-neutral-700/80 dark:bg-neutral-800 dark:hover:bg-neutral-700/70',
                 'shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.85)] dark:shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.08)]'
               )}
             >
@@ -634,7 +639,7 @@ export function InviteField({
                     whileTap={{ scale: 0.97 }}
                     aria-label="Open invite field"
                     aria-expanded={false}
-                    className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center gap-1.5 px-3 text-xs font-medium text-neutral-700 dark:text-neutral-200 outline-none select-none touch-manipulation [-webkit-tap-highlight-color:transparent]"
+                    className="absolute inset-0 flex h-full w-full cursor-pointer touch-manipulation items-center justify-center gap-1.5 px-3 text-xs font-medium text-neutral-700 outline-none select-none [-webkit-tap-highlight-color:transparent] dark:text-neutral-200"
                   >
                     <IconPlus className="h-4 w-4 stroke-[2.8] text-neutral-500 dark:text-neutral-400" />
                     <span>{text.trigger}</span>
@@ -647,10 +652,10 @@ export function InviteField({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.14 }}
-                    className="absolute inset-0 flex h-full w-[280px] items-center pl-3.5 pr-1 gap-1"
+                    className="absolute inset-0 flex h-full w-[280px] items-center gap-1 pr-1 pl-3.5"
                   >
                     {sendState === 'vaporizing' ? (
-                      <div className="relative flex-1 min-w-0 flex items-center pr-1 text-xs select-none overflow-visible">
+                      <div className="relative flex min-w-0 flex-1 items-center overflow-visible pr-1 text-xs select-none">
                         {email.split('').map((char, i) => (
                           <motion.span
                             key={`vapor-${i}-${char}`}
@@ -666,7 +671,7 @@ export function InviteField({
                               delay: i * 0.014,
                               ease: [0.2, 0.8, 0.2, 1],
                             }}
-                            className="inline-block text-neutral-800 dark:text-neutral-200 font-medium"
+                            className="inline-block font-medium text-neutral-800 dark:text-neutral-200"
                           >
                             {char === ' ' ? '\u00A0' : char}
                           </motion.span>
@@ -685,7 +690,7 @@ export function InviteField({
                         placeholder={text.placeholder}
                         aria-label="Email address"
                         aria-invalid={Boolean(errorMessage)}
-                        className="min-w-0 flex-1 truncate border-0 bg-transparent p-0 pr-1 text-xs text-neutral-900 placeholder:text-neutral-400 outline-none ring-0 focus:ring-0 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+                        className="min-w-0 flex-1 truncate border-0 bg-transparent p-0 pr-1 text-xs text-neutral-900 ring-0 outline-none placeholder:text-neutral-400 focus:ring-0 dark:text-neutral-100 dark:placeholder:text-neutral-500"
                       />
                     )}
 
@@ -698,7 +703,7 @@ export function InviteField({
                             setIsOpen(false);
                           }}
                           aria-label="Cancel invite"
-                          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-200 outline-none"
+                          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors outline-none hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
                         >
                           <IconX className="h-3.5 w-3.5 stroke-2" />
                         </button>
@@ -707,10 +712,12 @@ export function InviteField({
                       <motion.button
                         type="submit"
                         disabled={isSubmitting || !email.trim() || sendState !== 'idle'}
-                        whileTap={sendState === 'idle' && email.trim() ? { scale: 0.94 } : undefined}
+                        whileTap={
+                          sendState === 'idle' && email.trim() ? { scale: 0.94 } : undefined
+                        }
                         aria-label="Send invitation"
                         className={cn(
-                          'relative flex h-8 shrink-0 items-center justify-center rounded-full border-0 px-3 text-xs font-medium ring-0 transition-all duration-200 select-none overflow-hidden min-w-[56px]',
+                          'relative flex h-8 min-w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-full border-0 px-3 text-xs font-medium ring-0 transition-all duration-200 select-none',
                           sendState === 'success' || sendState === 'vaporizing'
                             ? 'bg-emerald-500 text-white'
                             : 'bg-[#3074fe] text-white hover:bg-[#2563eb]',

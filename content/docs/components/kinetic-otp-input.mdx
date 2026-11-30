@@ -1,0 +1,212 @@
+---
+title: Kinetic OTP Input
+category: Components
+badge: New
+description: 6-digit verification code input with sliding magnetic focus ring, left-to-right shimmer verification wave, green confirmation glow, merged Verified state, and error collapse-shake.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+
+<Preview component="kinetic-otp-input" cliCommand="npx shadcn@latest add @shitui/kinetic-otp-input">
+  <div className="w-full flex items-center justify-center py-6 sm:py-10">
+    <KineticOtpInput />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';`,
+    },
+    {
+      title: 'Backend API Verification',
+      description: 'Pass an async onVerify callback. Throwing an Error displays the message and triggers the collapse-shake.',
+      code: `'use client';
+
+import { useRouter } from 'next/navigation';
+import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+
+export function VerifyEmailCard({ email }: { email: string }) {
+  const router = useRouter();
+
+  const handleVerify = async (code: string) => {
+    const res = await fetch('/api/auth/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code }),
+    });
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'Invalid code, try again');
+    }
+  };
+
+  return (
+    <KineticOtpInput
+      autoFocus
+      autoResetDelay={0}
+      hintText="Check your inbox or spam folder"
+      onVerify={handleVerify}
+      onSuccess={() => {
+        setTimeout(() => router.push('/dashboard'), 600);
+      }}
+    />
+  );
+}`,
+    },
+    {
+      title: 'Masked PIN Mode (Controlled)',
+      description: 'Customize digit length and enable mask mode for security PIN prompts.',
+      code: `import { useState } from 'react';
+import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+
+export function SecurityPinPrompt() {
+  const [pin, setPin] = useState('');
+
+  return (
+    <KineticOtpInput
+      length={4}
+      mask
+      value={pin}
+      onChange={setPin}
+      label="Security PIN"
+      hintText="Enter your 4-digit PIN"
+      verifiedLabel="Unlocked"
+      onVerify={async (code) => {
+        const ok = await verifyUserPin(code);
+        if (!ok) return false;
+      }}
+    />
+  );
+}`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Single-Input Architecture',
+      description: 'One underlying numeric input drives all slots for instant first-field typing, touch friendliness, and native iOS/Android SMS one-time-code autofill.',
+    },
+    {
+      title: 'Left-to-Right Shimmer Wave',
+      description: 'While async verification is pending, a soft blue shimmer wave sweeps continuously across your entered numbers without layout shifts.',
+    },
+    {
+      title: 'Green Confirmation & Merged Verified State',
+      description: 'Valid codes illuminate all field borders in emerald green before smoothly merging into a clean Verified state and auto-resetting.',
+    },
+    {
+      title: 'Collapse-Shake Error Feedback & WCAG 2.2 AA',
+      description: 'Invalid codes collapse the fields together with a horizontal shake, restore focus automatically to slot 1, and include full ARIA live announcements and reduced-motion support.',
+    },
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'length',
+      type: 'number',
+      default: '6',
+      description: 'Number of verification code digit slots.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      default: 'undefined',
+      description: 'Controlled code value.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      default: "''",
+      description: 'Initial uncontrolled code value.',
+    },
+    {
+      name: 'status',
+      type: "'idle' | 'verifying' | 'matched' | 'success' | 'error'",
+      default: 'undefined',
+      description: 'Optional controlled verification status for external state machines.',
+    },
+    {
+      name: 'onChange',
+      type: '(code: string) => void',
+      default: 'undefined',
+      description: 'Callback fired whenever the entered digits change.',
+    },
+    {
+      name: 'onVerify',
+      type: '(code: string) => Promise<boolean | void> | boolean | void',
+      default: 'undefined',
+      description: 'Async or sync verification handler. Return false or throw an Error to trigger the invalid state.',
+    },
+    {
+      name: 'onComplete',
+      type: '(code: string) => Promise<boolean | void> | boolean | void',
+      default: 'undefined',
+      description: 'Alias for onVerify when all digits are entered.',
+    },
+    {
+      name: 'onSuccess',
+      type: '(code: string) => void',
+      default: 'undefined',
+      description: 'Callback fired when verification succeeds.',
+    },
+    {
+      name: 'onError',
+      type: '(error: Error) => void',
+      default: 'undefined',
+      description: 'Callback fired when verification fails.',
+    },
+    {
+      name: 'autoResetDelay',
+      type: 'number',
+      default: '1600',
+      description: 'Delay in milliseconds before resetting after Verified. Set to 0 to remain in the Verified state.',
+    },
+    {
+      name: 'mask',
+      type: 'boolean',
+      default: 'false',
+      description: 'Masks entered digits with bullet dots for PIN inputs.',
+    },
+    {
+      name: 'hintText',
+      type: 'string',
+      default: "'Enter 123456 to verify'",
+      description: 'Helper text rendered below the fields while idle.',
+    },
+    {
+      name: 'verifiedLabel',
+      type: 'string',
+      default: "'Verified'",
+      description: 'Label displayed in the merged confirmation state.',
+    },
+    {
+      name: 'autoFocus',
+      type: 'boolean',
+      default: 'false',
+      description: 'Automatically focuses the first slot on mount.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Disables all user input.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Additional Tailwind CSS classes applied to the root container.',
+    },
+  ]}
+/>

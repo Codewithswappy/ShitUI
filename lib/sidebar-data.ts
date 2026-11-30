@@ -48,6 +48,11 @@ export const sidebarData = [
         "badge": "New"
       },
       {
+        "title": "Kinetic OTP Input",
+        "href": "/docs/components/kinetic-otp-input",
+        "badge": "New"
+      },
+      {
         "title": "Liquid Button",
         "href": "/docs/components/liquid-button"
       },

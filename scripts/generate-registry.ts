@@ -42,9 +42,11 @@ const SPECIAL_KEBAB: Record<string, string> = {
   SplitFaq: 'split-faq',
   AiMessageFeedback: 'ai-message-feedback',
   InviteField: 'invite-field',
+  KineticOtpInput: 'kinetic-otp-input',
 };
 
 const COMPONENT_TITLES: Record<string, string> = {
+  'kinetic-otp-input': 'Kinetic OTP Input',
   'invite-field': 'Invite Field & Avatar Stack',
   'ai-message-feedback': 'AI Message Feedback',
   'split-faq': 'Split FAQ',
@@ -68,6 +70,8 @@ const COMPONENT_TITLES: Record<string, string> = {
 };
 
 const COMPONENT_DESCRIPTIONS: Record<string, string> = {
+  'kinetic-otp-input':
+    '6-digit verification code input with sliding magnetic focus ring, left-to-right shimmer verification wave, green confirmation glow, merged Verified state, and error collapse-shake.',
   'invite-field':
     'Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack.',
   'ai-message-feedback': 'Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.',

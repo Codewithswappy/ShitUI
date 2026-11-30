@@ -33,6 +33,20 @@ export const COMPONENT_CREDITS: Record<string, ComponentCredit> = new Proxy(
 );
 
 export const COMPONENT_DETAILS_REGISTRY: Record<string, ComponentDetails> = {
+  'kinetic-otp-input': {
+    title: 'Kinetic OTP Input',
+    description:
+      '6-digit verification code input with sliding magnetic focus ring, spring digit entry, paste support, and verifying/success/error shake states.',
+    tags: ["Otp","Pin","Input","Auth","Spring","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Nov 2026',
+    related: [
+      { title: 'Liquid Wave', href: '/docs/components/liquid-wave' },
+      { title: 'Animated Tab', href: '/docs/components/animated-tab' },
+    ],
+    credit: DEFAULT_CREDIT,
+  },
+
   'invite-field': {
     title: 'Invite Field & Avatar Stack',
     description:
