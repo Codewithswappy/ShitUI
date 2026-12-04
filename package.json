@@ -16,7 +16,8 @@
     "create-component": "tsx scripts/create-component.ts",
     "check:previews": "tsx scripts/check-previews.ts",
     "lab:new": "tsx scripts/new-draft.ts",
-    "lab:promote": "tsx scripts/promote-draft.ts"
+    "lab:promote": "tsx scripts/promote-draft.ts",
+    "mcp": "tsx scripts/mcp-stdio.ts"
   },
   "engines": {
     "node": ">=20.18.0"

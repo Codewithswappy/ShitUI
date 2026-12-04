@@ -14,6 +14,7 @@ const STATIC_SECTIONS = [
     items: [
       { title: 'Introduction', href: '/docs/introduction' },
       { title: 'Installation', href: '/docs/installation' },
+      { title: 'MCP Server', href: '/docs/mcp', badge: 'New' },
       { title: 'RareUI is now ShitUI', href: '/docs/rareui-is-now-shitui' },
     ],
   },

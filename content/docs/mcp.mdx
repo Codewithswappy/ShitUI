@@ -1,0 +1,138 @@
+---
+title: MCP Server
+description: Connect Cursor, Claude Code, Windsurf, VS Code, or Antigravity directly to ShitUI over Streamable HTTP MCP (https://shitui.in/api/mcp) with zero package installs.
+badge: New
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+> **ShitUI MCP** (`https://shitui.in/api/mcp`) — connect your AI coding editor directly to every ShitUI component, doc, and install command so it writes accurate, ready-to-run code on the first try.
+
+## Why ShitUI MCP
+
+- **Zero install** — Hosted over HTTPS. Paste one URL with no npm package or local server to maintain.
+- **Zero broken builds** — Checks your React, Tailwind, and package setup before installing so nothing conflicts.
+- **Brand color ready** — Adapts any component's accent color to your 6-digit brand hex automatically.
+- **Full-page recipes** — Includes ready-to-run UI + backend API workflows, not just isolated snippets.
+
+## Quick Connect
+
+<Steps>
+<Step>
+### 1. Add the MCP server URL
+
+Paste this into your editor's MCP config file — no API key or login needed:
+
+```json
+{
+  "mcpServers": {
+    "shitui": {
+      "url": "https://shitui.in/api/mcp"
+    }
+  }
+}
+```
+
+- **Cursor** — `.cursor/mcp.json`
+- **Claude Code** — `.mcp.json`
+- **Windsurf** — `~/.codeium/windsurf/mcp_config.json`
+- **VS Code / Antigravity** — `.vscode/mcp.json`
+
+</Step>
+
+<Step>
+### 2. Prompt naturally
+
+Ask your AI editor what you want to build, and it handles discovery, setup checks, and installation:
+
+- *"Recommend ShitUI components for an AI SaaS onboarding flow."*
+- *"Check my package.json and install `kinetic-otp-input` adapted to `#7c3aed`."*
+- *"What's new in ShitUI?"*
+
+</Step>
+</Steps>
+
+## Available Tools
+
+Each tool gives your AI one clear job so it never guesses component names, props, or dependencies:
+
+<div className="my-4 divide-y divide-neutral-200/70 border-y border-neutral-200/70 dark:divide-neutral-800/80 dark:border-neutral-800/80 not-prose">
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">recommend_stack</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Describe what you are building (like "2FA login" or "SaaS onboarding") and get the best matching ShitUI components together.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">check_project_setup</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Checks your <code>package.json</code> dependencies and Tailwind version (v3 or v4) so your AI installs missing packages before adding components.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">list_components</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Lists all official ShitUI components with short descriptions, npm dependencies, and install commands. Supports optional keyword filtering.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">search_components</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Finds components by keyword (such as "otp", "invite", "faq", or "button") across names, tags, and descriptions.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">get_component</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Returns full TSX source code, dependencies, and CLI command. Pass an optional <code>accentColor</code> hex (like <code>#7c3aed</code>) to match your brand.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">get_component_docs</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Returns the full documentation, props table, and backend/frontend usage examples for any component.
+    </p>
+  </div>
+  <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+    <code className="w-44 shrink-0 font-mono text-xs font-semibold text-neutral-900 dark:text-neutral-100">whats_new</code>
+    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Shows the latest ShitUI releases, new components, and fixes straight from the changelog.
+    </p>
+  </div>
+</div>
+
+## Built-in Recipes (MCP Prompts)
+
+Trigger full-page workflows directly in editors that support MCP Prompts (`prompts/list`):
+
+- **`build_auth_otp_flow`** — Scaffolds a Next.js OTP verification page + `/api/auth/verify-otp` route using `KineticOtpInput` (supports custom `accentColor`).
+- **`build_ai_chat_feedback`** — Wires `AIMessageFeedback` under streamed AI responses with copy, regenerate, version switching, and thumbs feedback.
+- **`build_team_invite_flow`** — Sets up a team invite bar using `InviteField` with role selection, avatar stack, and an async invite handler.
+- **`build_saas_onboarding`** — Combines `ChatOnboarding` and `SplitFaq` into an interactive onboarding flow.
+
+## MCP Resources
+
+Clients can also read structured JSON directly via MCP Resources:
+
+- `shitui://registry` — Complete ShitUI registry manifest
+- `shitui://changelog` — Live ShitUI release history
+- `shitui://component/<slug>` — Individual component JSON payload
+
+## Security & Standards
+
+ShitUI MCP implements **MCP `2025-03-26` (JSON-RPC 2.0)** and is safe by default:
+
+- **Strictly read-only** — All tools set `readOnlyHint: true` and never run shell commands or edit files directly.
+- **Validated & contained** — Zod schema validation, allowlist-only registry lookups, and path-traversal protection.
+- **Abuse protection** — `64 KB` max payload size, per-IP rate limiting, and zero internal error leakage.
+
+## Frequently Asked Questions
+
+**Do I need to install an npm package to use ShitUI MCP?**  
+No. ShitUI MCP is hosted at `https://shitui.in/api/mcp`. Add the URL to your editor's MCP config once.
+
+**Does it work with Cursor, Claude Code, Windsurf, and VS Code?**  
+Yes. Any editor supporting Streamable HTTP MCP connects out-of-the-box.
+
+**Does it work with my backend API and Tailwind v4?**  
+Yes. Components are standard TypeScript + React + Tailwind (v3 & v4 compatible), and `get_component_docs` includes ready-to-use backend API examples.

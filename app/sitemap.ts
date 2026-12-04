@@ -68,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Determine priority based on path
     let priority = 0.8;
     if (page.url.includes('/components')) priority = 0.9;
+    if (page.url.includes('/mcp')) priority = 0.9;
     if (page.url.includes('/installation')) priority = 0.85;
 
     return {

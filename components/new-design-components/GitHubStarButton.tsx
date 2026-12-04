@@ -99,18 +99,21 @@ export function GitHubStarButton({
   size = 'md',
 }: GitHubStarButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [starCount, setStarCount] = useState<number | string>(() => {
-    if (typeof window !== 'undefined') {
-      const cached = localStorage.getItem('shitui_repo_stars');
-      if (cached && cached !== '148') return Number(cached);
-    }
-    return 49;
-  });
+  const [starCount, setStarCount] = useState<number | string>(49);
 
   useEffect(() => {
-    // Clear out stale '148' cached in user's browser localStorage
-    if (typeof window !== 'undefined' && localStorage.getItem('shitui_repo_stars') === '148') {
-      localStorage.removeItem('shitui_repo_stars');
+    try {
+      const cached = localStorage.getItem('shitui_repo_stars');
+      if (cached === '148') {
+        localStorage.removeItem('shitui_repo_stars');
+      } else if (cached) {
+        const parsed = Number(cached);
+        if (!Number.isNaN(parsed)) {
+          setStarCount(parsed);
+        }
+      }
+    } catch {
+      // ignore
     }
 
     fetch('https://api.github.com/repos/Codewithswappy/ShitUI')

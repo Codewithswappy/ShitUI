@@ -11,6 +11,11 @@ export const sidebarData = [
         "href": "/docs/installation"
       },
       {
+        "title": "MCP Server",
+        "href": "/docs/mcp",
+        "badge": "New"
+      },
+      {
         "title": "RareUI is now ShitUI",
         "href": "/docs/rareui-is-now-shitui"
       }

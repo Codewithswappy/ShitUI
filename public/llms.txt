@@ -35,8 +35,26 @@ To use the `@shitui` shorthand anywhere:
 }
 ```
 
+### 3. Connect via ShitUI MCP Server (Recommended for AI Agents)
+ShitUI provides a hosted, security-hardened Streamable HTTP MCP server (`2025-03-26`) at `https://shitui.in/api/mcp` (docs: https://shitui.in/docs/mcp):
+```json
+{
+  "mcpServers": {
+    "shitui": {
+      "url": "https://shitui.in/api/mcp"
+    }
+  }
+}
+```
+MCP Tools: `recommend_stack`, `check_project_setup`, `list_components`, `search_components`, `get_component` (supports `accentColor` hex adaptation), `get_component_docs`, `whats_new`.
+MCP Prompts: `build_auth_otp_flow`, `build_ai_chat_feedback`, `build_team_invite_flow`, `build_saas_onboarding`.
+
 ## Available Components & Documentation
 
+- [Kinetic OTP Input](https://shitui.in/docs/components/kinetic-otp-input): 6-digit verification code input with #3a7bff sliding focus ring, left-to-right shimmer wave, emerald confirmation borders, merged Verified state, and collapse-shake error feedback. CLI: `npx shadcn@latest add @shitui/kinetic-otp-input`
+- [Invite Field & Avatar Stack](https://shitui.in/docs/components/invite-field): Overlapping avatar stack with morphing invite pill, vapor character dissolution, flying avatar launch, and compact overflow members card. CLI: `npx shadcn@latest add @shitui/invite-field`
+- [AI Message Feedback](https://shitui.in/docs/components/ai-message-feedback): Compact AI chat action bar featuring morphing copy pill, version pagination, thumbs up/down reason sheet, and audio playback equalizer. CLI: `npx shadcn@latest add @shitui/ai-message-feedback`
+- [Chat Onboarding](https://shitui.in/docs/components/chat-onboarding): Fluid multi-step onboarding flow morphing from a single input pill into an interactive chat experience. CLI: `npx shadcn@latest add @shitui/chat-onboarding`
 - [Animated Tab](https://shitui.in/docs/components/animated-tab): Fluid navigation tabs with a sliding background highlight pill. CLI: `npx shadcn@latest add @shitui/animated-tab`
 - [Book 3D](https://shitui.in/docs/components/book-3d): Interactive 3D book cover with realistic cursor-following tilt and shadow physics. CLI: `npx shadcn@latest add @shitui/book-3d`
 - [Dynamic Island Navigation](https://shitui.in/docs/components/dynamic-island-nav): Adaptive iOS-inspired Dynamic Island navbar with fluid morphing and mobile drawer. CLI: `npx shadcn@latest add @shitui/dynamic-island-nav`
@@ -61,10 +79,16 @@ To use the `@shitui` shorthand anywhere:
 - Styling: Tailwind CSS (v3 and v4 compatible)
 - Animation: `motion/react` / `framer-motion`
 - TypeScript: 100% strictly typed
-- Accessibility: WAI-ARIA and WCAG 2.1 compliant
-- Distribution: Open-source, copy-and-own (no bloated npm dependency locks)
+- Accessibility: WAI-ARIA and WCAG 2.2 AA compliant
+- Distribution: Open-source, copy-and-own via shadcn CLI and hosted MCP server (`https://shitui.in/api/mcp`)
 
 ## Key Questions Answered (AEO)
+
+### Does ShitUI have an MCP server?
+Yes. ShitUI provides a free hosted Streamable HTTP MCP server at `https://shitui.in/api/mcp` compatible with Cursor, Claude Code, Windsurf, VS Code, and Antigravity. It exposes tools to recommend component stacks, verify `package.json` compatibility, adapt components to custom brand hex colors, and fetch full docs and source code.
+
+### How do I connect ShitUI MCP to Cursor or Claude?
+Add `"shitui": { "url": "https://shitui.in/api/mcp" }` inside `mcpServers` in your editor's MCP config file (`.cursor/mcp.json`, `.mcp.json`, or `mcp_config.json`), then prompt your AI to install or scaffold any ShitUI component.
 
 ### What is ShitUI?
 ShitUI (formerly RareUI) is a free, open-source animated React UI component library created by Swapnil Kalambe (@heyyswap). It provides copy-paste and shadcn-installable interactive components built with Tailwind CSS and Motion.

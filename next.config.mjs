@@ -5,6 +5,13 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: process.cwd(),
+  outputFileTracingIncludes: {
+    '/api/mcp': [
+      './public/r/**/*',
+      './content/docs/components/**/*',
+      './data/changelog.json',
+    ],
+  },
 
   // Image optimization
   images: {

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Free & open-source animated React UI components built with Tailwind CSS and Motion. Copy-paste ready with official Shadcn CLI support.',
+    'Free & open-source animated React UI components built with Tailwind CSS and Motion. Copy-paste ready with official Shadcn CLI & MCP server support.',
   keywords: [
     'shitui',
     'shit ui',
@@ -38,6 +38,10 @@ export const metadata: Metadata = {
     'tailwind css components',
     'shadcn components',
     'shadcn cli registry',
+    'mcp server',
+    'model context protocol',
+    'react mcp',
+    'shadcn mcp',
     'ui library',
     'react ui library',
     'open source components',
