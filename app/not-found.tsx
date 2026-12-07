@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { GoBackButton } from '@/components/new-design-components';
 
 export const metadata: Metadata = {
-  title: '404 - Page Not Found | RareUI',
+  title: '404 - Page Not Found | ShitUI',
   description:
     "The page you're looking for doesn't exist. Explore our component library or return to the homepage.",
   robots: {

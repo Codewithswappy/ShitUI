@@ -156,8 +156,9 @@ export default function RootLayout({
                     '@id': 'https://shitui.in/#website',
                     url: 'https://shitui.in',
                     name: 'ShitUI',
-                    alternateName: ['RareUI', 'Rare UI', 'Shit UI'],
-                    description: 'ShitUI (formerly RareUI) - Premium free React UI component library with 100+ components',
+                    alternateName: ['Shit UI', 'ShitUI Library'],
+                    description:
+                      'ShitUI - Free open-source animated React UI component library with Tailwind CSS, Motion, MCP server, and shadcn CLI support.',
                     publisher: {
                       '@id': 'https://shitui.in/#organization',
                     },
@@ -176,8 +177,8 @@ export default function RootLayout({
                     '@type': 'Organization',
                     '@id': 'https://shitui.in/#organization',
                     name: 'ShitUI',
-                    legalName: 'ShitUI (formerly RareUI)',
-                    alternateName: ['RareUI', 'Shit UI'],
+                    legalName: 'ShitUI',
+                    alternateName: ['Shit UI'],
                     url: 'https://shitui.in',
                     email: 'useshit.ui@gmail.com',
                     logo: {
@@ -194,7 +195,6 @@ export default function RootLayout({
                     },
                     sameAs: [
                       'https://x.com/shituihq',
-                      'https://rareui.in',
                       'https://github.com/Codewithswappy/ShitUI',
                     ],
                   },
@@ -202,7 +202,7 @@ export default function RootLayout({
                     '@type': 'SoftwareApplication',
                     '@id': 'https://shitui.in/#software',
                     name: 'ShitUI - Animated React Components Library',
-                    alternateName: ['RareUI', 'ShitUI Library'],
+                    alternateName: ['ShitUI Library', 'Shit UI'],
                     applicationCategory: 'DeveloperApplication',
                     applicationSubCategory: 'UI Component Library',
                     operatingSystem: 'Web, macOS, Windows, Linux',

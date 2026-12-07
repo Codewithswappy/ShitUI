@@ -364,17 +364,80 @@ export default async function Page(props: PageProps) {
     nextPage = nextObj ? { url: nextObj.url, title: nextObj.data.title } : undefined;
   }
 
+  const canonicalUrl = `https://shitui.in${page.url}`;
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'ShitUI', item: 'https://shitui.in' },
+    { '@type': 'ListItem', position: 2, name: 'Docs', item: 'https://shitui.in/docs/introduction' },
+    ...(isComponentPage
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Components',
+            item: 'https://shitui.in/docs/components/animated-tab',
+          },
+          { '@type': 'ListItem', position: 4, name: page.data.title, item: canonicalUrl },
+        ]
+      : [{ '@type': 'ListItem', position: 3, name: page.data.title, item: canonicalUrl }]),
+  ];
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+      isComponentPage
+        ? {
+            '@type': 'SoftwareSourceCode',
+            name: `${page.data.title} - ShitUI React Component`,
+            description: page.data.description,
+            url: canonicalUrl,
+            codeRepository: 'https://github.com/Codewithswappy/ShitUI',
+            programmingLanguage: ['TypeScript', 'React', 'TSX'],
+            runtimePlatform: 'Next.js / React',
+            license: 'https://opensource.org/licenses/MIT',
+            author: {
+              '@type': 'Person',
+              name: 'Swapnil Kalambe',
+              url: 'https://x.com/heyyswap',
+            },
+            isPartOf: { '@id': 'https://shitui.in/#website' },
+          }
+        : {
+            '@type': 'TechArticle',
+            headline: page.data.title,
+            description: page.data.description,
+            url: canonicalUrl,
+            author: {
+              '@type': 'Person',
+              name: 'Swapnil Kalambe',
+              url: 'https://x.com/heyyswap',
+            },
+            publisher: { '@id': 'https://shitui.in/#organization' },
+          },
+    ],
+  };
+
   if (isComponentPage) {
     return (
-      <ComponentPageStage
-        key={page.url}
-        title={page.data.title}
-        description={page.data.description}
-        previewContent={<MDX components={componentPageOnlyComponents} />}
-        docContent={<MDX components={componentDocComponents} />}
-        prevPage={prevPage}
-        nextPage={nextPage}
-      />
+      <>
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <ComponentPageStage
+          key={page.url}
+          title={page.data.title}
+          description={page.data.description}
+          previewContent={<MDX components={componentPageOnlyComponents} />}
+          docContent={<MDX components={componentDocComponents} />}
+          prevPage={prevPage}
+          nextPage={nextPage}
+        />
+      </>
     );
   }
 
@@ -394,6 +457,11 @@ export default async function Page(props: PageProps) {
       data-slot="new-component-stage-wrapper"
       className="relative flex h-full w-full flex-col overflow-hidden p-4 pt-4 pb-0 pl-4 pr-1 gap-3"
     >
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. TOP ACTION ROW: Physically ABOVE the dither border and doc stage */}
       <div className="relative z-40 flex items-center justify-end w-full shrink-0 min-h-[36px]">
         {rawMarkdown && (
@@ -529,23 +597,48 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
-  const page = resolveDocPage(params.slug ?? []);
+  const slug = params.slug ?? [];
+  const page = resolveDocPage(slug);
 
   if (!page) {
     return {};
   }
 
+  const isComponentPage =
+    slug.length > 0 &&
+    [
+      'components',
+      '3d-elements',
+      'text-animation',
+      'interactive-background',
+      'sections',
+    ].includes(slug[0]);
+
   const canonicalUrl = `https://shitui.in${page.url}`;
+  const seoTitle = isComponentPage ? `${page.data.title} - React UI Component` : page.data.title;
+  const keywords = isComponentPage
+    ? [
+        page.data.title,
+        `${page.data.title} React`,
+        `${page.data.title} Tailwind`,
+        `${page.data.title} shadcn`,
+        'ShitUI',
+        'React UI component',
+        'Tailwind CSS',
+        'Motion',
+      ]
+    : [page.data.title, 'ShitUI', 'React UI components', 'shadcn registry', 'MCP'];
 
   return {
-    title: page.data.title,
+    title: seoTitle,
     description: page.data.description,
+    keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       type: 'article',
-      title: page.data.title,
+      title: seoTitle,
       description: page.data.description,
       url: canonicalUrl,
       siteName: 'ShitUI',
@@ -561,7 +654,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: page.data.title,
+      title: seoTitle,
       description: page.data.description,
       images: ['https://shitui.in/og-image.jpg'],
     },
