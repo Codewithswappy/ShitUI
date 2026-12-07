@@ -326,7 +326,7 @@ export default function SponsorsPage() {
             <div className="flex items-center justify-between w-full text-[11px] text-muted-foreground font-mono">
               <span>Last 30 days</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                +231.6%
+                +529.1%
               </span>
             </div>
 
@@ -334,7 +334,7 @@ export default function SponsorsPage() {
             <div className="flex items-end justify-between gap-3 mt-2.5">
               <div className="min-w-0 flex-1">
                 <div className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-none">
-                  1.9K
+                  3.6K
                 </div>
                 <p className="text-[11px] sm:text-xs text-muted-foreground mt-1.5 leading-tight font-normal">
                   Monthly visitors (unique)
@@ -354,7 +354,7 @@ export default function SponsorsPage() {
             <div className="flex items-center justify-between w-full text-[11px] text-muted-foreground font-mono">
               <span>Last 30 days</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                +202.2%
+                +514.8%
               </span>
             </div>
 
@@ -362,7 +362,7 @@ export default function SponsorsPage() {
             <div className="flex items-end justify-between gap-3 mt-2.5">
               <div className="min-w-0 flex-1">
                 <div className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-none">
-                  12K
+                  21K
                 </div>
                 <p className="text-[11px] sm:text-xs text-muted-foreground mt-1.5 leading-tight font-normal">
                   Monthly pageviews
@@ -382,7 +382,7 @@ export default function SponsorsPage() {
             <div className="flex items-center justify-between w-full text-[11px] text-muted-foreground font-mono">
               <span>All-time reach</span>
               <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                +2,493%
+                +3,540.2%
               </span>
             </div>
 
@@ -390,7 +390,7 @@ export default function SponsorsPage() {
             <div className="flex items-end justify-between gap-3 mt-2.5">
               <div className="min-w-0 flex-1">
                 <div className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-none">
-                  30K
+                  41K
                 </div>
                 <p className="text-[11px] sm:text-xs text-muted-foreground mt-1.5 leading-tight font-normal">
                   Total pageviews since launch
