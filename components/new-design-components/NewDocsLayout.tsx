@@ -164,7 +164,7 @@ function NewDocsLayoutInner({
           )}
         </main>
 
-        {/* Right Column: Upper Component Info + Lower Sponsor Card */}
+        {/* Right Column: Upper Component Info (component pages only) + Lower Sponsor Card */}
         <aside
           data-slot="docs-right-panel"
           aria-label="Component details panel"
@@ -172,7 +172,7 @@ function NewDocsLayoutInner({
         >
           {/* Upper Section: Component Details (Title, Tags, Credits, Contact) */}
           <div className="flex-1 min-h-0 overflow-hidden">
-            <DocRightPanel />
+            {isComponentPage && <DocRightPanel />}
           </div>
 
           {/* Lower Section: Sponsor Card pinned to bottom */}
