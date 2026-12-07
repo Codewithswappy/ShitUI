@@ -26,8 +26,7 @@ export const sidebarData = [
     "items": [
       {
         "title": "AI Message Feedback",
-        "href": "/docs/components/ai-message-feedback",
-        "badge": "New"
+        "href": "/docs/components/ai-message-feedback"
       },
       {
         "title": "Animated Tab",
@@ -35,27 +34,28 @@ export const sidebarData = [
       },
       {
         "title": "Dynamic Island Navigation",
-        "href": "/docs/components/dynamic-island-nav",
-        "badge": "New"
+        "href": "/docs/components/dynamic-island-nav"
       },
       {
         "title": "Floating Navigation",
         "href": "/docs/components/floating-navigation"
       },
       {
-        "title": "Interactive Contact Button",
-        "href": "/docs/components/interactive-contact-button",
+        "title": "Hold to Delete",
+        "href": "/docs/components/hold-to-delete",
         "badge": "New"
+      },
+      {
+        "title": "Interactive Contact Button",
+        "href": "/docs/components/interactive-contact-button"
       },
       {
         "title": "Invite Field & Avatar Stack",
-        "href": "/docs/components/invite-field",
-        "badge": "New"
+        "href": "/docs/components/invite-field"
       },
       {
         "title": "Kinetic OTP Input",
-        "href": "/docs/components/kinetic-otp-input",
-        "badge": "New"
+        "href": "/docs/components/kinetic-otp-input"
       },
       {
         "title": "Liquid Button",
@@ -88,13 +88,11 @@ export const sidebarData = [
     "items": [
       {
         "title": "Chat Onboarding",
-        "href": "/docs/components/chat-onboarding",
-        "badge": "New"
+        "href": "/docs/components/chat-onboarding"
       },
       {
         "title": "Split FAQ",
-        "href": "/docs/components/split-faq",
-        "badge": "New"
+        "href": "/docs/components/split-faq"
       }
     ]
   },

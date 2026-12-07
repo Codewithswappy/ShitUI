@@ -21,7 +21,8 @@ export const DEFAULT_CREDIT: ComponentCredit = {
   profession: 'Design Engineer',
   xHandle: '@heyyswap',
   xUrl: 'https://x.com/heyyswap',
-  avatarUrl: 'https://unavatar.io/twitter/heyyswap',
+  avatarUrl:
+    'https://pbs.twimg.com/profile_images/2124750293850271745/0Q6nScEE_400x400.jpg',
 };
 
 // All current and future components are created by Swapnil Kalambe
@@ -33,6 +34,20 @@ export const COMPONENT_CREDITS: Record<string, ComponentCredit> = new Proxy(
 );
 
 export const COMPONENT_DETAILS_REGISTRY: Record<string, ComponentDetails> = {
+  'hold-to-delete': {
+    title: 'Hold to Delete',
+    description:
+      'WCAG 2.2 AA press-and-hold action pill with flowing water fill, SVG ring indicator, danger/confirm/neutral variants, custom wave colors, and smooth recede reset.',
+    tags: ['Button', 'Hold', 'Delete', 'Confirm', 'Variants', 'Accessible'],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [
+      { title: 'Liquid Wave', href: '/docs/components/liquid-wave' },
+      { title: 'Animated Tab', href: '/docs/components/animated-tab' },
+    ],
+    credit: DEFAULT_CREDIT,
+  },
+
   'kinetic-otp-input': {
     title: 'Kinetic OTP Input',
     description:

@@ -4,7 +4,7 @@ import SplitFaqDemo from './drafts/SplitFaq';
 import ChatOnboardingDemo from './drafts/ChatOnboarding';
 import InviteFieldDemo from './drafts/inviteField';
 import PromptActionBarDemo from './drafts/PromptActionBar';
-import HoldToConfirmDemo from './drafts/HoldToConfirm';
+import HoldToDeleteDemo from './drafts/hold-to-delete';
 import PricingSliderDemo from './drafts/PricingSlider';
 import KineticOtpInputDemo from './drafts/KineticOtpInput';
 import BentoStatusPillDemo from './drafts/BentoStatusPill';
@@ -29,13 +29,13 @@ export const LAB_DRAFTS: LabDraft[] = [
     tags: ['ai', 'prompt', 'chat', 'composer', 'motion', 'accessible'],
   },
   {
-    id: 'hold-to-confirm',
-    name: 'Hold to Confirm',
+    id: 'hold-to-delete',
+    name: 'Hold to Delete',
     category: 'buttons',
     description:
-      'Tactile press-and-hold destructive action pill with 60fps progress fill, SVG ring indicator, elastic snap-back, and undoable confirmation.',
-    component: HoldToConfirmDemo,
-    tags: ['button', 'hold', 'confirm', 'destructive', 'micro-interactions', 'accessible'],
+      'Tactile press-and-hold delete pill with calm flowing water fill, SVG ring indicator, undo recede animation, and WCAG 2.2 AA accessibility.',
+    component: HoldToDeleteDemo,
+    tags: ['button', 'hold', 'delete', 'destructive', 'micro-interactions', 'accessible'],
   },
   {
     id: 'pricing-slider',

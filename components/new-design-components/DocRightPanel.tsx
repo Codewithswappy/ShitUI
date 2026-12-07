@@ -54,7 +54,7 @@ export function DocRightPanel({ credit }: { credit?: ComponentCredit }) {
   const cleanHandle = currentCredit.xHandle.replace('@', '');
   const twitterUrl = currentCredit.xUrl || `https://x.com/${cleanHandle}`;
   const avatarUrl =
-    currentCredit.avatarUrl || `https://unavatar.io/twitter/${cleanHandle}`;
+    currentCredit.avatarUrl || `https://unavatar.io/x/${cleanHandle}`;
 
   // Reset image error on route change
   useEffect(() => {

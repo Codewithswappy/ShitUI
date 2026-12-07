@@ -1,0 +1,182 @@
+---
+title: Hold to Delete
+category: Components
+badge: New
+description: WCAG 2.2 AA press-and-hold action pill with flowing water fill, SVG ring indicator, danger/confirm/neutral variants, custom wave colors, and smooth recede reset.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import HoldToDeleteDemo from '@/components/demos/hold-to-delete-demo';
+
+<Preview component="hold-to-delete" cliCommand="npx shadcn@latest add @shitui/hold-to-delete">
+  <HoldToDeleteDemo />
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { HoldToDelete, type HoldToDeleteHandle } from '@/components/shitui/HoldToDelete';`,
+    },
+    {
+      title: 'Destructive delete (default)',
+      description: 'Use the default danger variant for destructive actions like deleting records or accounts.',
+      code: `<HoldToDelete
+  label="Hold to delete"
+  holdingLabel="Keep holding..."
+  confirmedLabel="Deleted"
+  holdDuration={1600}
+  onConfirm={() => deleteItem()}
+/>`,
+    },
+    {
+      title: 'Confirm & neutral variants',
+      description: 'Switch variant to "confirm" or "neutral" with custom icons for approvals, deployments, or non-destructive confirmations.',
+      code: `import { IconCheck } from '@tabler/icons-react';
+
+<HoldToDelete
+  variant="confirm"
+  label="Hold to confirm"
+  holdingLabel="Confirming..."
+  confirmedLabel="Confirmed"
+  icon={<IconCheck className="h-3.5 w-3.5" />}
+  onConfirm={() => confirmOrder()}
+/>`,
+    },
+    {
+      title: 'Custom wave color & imperative reset',
+      description: 'Pass waveColor, className, and confirmedClassName for custom brand colors, and use a ref to trigger the smooth backward wave reset.',
+      code: `const ref = useRef<HoldToDeleteHandle>(null);
+
+<HoldToDelete
+  ref={ref}
+  variant="neutral"
+  waveColor="#3A7BFF"
+  label="Hold to publish"
+  holdingLabel="Publishing..."
+  confirmedLabel="Published"
+  className="border-[#3A7BFF]/60 text-[#3A7BFF]"
+  confirmedClassName="border-[#3A7BFF]/40 bg-[#3A7BFF]/10 text-[#3A7BFF]"
+  onConfirm={() => publish()}
+/>
+
+// Trigger smooth recede reset
+ref.current?.reset();`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Calm Flowing Water Fill',
+      description: 'GPU-composited SVG water meniscus and feathered liquid caustics with zero 60fps React re-renders.',
+    },
+    {
+      title: 'Flexible Variants & Custom Colors',
+      description: 'Supports danger, confirm, and neutral presets plus waveColor, icon, confirmedIcon, and confirmedClassName overrides.',
+    },
+    {
+      title: 'WCAG 2.2 AA Accessible',
+      description: 'Full keyboard support (Space hold, Escape cancel), live status announcements, and reduced-motion support.',
+    },
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'label',
+      type: 'string',
+      default: "'Hold to delete'",
+      description: 'Idle button label.',
+    },
+    {
+      name: 'holdingLabel',
+      type: 'string',
+      default: "'Keep holding...'",
+      description: 'Label shown while the user is holding.',
+    },
+    {
+      name: 'confirmedLabel',
+      type: 'string',
+      default: "'Deleted'",
+      description: 'Label shown once the hold completes.',
+    },
+    {
+      name: 'holdDuration',
+      type: 'number',
+      default: '1600',
+      description: 'Hold duration in milliseconds required to confirm.',
+    },
+    {
+      name: 'autoResetMs',
+      type: 'number',
+      default: 'undefined',
+      description: 'Optional delay in milliseconds before automatically resetting after confirmation.',
+    },
+    {
+      name: 'variant',
+      type: "'danger' | 'confirm' | 'neutral'",
+      default: "'danger'",
+      description: 'Preset visual theme for delete, confirm, or neutral actions.',
+    },
+    {
+      name: 'waveColor',
+      type: 'string',
+      default: 'undefined',
+      description: 'Custom hex or CSS color for the flowing water wave fill.',
+    },
+    {
+      name: 'icon',
+      type: 'React.ReactNode',
+      default: '<IconTrash />',
+      description: 'Custom icon rendered in the idle state.',
+    },
+    {
+      name: 'confirmedIcon',
+      type: 'React.ReactNode',
+      default: '<IconCheck />',
+      description: 'Custom icon rendered in the confirmed state.',
+    },
+    {
+      name: 'confirmedClassName',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional Tailwind classes applied when the hold is confirmed.',
+    },
+    {
+      name: 'onConfirm',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Callback fired when the hold completes.',
+    },
+    {
+      name: 'onCancel',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Callback fired when the user releases early.',
+    },
+    {
+      name: 'onReset',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Callback fired when reset() or autoResetMs triggers.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      default: 'false',
+      description: 'Disables pointer and keyboard interaction.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Additional Tailwind CSS classes applied to the button.',
+    },
+  ]}
+/>

@@ -4,8 +4,14 @@
       "version": "2.2.0",
       "date": "Dec 07, 2026",
       "latest": true,
-      "highlights": ["MCP Server", "7 Built-in Tools", "26 AI Prompts"],
+      "highlights": ["MCP Server", "Hold to Delete", "WCAG 2.2 AA"],
       "groups": [
+        {
+          "title": "New Component",
+          "entries": [
+            "Added Hold to Delete — WCAG 2.2 AA press-and-hold action pill with calm flowing water fill, SVG progress ring, danger/confirm/neutral variants, custom waveColor support, Spacebar hold, and smooth backward wave reset via ref.reset()."
+          ]
+        },
         {
           "title": "Model Context Protocol (MCP) Support",
           "entries": [

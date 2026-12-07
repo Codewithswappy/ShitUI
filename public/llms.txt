@@ -59,6 +59,7 @@ MCP Prompts: `build_auth_otp_flow`, `build_ai_chat_feedback`, `build_team_invite
 - [Book 3D](https://shitui.in/docs/components/book-3d): Interactive 3D book cover with realistic cursor-following tilt and shadow physics. CLI: `npx shadcn@latest add @shitui/book-3d`
 - [Dynamic Island Navigation](https://shitui.in/docs/components/dynamic-island-nav): Adaptive iOS-inspired Dynamic Island navbar with fluid morphing and mobile drawer. CLI: `npx shadcn@latest add @shitui/dynamic-island-nav`
 - [Floating Navigation](https://shitui.in/docs/components/floating-navigation): Floating pill navbar with glassmorphism and smooth active indicator. CLI: `npx shadcn@latest add @shitui/floating-navigation`
+- [Hold to Delete](https://shitui.in/docs/components/hold-to-delete): WCAG 2.2 AA press-and-hold action pill with flowing water fill, danger/confirm/neutral variants, custom waveColor, and smooth recede reset. CLI: `npx shadcn@latest add @shitui/hold-to-delete`
 - [Liquid Button](https://shitui.in/docs/components/liquid-button): Organic gooey liquid dripping hover effect with SVG filter displacement. CLI: `npx shadcn@latest add @shitui/liquid-button`
 - [Liquid Tooltip](https://shitui.in/docs/components/liquid-tooltip): Jelly morphing elastic tooltip that tracks cursor motion dynamically. CLI: `npx shadcn@latest add @shitui/liquid-tooltip`
 - [Liquid Wave](https://shitui.in/docs/components/liquid-wave): Ambient fluid water ripple wave background effect. CLI: `npx shadcn@latest add @shitui/liquid-wave`
