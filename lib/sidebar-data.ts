@@ -11,7 +11,7 @@ export const sidebarData = [
         "href": "/docs/installation"
       },
       {
-        "title": "MCP Server",
+        "title": "MCP",
         "href": "/docs/mcp",
         "badge": "New"
       },

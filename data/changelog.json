@@ -1,9 +1,32 @@
 {
   "versions": [
     {
+      "version": "2.2.0",
+      "date": "Dec 07, 2026",
+      "latest": true,
+      "highlights": ["MCP Server", "7 Built-in Tools", "26 AI Prompts"],
+      "groups": [
+        {
+          "title": "Model Context Protocol (MCP) Support",
+          "entries": [
+            "Shipped official ShitUI MCP server at https://shitui.in/api/mcp (MCP 2025-03-26) with zero API key or login required for Cursor, Claude, Codex, and VS Code.",
+            "Added 7 built-in MCP tools: list_components, search_components, get_component (with optional accentColor brand hex customization), get_component_docs, recommend_stack, check_project_setup, and whats_new.",
+            "Added 26 dynamic AI prompts (4 curated multi-component workflows plus per-component build prompts) and resource endpoints (shitui://registry, shitui://changelog, and per-component URIs)."
+          ]
+        },
+        {
+          "title": "Documentation & Layout Polish",
+          "entries": [
+            "Added dedicated MCP Server documentation (/docs/mcp) and updated llms.txt and sitemap indexing for AI coding assistants.",
+            "Hid the component details panel on Get Started and guide pages while preserving center layout width and bottom sponsor card visibility."
+          ]
+        }
+      ]
+    },
+    {
       "version": "2.1.0",
       "date": "Nov 30, 2026",
-      "latest": true,
+      "latest": false,
       "highlights": ["5 New Components", "WCAG 2.2 AA", "Routing Fixes"],
       "groups": [
         {
