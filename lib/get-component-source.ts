@@ -45,6 +45,16 @@ export function getComponentSource(componentNameOrSlug: string): string {
   const baseDir = path.join(process.cwd(), 'components/shitui');
 
   if (!fs.existsSync(baseDir)) {
+    try {
+      const regFile = path.join(process.cwd(), 'public/r', `${cleanName}.json`);
+      if (fs.existsSync(regFile)) {
+        const parsed = JSON.parse(fs.readFileSync(regFile, 'utf-8'));
+        const content = parsed?.files?.[0]?.content;
+        if (typeof content === 'string' && content.length > 0) return content;
+      }
+    } catch {
+      // fall through
+    }
     return `// components/shitui directory not found.`;
   }
 

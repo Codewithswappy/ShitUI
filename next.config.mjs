@@ -14,6 +14,11 @@ const nextConfig = {
       './content/docs/components/**/*',
       './data/changelog.json',
     ],
+    '/docs/[[...slug]]': [
+      './components/shitui/**/*',
+      './public/r/**/*',
+      './content/docs/**/*',
+    ],
   },
 
   // Image optimization
