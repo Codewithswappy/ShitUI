@@ -99,7 +99,7 @@ export function GitHubStarButton({
   size = 'md',
 }: GitHubStarButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [starCount, setStarCount] = useState<number | string>(49);
+  const [starCount, setStarCount] = useState<number | string>();
 
   useEffect(() => {
     try {
