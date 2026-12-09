@@ -1,5 +1,6 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import { COMPONENT_SOURCES } from './component-sources';
 
 /**
  * Normalizes a string by converting to lowercase and stripping all dashes, underscores, and spaces.
@@ -42,20 +43,22 @@ export function getComponentSource(componentNameOrSlug: string): string {
   }
 
   const cleanName = componentNameOrSlug.trim();
+  const baseName = cleanName.split('/').pop() || cleanName;
+  const normalized = baseName.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  const bundledSource =
+    COMPONENT_SOURCES[normalized] ||
+    COMPONENT_SOURCES[normalized.replace(/s$/, '')] ||
+    COMPONENT_SOURCES[`${normalized}s`];
+
+  if (bundledSource) {
+    return bundledSource;
+  }
+
   const baseDir = path.join(process.cwd(), 'components/shitui');
 
   if (!fs.existsSync(baseDir)) {
-    try {
-      const regFile = path.join(process.cwd(), 'public/r', `${cleanName}.json`);
-      if (fs.existsSync(regFile)) {
-        const parsed = JSON.parse(fs.readFileSync(regFile, 'utf-8'));
-        const content = parsed?.files?.[0]?.content;
-        if (typeof content === 'string' && content.length > 0) return content;
-      }
-    } catch {
-      // fall through
-    }
-    return `// components/shitui directory not found.`;
+    return `// Component source not found.`;
   }
 
   const pascal = toPascalCase(cleanName);
