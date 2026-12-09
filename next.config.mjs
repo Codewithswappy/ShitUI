@@ -4,6 +4,9 @@ const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
   outputFileTracingRoot: process.cwd(),
   outputFileTracingIncludes: {
     '/api/mcp': [
