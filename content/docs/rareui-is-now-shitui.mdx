@@ -15,7 +15,7 @@ Our project has moved to its permanent home at **[shitui.in](https://shitui.in)*
 
 ## What Changed?
 
-1. **New Domain**: Everything is now live at [shitui.in](https://shitui.in). All previous URLs on `rareui.in` are permanently redirected (HTTP 301) seamlessly.
+1. **New Domain**: Everything is now live at [shitui.in](https://shitui.in).
 2. **Standardized on Shadcn CLI**: We have retired the legacy custom CLI in favor of the official, universal **Shadcn CLI registry**.
 3. **Motion (`motion/react`)**: Upgraded to the newest, ultra-fast Motion animation engine.
 4. **Enhanced Component Quality**: Smoother animations, tighter TypeScript definitions, and zero vendor lock-in.
@@ -64,13 +64,13 @@ npx shadcn@latest add https://shitui.in/r/liquid-button.json
 
 ---
 
-## Backwards Compatibility
+## Updating Legacy References
 
-If your existing projects still reference `rareui.in`:
+If your existing projects still reference `rareui.in`, update them to `shitui.in`:
 
-- **Web Traffic**: Visiting `rareui.in/docs/...` automatically routes directly to `shitui.in/docs/...`.
-- **Registry URLs**: Component endpoints at `https://rareui.in/r/...` permanently forward to `https://shitui.in/r/...` with full cross-origin (CORS) headers intact.
-- **`components.json` Registries**: If you have `"@rareui": "https://rareui.in/r/{name}.json"` in your project, it will continue to resolve seamlessly.
+- **Web Traffic**: Update bookmarks and links from `rareui.in/docs/...` to `shitui.in/docs/...`.
+- **Registry URLs**: Point direct component endpoints to `https://shitui.in/r/...`.
+- **`components.json` Registries**: Replace `"@rareui": "https://rareui.in/r/{name}.json"` with `"@shitui": "https://shitui.in/r/{name}.json"`.
 
 ---
 

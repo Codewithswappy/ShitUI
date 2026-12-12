@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: Report a bug or issue with RareUI
+description: Report a bug or issue with ShitUI
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
@@ -72,8 +72,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: RareUI Version
-      description: What version of RareUI are you using?
+      label: ShitUI Version
+      description: What version of ShitUI are you using?
       placeholder: "0.1.5"
 
   - type: dropdown

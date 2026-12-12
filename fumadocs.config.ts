@@ -4,7 +4,7 @@ export default {
     sidebar: {
       defaultOpenLevel: Infinity,
       banner: {
-        text: 'RareUI Component Library',
+        text: 'ShitUI Component Library',
         variant: 'rainbow',
       },
     },

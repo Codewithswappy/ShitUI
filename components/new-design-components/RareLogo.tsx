@@ -168,7 +168,7 @@ export function RareLogo({
       height={size || 24}
       fill="none"
       className={className}
-      aria-label="RareUI Logo"
+      aria-label="ShitUI Logo"
       initial={animated ? 'hidden' : false}
       animate={animated ? 'visible' : undefined}
       whileHover={animated && animateOnHover ? 'hover' : undefined}

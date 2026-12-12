@@ -1,5 +1,5 @@
 name: 💡 Feature Request
-description: Suggest a new component or feature for RareUI
+description: Suggest a new component or feature for ShitUI
 title: "[Feature]: "
 labels: ["enhancement", "feature-request"]
 body:
@@ -95,5 +95,5 @@ body:
       options:
         - label: I have searched existing issues to avoid duplicates
           required: true
-        - label: This feature request is related to RareUI specifically
+        - label: This feature request is related to ShitUI specifically
           required: true

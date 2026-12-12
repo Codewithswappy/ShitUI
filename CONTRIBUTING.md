@@ -50,7 +50,7 @@ The Liquid Button doesn't animate on hover in Safari.
 
 **Steps to Reproduce**
 
-1. Open https://rareui.in/docs/components/liquid-button
+1. Open https://shitui.in/docs/components/liquid-button
 2. Hover over the button
 3. No ripple effect appears
 

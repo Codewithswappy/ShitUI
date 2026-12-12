@@ -1,6 +1,6 @@
 ## 🎨 Show and Tell
 
-<!-- Share what you've built with RareUI! -->
+<!-- Share what you've built with ShitUI! -->
 
 ### Project Description
 
@@ -12,7 +12,7 @@
 
 ### Components Used
 
-<!-- Which RareUI components did you use? -->
+<!-- Which ShitUI components did you use? -->
 
 ### Screenshots/Demo
 

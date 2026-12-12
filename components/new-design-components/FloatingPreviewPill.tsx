@@ -403,7 +403,7 @@ export function FloatingPreviewPill({
 
   const buildPrompt = () => {
     const componentUrl = getComponentUrl();
-    return `I'm exploring this component from the RareUI documentation:
+    return `I'm exploring this component from the ShitUI documentation:
 ${componentUrl}
 
 Help me understand how to implement, customize, and use this component in my React, Tailwind CSS, and Framer Motion project.

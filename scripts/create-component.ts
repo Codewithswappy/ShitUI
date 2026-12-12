@@ -12,7 +12,7 @@ const question = (query: string): Promise<string> =>
   new Promise((resolve) => rl.question(query, resolve));
 
 async function main() {
-  console.log('🎨 Add a new RareUI Component');
+  console.log('🎨 Add a new ShitUI Component');
 
   const name = await question('Component Name (e.g., neon-button): ');
   if (!name) {
