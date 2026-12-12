@@ -11,12 +11,13 @@ import {
   SPONSOR_LINK,
   getSponsorUrl,
   type BillingCycle,
+  type TierPaymentUrls,
 } from '@/components/new-design-components/sponsors-data';
 import { useCurrency } from '@/lib/currency';
 import { CurrencySelector } from '@/components/new-design-components/CurrencySelector';
 import { IconBrandX } from '@tabler/icons-react';
 
-export function PricingPageContent() {
+export function PricingPageContent({ paymentUrls }: { paymentUrls?: TierPaymentUrls }) {
   const [cycle, setCycle] = useState<BillingCycle>('monthly');
   const currency = useCurrency();
 
@@ -55,7 +56,7 @@ export function PricingPageContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left: Lite Pricing Card */}
           <div className="lg:col-span-5 w-full max-w-[340px] sm:max-w-[360px] mx-auto lg:mx-0 shrink-0">
-            <PricingCard tier={liteTier} cycle={cycle} currencyState={currency} />
+            <PricingCard tier={liteTier} cycle={cycle} currencyState={currency} paymentUrls={paymentUrls} />
           </div>
 
           {/* Right: Pure Text Only */}
@@ -112,7 +113,7 @@ export function PricingPageContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left: Core Pricing Card */}
           <div className="lg:col-span-5 w-full max-w-[340px] sm:max-w-[360px] mx-auto lg:mx-0 shrink-0">
-            <PricingCard tier={coreTier} cycle={cycle} currencyState={currency} />
+            <PricingCard tier={coreTier} cycle={cycle} currencyState={currency} paymentUrls={paymentUrls} />
           </div>
 
           {/* Right: Pure Text Only */}
@@ -187,7 +188,7 @@ export function PricingPageContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           {/* Left: Max Pricing Card */}
           <div className="lg:col-span-5 w-full max-w-[340px] sm:max-w-[360px] mx-auto lg:mx-0 shrink-0">
-            <PricingCard tier={maxTier} cycle={cycle} currencyState={currency} />
+            <PricingCard tier={maxTier} cycle={cycle} currencyState={currency} paymentUrls={paymentUrls} />
           </div>
 
           {/* Right: Pure Text Only */}

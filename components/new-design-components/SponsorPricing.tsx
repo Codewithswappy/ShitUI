@@ -9,6 +9,7 @@ import {
   getTierPaymentUrl,
   type PricingTier,
   type BillingCycle,
+  type TierPaymentUrls,
 } from './sponsors-data';
 export { PRICING_TIERS, type PricingTier, type BillingCycle };
 import { IconCheck } from '@tabler/icons-react';
@@ -176,11 +177,13 @@ export function PricingCard({
   tier,
   cycle = 'monthly',
   currencyState,
+  paymentUrls,
   className,
 }: {
   tier: PricingTier;
   cycle?: BillingCycle;
   currencyState?: ReturnType<typeof useCurrency>;
+  paymentUrls?: TierPaymentUrls;
   className?: string;
 }) {
   const fallbackCurrency = useCurrency();
@@ -192,6 +195,7 @@ export function PricingCard({
   const savingsObj = currency.convert(tier.yearlySavings);
 
   const paymentUrl =
+    paymentUrls?.[tier.id]?.[cycle] ||
     getTierPaymentUrl(tier.id, cycle) ||
     (cycle === 'yearly' ? tier.yearlyPaymentUrl : tier.monthlyPaymentUrl) ||
     getSponsorUrl(SPONSOR_LINK);
@@ -304,7 +308,7 @@ export function PricingCard({
   );
 }
 
-export function SponsorPricing() {
+export function SponsorPricing({ paymentUrls }: { paymentUrls?: TierPaymentUrls }) {
   const [cycle, setCycle] = useState<BillingCycle>('monthly');
   const currency = useCurrency();
 
@@ -333,7 +337,13 @@ export function SponsorPricing() {
       <div className="mx-auto max-w-[880px]">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PRICING_TIERS.map((tier) => (
-            <PricingCard key={tier.id} tier={tier} cycle={cycle} currencyState={currency} />
+            <PricingCard
+              key={tier.id}
+              tier={tier}
+              cycle={cycle}
+              currencyState={currency}
+              paymentUrls={paymentUrls}
+            />
           ))}
         </div>
 

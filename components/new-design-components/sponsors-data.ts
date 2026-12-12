@@ -103,9 +103,9 @@ export interface PricingTier {
   tagline: string;
   price: number; // monthly default for backward compatibility
   monthlyPrice: number;
-  yearlyPrice: number; // effective per month when billed annually ($96, $200, $319)
-  yearlyTotal: number; // total annual charge ($1,152, $2,400, $3,828)
-  yearlySavings: number; // savings per year ($288, $600, $960)
+  yearlyPrice: number; // effective per month when billed annually ($79, $119, $176)
+  yearlyTotal: number; // total annual charge ($948, $1,428, $2,112)
+  yearlySavings: number; // savings per year ($240, $360, $528)
   featured?: boolean;
   buttonVariant: 'black' | 'primary';
   features: string[];
@@ -132,28 +132,45 @@ export function getDodoCheckoutUrl(val?: string, fallback = ''): string {
  * Prioritizes process.env.NEXT_PUBLIC_* and seamlessly falls back to the configured live product IDs.
  */
 export function getTierPaymentUrl(tierId: 'lite' | 'core' | 'max', cycle: BillingCycle = 'monthly'): string {
-  if (tierId === 'lite') {
-    const id = cycle === 'yearly'
-      ? (process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_YEARLY || 'pdt_0NsCpEuDaxKjlDIaEQQLr')
-      : (process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_MONTHLY || 'pdt_0NsCoTMahiXAp6f2X3X9g');
-    return `https://checkout.dodopayments.com/buy/${id.trim()}?quantity=1`;
-  }
-  if (tierId === 'core') {
-    const id = cycle === 'yearly'
-      ? (process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_YEARLY || 'pdt_0NsCppRWT0d2brXZem4E5')
-      : (process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_MONTHLY || 'pdt_0NsCpf3B8u0wqXKYEdms5');
-    return `https://checkout.dodopayments.com/buy/${id.trim()}?quantity=1`;
-  }
-  if (tierId === 'max') {
-    const id = cycle === 'yearly'
-      ? (process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_YEARLY || '')
-      : (process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_MONTHLY || 'pdt_0NsCqFfFLbKNnhutKAFgk');
-    if (!id || !id.trim()) {
-      return 'mailto:useshit.ui@gmail.com?subject=Max%20Yearly%20Sponsorship%20Inquiry';
-    }
-    return `https://checkout.dodopayments.com/buy/${id.trim()}?quantity=1`;
-  }
-  return '';
+  const idMap: Record<'lite' | 'core' | 'max', { monthly?: string; yearly?: string }> = {
+    lite: {
+      monthly: process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_MONTHLY,
+      yearly: process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_YEARLY,
+    },
+    core: {
+      monthly: process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_MONTHLY,
+      yearly: process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_YEARLY,
+    },
+    max: {
+      monthly: process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_MONTHLY,
+      yearly: process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_YEARLY,
+    },
+  };
+
+  const id = idMap[tierId]?.[cycle]?.trim();
+  return id ? `https://checkout.dodopayments.com/buy/${id}?quantity=1` : '';
+}
+
+export type TierPaymentUrls = Record<'lite' | 'core' | 'max', { monthly: string; yearly: string }>;
+
+/**
+ * Reads Dodo product IDs on the server (immune to client-bundle env caching).
+ */
+export function getServerTierPaymentUrls(): TierPaymentUrls {
+  return {
+    lite: {
+      monthly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_MONTHLY),
+      yearly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_LITE_YEARLY),
+    },
+    core: {
+      monthly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_MONTHLY),
+      yearly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_CORE_YEARLY),
+    },
+    max: {
+      monthly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_MONTHLY),
+      yearly: getDodoCheckoutUrl(process.env.NEXT_PUBLIC_DODO_PRODUCT_MAX_YEARLY),
+    },
+  };
 }
 
 export const PRICING_TIERS: PricingTier[] = [
@@ -161,11 +178,11 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'lite',
     name: 'Lite',
     tagline: 'Feather — lightweight and simple.',
-    price: 120,
-    monthlyPrice: 120,
-    yearlyPrice: 96,
-    yearlyTotal: 1152,
-    yearlySavings: 288,
+    price: 99,
+    monthlyPrice: 99,
+    yearlyPrice: 79,
+    yearlyTotal: 948,
+    yearlySavings: 240,
     buttonVariant: 'black',
     ctaText: 'Sponsor Lite',
     monthlyPaymentUrl: getTierPaymentUrl('lite', 'monthly'),
@@ -180,11 +197,11 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'core',
     name: 'Core',
     tagline: 'Layered shapes — foundation and essentials.',
-    price: 250,
-    monthlyPrice: 250,
-    yearlyPrice: 200,
-    yearlyTotal: 2400,
-    yearlySavings: 600,
+    price: 149,
+    monthlyPrice: 149,
+    yearlyPrice: 119,
+    yearlyTotal: 1428,
+    yearlySavings: 360,
     featured: true,
     buttonVariant: 'primary',
     ctaText: 'Sponsor Core',
@@ -203,11 +220,11 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'max',
     name: 'Max',
     tagline: 'Crown — premium and maximum capability.',
-    price: 399,
-    monthlyPrice: 399,
-    yearlyPrice: 319,
-    yearlyTotal: 3828,
-    yearlySavings: 960,
+    price: 220,
+    monthlyPrice: 220,
+    yearlyPrice: 176,
+    yearlyTotal: 2112,
+    yearlySavings: 528,
     buttonVariant: 'black',
     ctaText: 'Sponsor Max',
     monthlyPaymentUrl: getTierPaymentUrl('max', 'monthly'),

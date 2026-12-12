@@ -7,6 +7,7 @@ import {
   getSponsorUrl,
 } from '@/components/new-design-components/sponsors-data';
 import { SponsorPricing } from '@/components/new-design-components/SponsorPricing';
+import { getServerTierPaymentUrls } from '@/components/new-design-components/sponsors-data';
 import { TopNavigation } from '@/components/new-design-components/TopNavigation';
 import { NewFooter } from '@/components/new-design-components/NewFooter';
 import { IconArrowLeft, IconPlus } from '@tabler/icons-react';
@@ -557,7 +558,7 @@ export default function SponsorsPage() {
         {/* =================================================================== */}
         {/* SPONSORSHIP PRICING CARDS (At the end, below all sponsor tiers)    */}
         {/* =================================================================== */}
-        <SponsorPricing />
+        <SponsorPricing paymentUrls={getServerTierPaymentUrls()} />
       </div>
 
       <NewFooter />

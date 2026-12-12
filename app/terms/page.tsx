@@ -79,22 +79,22 @@ export default function TermsPage() {
             <ul className="list-disc list-inside space-y-1.5 pl-1">
               <li>
                 <strong className="text-foreground font-medium">Lite:</strong>{' '}
-                <span className="font-mono">$120/mo</span> or{' '}
-                <span className="font-mono">$96/mo billed annually ($1,152/yr)</span>. Includes logo
+                <span className="font-mono">$99/mo</span> or{' '}
+                <span className="font-mono">$79/mo billed annually ($948/yr)</span>. Includes logo
                 placement in the GitHub README, listing with a verified backlink on the sponsors page,
                 and your name highlighted in release changelogs.
               </li>
               <li>
                 <strong className="text-foreground font-medium">Core:</strong>{' '}
-                <span className="font-mono">$250/mo</span> or{' '}
-                <span className="font-mono">$200/mo billed annually ($2,400/yr)</span>. Includes logo
+                <span className="font-mono">$149/mo</span> or{' '}
+                <span className="font-mono">$119/mo billed annually ($1,428/yr)</span>. Includes logo
                 on the homepage bento grid and sponsors directory, documentation sidebar presence, a
                 larger README logo, and a dedicated shoutout on X.
               </li>
               <li>
                 <strong className="text-foreground font-medium">Max:</strong>{' '}
-                <span className="font-mono">$399/mo</span> or{' '}
-                <span className="font-mono">$319/mo billed annually ($3,828/yr)</span>. Includes premier
+                <span className="font-mono">$220/mo</span> or{' '}
+                <span className="font-mono">$176/mo billed annually ($2,112/yr)</span>. Includes premier
                 hero logo placement across all pages, priority building for your top feature or component
                 request, shoutouts across both X and LinkedIn, a personal follow-back on X, and a direct
                 communication channel with the founder.
