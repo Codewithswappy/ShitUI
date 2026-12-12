@@ -81,6 +81,26 @@ interface RatesCache {
 const RATES_CACHE_KEY = 'shitui_exchange_rates_cache';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
+// Public, no API key. Tried in order; the second is only called when the first fails.
+const RATE_SOURCES = [
+  'https://open.er-api.com/v6/latest/USD',
+  'https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD',
+];
+
+async function fetchUsdRates(): Promise<Record<string, number> | null> {
+  for (const url of RATE_SOURCES) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data?.rates) return data.rates;
+    } catch {
+      // Network error: try the next source
+    }
+  }
+  return null;
+}
+
 export function useCurrency() {
   const [currencyCode, setCurrencyCode] = useState<string>('USD');
   const [rates, setRates] = useState<Record<string, number>>({});
@@ -105,20 +125,19 @@ export function useCurrency() {
       }
     }
 
-    // Fetch live rates from open.er-api.com (public, zero API key required, reliable)
-    fetch('https://open.er-api.com/v6/latest/USD')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.rates) {
-          setRates(data.rates);
+    // If every source fails, the defaultRate values are used
+    fetchUsdRates()
+      .then((liveRates) => {
+        if (liveRates) {
+          setRates(liveRates);
           localStorage.setItem(
             RATES_CACHE_KEY,
-            JSON.stringify({ timestamp: Date.now(), rates: data.rates })
+            JSON.stringify({ timestamp: Date.now(), rates: liveRates })
           );
         }
       })
       .catch(() => {
-        // Network offline or failed: use default fallback rates
+        // localStorage unavailable: the rates are still set for this visit
       })
       .finally(() => {
         setIsLoaded(true);
