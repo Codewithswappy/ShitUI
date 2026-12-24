@@ -18,7 +18,8 @@ import { useSearchContext } from './search-context';
 import { NavPills } from './FilterPills';
 import { GitHubStarButton } from './GitHubStarButton';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
+import { ChristmasLogo } from './ChristmasLogo';
+import { ChristmasGiftDropButton } from './HeroCard';
 
 // ============================================================================
 // CUSTOM STREAMLINE SOLAR ICONS FOR HAMBURGER & CROSS
@@ -208,30 +209,19 @@ export function TopNavigation({
   return (
     <>
       <header
-        className={cn(
-          'sticky top-0 z-50 w-full select-none transition-all duration-200',
-          isScrolled
-            ? 'bg-background'
-            : 'bg-background'
-        )}
+        className="sticky top-0 z-50 w-full select-none bg-transparent transition-all duration-200"
       >
-        <div className="mx-auto flex h-12 max-w-[1700px] items-center justify-between px-4 sm:px-8 lg:px-12">
-          {/* Left: Brand Logo (fixed balanced width) */}
+        <div className="relative z-10 mx-auto flex h-20 max-w-[1700px] items-center justify-between px-4 sm:px-8 lg:px-12">
+          {/* Left: Brand Logo + Christmas Gift Box touching on right */}
           <div className="flex items-center w-28 sm:w-36 shrink-0">
             <Link
               href="/"
-              className="sponge-logo flex items-center select-none"
+              className="sponge-logo flex justify-center items-center select-none"
               aria-label="ShitUI Home"
             >
-              <Image
-                className="sponge-logo__mark h-[34px] w-[34px] object-contain"
-                src="/logo/shitlogo1.svg"
-                alt="ShitUI logo mark"
-                width={34}
-                height={34}
-                priority
-              />
+              <ChristmasLogo size={44} className="sponge-logo__mark" />
             </Link>
+            <ChristmasGiftDropButton size={44} className="-ml-1.5 mt-11 shrink-0" />
           </div>
 
           {/* Center: Pill Navigation (desktop only, centered) */}
@@ -299,14 +289,7 @@ export function TopNavigation({
                 className="sponge-logo flex items-center select-none"
                 aria-label="ShitUI Home"
               >
-                <Image
-                  className="sponge-logo__mark h-[34px] w-[34px] object-contain"
-                  src="/logo/shitlogo1.svg"
-                  alt="ShitUI logo mark"
-                  width={34}
-                  height={34}
-                  priority
-                />
+                <ChristmasLogo size={38} className="sponge-logo__mark" />
               </Link>
 
               {/* Right: GitHub Stars + Theme Toggle + Close (Cross) Button */}

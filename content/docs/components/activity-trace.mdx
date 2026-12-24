@@ -1,0 +1,81 @@
+---
+title: Activity Trace
+category: AI Elements
+description: Collapsible timeline trace for displaying nested agent steps, durations, and streaming status.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ActivityTraceDemo } from '@/components/demos/ai-elements/activity-trace-demo';
+
+<Preview
+  component="activity-trace"
+  cliCommand="npx shadcn@latest add @shitui/activity-trace"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ActivityTraceDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Trace, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLine, TraceIcon, TraceTitle } from '@/components/shitui/ActivityTrace';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Collapsible timeline trace for displaying nested agent steps, durations, and streaming status.',
+      code: `<Trace>
+  <TraceCollapsible defaultExpanded>
+    <TraceCollapsibleTrigger>
+      <TraceLine status="running">
+        <TraceTitle status="running">Searching project files</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <TraceLine>
+        <TraceTitle>Read app/page.tsx</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Composable Trace Primitives',
+      description: 'Includes Trace, TraceCollapsible, TraceLine, TraceIcon, TraceTitle, and TraceDescription.',
+    },
+    {
+      title: 'Measured Smooth Collapse',
+      description: 'ResizeObserver-backed height and blur transitions prevent layout jumps during streaming.',
+    },
+    {
+      title: 'Status-Aware Styling',
+      description: 'Built-in running shimmer, error, pending, and complete visual states.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'external',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the external prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    }
+  ]}
+/>

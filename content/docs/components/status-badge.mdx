@@ -1,0 +1,71 @@
+---
+title: Status Badge
+category: Components
+description: Compact semantic status pill for agent states, counts, links, and metadata labels.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { StatusBadgeDemo } from '@/components/demos/status-badge-demo';
+
+<Preview
+  component="status-badge"
+  cliCommand="npx shadcn@latest add @shitui/status-badge"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <StatusBadgeDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Badge } from '@/components/shitui/StatusBadge';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Compact semantic status pill for agent states, counts, links, and metadata labels.',
+      code: `<Badge variant="secondary">
+  <BadgeCheck data-icon="inline-start" />
+  Verified
+</Badge>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Five Built-in Variants',
+      description: 'Supports default, secondary, destructive, outline, and ghost styles.',
+    },
+    {
+      title: 'Inline Icon Slots',
+      description: 'Automatically sizes data-icon="inline-start" and inline-end icons.',
+    },
+    {
+      title: 'Polymorphic Render Prop',
+      description: 'Render badges as interactive links or buttons with full focus ring support.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      type: 'BadgeVariant',
+      default: 'undefined',
+      description: 'Configures the variant prop.',
+    },
+    {
+      name: 'render',
+      type: 'React.ReactElement<React.HTMLAttributes<HTMLElement>>',
+      default: 'undefined',
+      description: 'Optional element to render as (e.g. <a href="..." />) while keeping Badge styling',
+    }
+  ]}
+/>

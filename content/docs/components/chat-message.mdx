@@ -1,0 +1,74 @@
+---
+title: Chat Message
+category: AI Elements
+description: Composable chat message container with role alignment, avatar anchoring, and footer actions.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ChatMessageDemo } from '@/components/demos/ai-elements/chat-message-demo';
+
+<Preview
+  component="chat-message"
+  cliCommand="npx shadcn@latest add @shitui/chat-message"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ChatMessageDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Message, MessageAvatar, MessageContent, MessageFooter, MessageActions, MessageCopyButton } from '@/components/shitui/ChatMessage';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Composable chat message container with role alignment, avatar anchoring, and footer actions.',
+      code: `<Message align="start">
+  <MessageAvatar><Avatar size="sm"><AvatarFallback>AI</AvatarFallback></Avatar></MessageAvatar>
+  <MessageContent>
+    <Bubble align="start" variant="secondary"><BubbleContent>Latency dropped by 38%.</BubbleContent></Bubble>
+    <MessageFooter><MessageActions><MessageCopyButton value="Latency dropped by 38%." /></MessageActions></MessageFooter>
+  </MessageContent>
+</Message>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Role & Alignment',
+      description: 'Aligns user turns to end and assistant turns to start with flex-row-reverse support.',
+    },
+    {
+      title: 'Smart Avatar Anchoring',
+      description: 'MessageAvatar automatically shifts above MessageFooter to stay aligned with the bubble.',
+    },
+    {
+      title: 'Built-in Actions',
+      description: 'Includes MessageActions, MessageAction toggles, and MessageCopyButton.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Content rendered inside ChatMessage.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional Tailwind CSS class names for custom styling.',
+    }
+  ]}
+/>

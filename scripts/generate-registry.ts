@@ -132,7 +132,7 @@ function extractDeps(content: string): { deps: string[]; registryDeps: string[] 
 
     if (importPath.startsWith('@/components/shitui/')) {
       const compName = importPath.split('/').pop();
-      if (compName) registryDeps.add(pascalToKebab(compName));
+      if (compName) registryDeps.add(`https://shitui.in/r/${pascalToKebab(compName)}.json`);
     } else if (!importPath.startsWith('.') && !importPath.startsWith('@/')) {
       let packageName = importPath;
       if (packageName.startsWith('@')) {
@@ -202,12 +202,19 @@ function generate() {
         if (file === 'index.ts' || file === 'index.tsx') continue;
 
         const filePath = path.join(folderPath, file);
-        const content = fs.readFileSync(filePath, 'utf-8');
+        const rawContent = fs.readFileSync(filePath, 'utf-8');
         const kebab = pascalToKebab(entry.name);
 
-        const { deps, registryDeps } = extractDeps(content);
+        const { deps, registryDeps } = extractDeps(rawContent);
         deps.forEach((d) => allDeps.add(d));
         registryDeps.forEach((rd) => allRegistryDeps.add(rd));
+
+        // Rewrite internal @/components/shitui/<PascalName> imports to standard @/components/ui/<kebab>
+        // so shadcn CLI automatically maps them to the user's configured aliases.ui directory.
+        const content = rawContent.replace(
+          /from\s+(['"])@\/components\/shitui\/([^'"/]+)\1/g,
+          (_m, quote, compName) => `from ${quote}@/components/ui/${pascalToKebab(compName)}${quote}`
+        );
 
         // Use standard shadcn "ui/<kebab>.tsx" path so shadcn CLI routes it directly to @/components/ui/<kebab>.tsx
         componentFiles.push({

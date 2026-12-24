@@ -33,6 +33,14 @@ export const sidebarData = [
         "href": "/docs/components/animated-tab"
       },
       {
+        "title": "Avatar",
+        "href": "/docs/components/avatar"
+      },
+      {
+        "title": "Dropdown Menu",
+        "href": "/docs/components/dropdown-menu"
+      },
+      {
         "title": "Dynamic Island Navigation",
         "href": "/docs/components/dynamic-island-nav"
       },
@@ -70,6 +78,10 @@ export const sidebarData = [
         "href": "/docs/components/loading-spinner"
       },
       {
+        "title": "Marker",
+        "href": "/docs/components/marker"
+      },
+      {
         "title": "Premium Button",
         "href": "/docs/components/premium-button"
       },
@@ -78,8 +90,121 @@ export const sidebarData = [
         "href": "/docs/components/retro-pixel-button"
       },
       {
+        "title": "Status Badge",
+        "href": "/docs/components/status-badge"
+      },
+      {
         "title": "Toast Tabs",
         "href": "/docs/components/toast-tabs"
+      }
+    ]
+  },
+  {
+    "title": "AI Elements",
+    "items": [
+      {
+        "title": "Action Confirmation",
+        "href": "/docs/components/action-confirmation"
+      },
+      {
+        "title": "Activity Trace",
+        "href": "/docs/components/activity-trace"
+      },
+      {
+        "title": "Chain of Thought",
+        "href": "/docs/components/chain-of-thought"
+      },
+      {
+        "title": "Chat Message",
+        "href": "/docs/components/chat-message"
+      },
+      {
+        "title": "Chat Thread",
+        "href": "/docs/components/chat-thread"
+      },
+      {
+        "title": "Code Block",
+        "href": "/docs/components/code-block"
+      },
+      {
+        "title": "Command Terminal",
+        "href": "/docs/components/command-terminal"
+      },
+      {
+        "title": "Context Token Meter",
+        "href": "/docs/components/context-token-meter"
+      },
+      {
+        "title": "Conversation Checkpoint",
+        "href": "/docs/components/conversation-checkpoint"
+      },
+      {
+        "title": "Error Stack Trace",
+        "href": "/docs/components/error-stack-trace"
+      },
+      {
+        "title": "Execution Plan",
+        "href": "/docs/components/execution-plan"
+      },
+      {
+        "title": "File Diff Tree",
+        "href": "/docs/components/file-diff-tree"
+      },
+      {
+        "title": "Inline Citation",
+        "href": "/docs/components/inline-citation"
+      },
+      {
+        "title": "Live Task Row",
+        "href": "/docs/components/live-task-row"
+      },
+      {
+        "title": "Message Bubble",
+        "href": "/docs/components/message-bubble"
+      },
+      {
+        "title": "Message Scroller",
+        "href": "/docs/components/message-scroller"
+      },
+      {
+        "title": "Model Effort Selector",
+        "href": "/docs/components/model-effort-selector"
+      },
+      {
+        "title": "Prompt Suggestions",
+        "href": "/docs/components/prompt-suggestions"
+      },
+      {
+        "title": "Reasoning Trace",
+        "href": "/docs/components/reasoning-trace"
+      },
+      {
+        "title": "Smart Prompt Input",
+        "href": "/docs/components/smart-prompt-input"
+      },
+      {
+        "title": "Source Links",
+        "href": "/docs/components/source-links"
+      },
+      {
+        "title": "Subagent Run",
+        "href": "/docs/components/subagent-run"
+      },
+      {
+        "title": "Task Queue",
+        "href": "/docs/components/task-queue"
+      },
+      {
+        "title": "Test Suite Results",
+        "href": "/docs/components/test-suite-results"
+      },
+      {
+        "title": "Thinking Orb",
+        "href": "/docs/components/thinking-orb"
+      },
+      {
+        "title": "Tool Call Inspector",
+        "href": "/docs/components/tool-call-inspector"
       }
     ]
   },

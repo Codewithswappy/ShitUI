@@ -312,6 +312,307 @@ export const COMPONENT_DETAILS_REGISTRY: Record<string, ComponentDetails> = {
     ],
     credit: DEFAULT_CREDIT,
   },
+
+  // AI Elements Registry Entries
+  'action-confirmation': {
+    title: 'Action Confirmation',
+    description: 'Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions.',
+    tags: ["AI","Approval","Confirmation","Tool","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Tool Call Inspector","href":"/docs/components/tool-call-inspector"},{"title":"Command Terminal","href":"/docs/components/command-terminal"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'activity-trace': {
+    title: 'Activity Trace',
+    description: 'Collapsible timeline trace for displaying nested agent steps, durations, and streaming status.',
+    tags: ["AI","Trace","Timeline","Collapsible","Streaming"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Live Task Row","href":"/docs/components/live-task-row"},{"title":"Chain of Thought","href":"/docs/components/chain-of-thought"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'avatar': {
+    title: 'Avatar',
+    description: 'Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts.',
+    tags: ["Avatar","Identity","Badge","Group","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Chat Message","href":"/docs/components/chat-message"},{"title":"Message Bubble","href":"/docs/components/message-bubble"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'chain-of-thought': {
+    title: 'Chain of Thought',
+    description: 'Structured multi-step reasoning chain with collapsible tool badges and search previews.',
+    tags: ["AI","Reasoning","Steps","Collapsible","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Reasoning Trace","href":"/docs/components/reasoning-trace"},{"title":"Activity Trace","href":"/docs/components/activity-trace"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'chat-message': {
+    title: 'Chat Message',
+    description: 'Composable chat message container with role alignment, avatar anchoring, and footer actions.',
+    tags: ["AI","Chat","Message","Actions","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Message Bubble","href":"/docs/components/message-bubble"},{"title":"Chat Thread","href":"/docs/components/chat-thread"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'chat-thread': {
+    title: 'Chat Thread',
+    description: 'Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer.',
+    tags: ["AI","Chat","Thread","Layout","Streaming"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Message Scroller","href":"/docs/components/message-scroller"},{"title":"Smart Prompt Input","href":"/docs/components/smart-prompt-input"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'code-block': {
+    title: 'Code Block',
+    description: 'Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy.',
+    tags: ["Code","Syntax","Diff","Copy","Collapsible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Command Terminal","href":"/docs/components/command-terminal"},{"title":"Error Stack Trace","href":"/docs/components/error-stack-trace"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'command-terminal': {
+    title: 'Command Terminal',
+    description: 'Streaming shell command trace with live output, exit-code error states, and copyable terminal output.',
+    tags: ["AI","Terminal","CLI","Streaming","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Code Block","href":"/docs/components/code-block"},{"title":"Test Suite Results","href":"/docs/components/test-suite-results"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'context-token-meter': {
+    title: 'Context Token Meter',
+    description: 'Interactive context window usage meter with segmented category breakdown and hover card.',
+    tags: ["AI","Tokens","Context","Meter","HoverCard"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Model Effort Selector","href":"/docs/components/model-effort-selector"},{"title":"Inline Citation","href":"/docs/components/inline-citation"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'conversation-checkpoint': {
+    title: 'Conversation Checkpoint',
+    description: 'Conversation branch marker allowing users to restore thread state back to an earlier turn.',
+    tags: ["AI","Checkpoint","Restore","Thread","Marker"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Marker","href":"/docs/components/marker"},{"title":"Chat Thread","href":"/docs/components/chat-thread"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'dropdown-menu': {
+    title: 'Dropdown Menu',
+    description: 'Accessible floating menu with keyboard navigation, nested submenus, checkboxes, and radio groups.',
+    tags: ["Menu","Dropdown","Submenu","Keyboard","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Model Effort Selector","href":"/docs/components/model-effort-selector"},{"title":"Avatar","href":"/docs/components/avatar"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'error-stack-trace': {
+    title: 'Error Stack Trace',
+    description: 'Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering.',
+    tags: ["AI","Error","StackTrace","Debug","Collapsible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Test Suite Results","href":"/docs/components/test-suite-results"},{"title":"Command Terminal","href":"/docs/components/command-terminal"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'execution-plan': {
+    title: 'Execution Plan',
+    description: 'Step-by-step agent execution plan with progress counters, live running status, and collapsible details.',
+    tags: ["AI","Plan","Steps","Streaming","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Task Queue","href":"/docs/components/task-queue"},{"title":"Live Task Row","href":"/docs/components/live-task-row"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'file-diff-tree': {
+    title: 'File Diff Tree',
+    description: 'Interactive file-system tree displaying agent-modified, added, and deleted files with diff indicators.',
+    tags: ["AI","Files","Tree","Diff","Collapsible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Code Block","href":"/docs/components/code-block"},{"title":"Live Task Row","href":"/docs/components/live-task-row"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'inline-citation': {
+    title: 'Inline Citation',
+    description: 'Compact inline source badge with multi-slide hover card, domain favicons, and keyboard navigation.',
+    tags: ["AI","Citation","Sources","HoverCard","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Source Links","href":"/docs/components/source-links"},{"title":"Context Token Meter","href":"/docs/components/context-token-meter"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'live-task-row': {
+    title: 'Live Task Row',
+    description: 'Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete.',
+    tags: ["AI","Task","Streaming","Trace","Steps"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Activity Trace","href":"/docs/components/activity-trace"},{"title":"Execution Plan","href":"/docs/components/execution-plan"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'marker': {
+    title: 'Marker',
+    description: 'Inline conversation marker supporting default, bordered, labeled separator, shimmer status, and link variants.',
+    tags: ["AI","Marker","Separator","Status","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Conversation Checkpoint","href":"/docs/components/conversation-checkpoint"},{"title":"Activity Trace","href":"/docs/components/activity-trace"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'message-bubble': {
+    title: 'Message Bubble',
+    description: 'Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps.',
+    tags: ["Chat","Bubble","Reactions","Group","UI"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Chat Message","href":"/docs/components/chat-message"},{"title":"Message Scroller","href":"/docs/components/message-scroller"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'message-scroller': {
+    title: 'Message Scroller',
+    description: 'Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill.',
+    tags: ["Chat","Scroll","Viewport","Streaming","UX"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Chat Thread","href":"/docs/components/chat-thread"},{"title":"Message Bubble","href":"/docs/components/message-bubble"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'model-effort-selector': {
+    title: 'Model Effort Selector',
+    description: 'Model and reasoning-effort picker with provider icons, capability tags, and keyboard search.',
+    tags: ["AI","Model","Selector","Effort","Dropdown"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Smart Prompt Input","href":"/docs/components/smart-prompt-input"},{"title":"Context Token Meter","href":"/docs/components/context-token-meter"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'prompt-suggestions': {
+    title: 'Prompt Suggestions',
+    description: 'Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling.',
+    tags: ["AI","Prompts","Suggestions","Chips","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Smart Prompt Input","href":"/docs/components/smart-prompt-input"},{"title":"Chat Thread","href":"/docs/components/chat-thread"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'reasoning-trace': {
+    title: 'Reasoning Trace',
+    description: 'Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace.',
+    tags: ["AI","Reasoning","Thinking","Streaming","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Chain of Thought","href":"/docs/components/chain-of-thought"},{"title":"Thinking Orb","href":"/docs/components/thinking-orb"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'smart-prompt-input': {
+    title: 'Smart Prompt Input',
+    description: 'Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state.',
+    tags: ["AI","Input","Composer","Mentions","Attachments"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Prompt Suggestions","href":"/docs/components/prompt-suggestions"},{"title":"Model Effort Selector","href":"/docs/components/model-effort-selector"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'source-links': {
+    title: 'Source Links',
+    description: 'Collapsible cited-sources bar with stacked domain favicons and expandable reference list.',
+    tags: ["AI","Sources","Citations","Links","Collapsible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Inline Citation","href":"/docs/components/inline-citation"},{"title":"Chat Thread","href":"/docs/components/chat-thread"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'status-badge': {
+    title: 'Status Badge',
+    description: 'Compact semantic status pill for agent states, counts, links, and metadata labels.',
+    tags: ["Badge","Pill","Status","UI","Accessible"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Marker","href":"/docs/components/marker"},{"title":"Source Links","href":"/docs/components/source-links"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'subagent-run': {
+    title: 'Subagent Run',
+    description: 'Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output.',
+    tags: ["AI","Subagent","Agent","Trace","Tools"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Tool Call Inspector","href":"/docs/components/tool-call-inspector"},{"title":"Activity Trace","href":"/docs/components/activity-trace"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'task-queue': {
+    title: 'Task Queue',
+    description: 'Agent todo queue split into collapsible To do and Completed sections with live shimmer progress.',
+    tags: ["AI","Queue","Todos","Streaming","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Execution Plan","href":"/docs/components/execution-plan"},{"title":"Live Task Row","href":"/docs/components/live-task-row"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'test-suite-results': {
+    title: 'Test Suite Results',
+    description: 'Test runner trace summarizing passed and failed suites with expandable failure stack traces.',
+    tags: ["AI","Tests","Suites","Errors","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Error Stack Trace","href":"/docs/components/error-stack-trace"},{"title":"Command Terminal","href":"/docs/components/command-terminal"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'thinking-orb': {
+    title: 'Thinking Orb',
+    description: 'Animated AI presence orb with 9 distinct particle states and optional cursor gravity.',
+    tags: ["AI","Orb","Canvas","Particle","Animation"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Reasoning Trace","href":"/docs/components/reasoning-trace"},{"title":"Live Task Row","href":"/docs/components/live-task-row"}],
+    credit: DEFAULT_CREDIT,
+  },
+
+  'tool-call-inspector': {
+    title: 'Tool Call Inspector',
+    description: 'Collapsible tool-call inspector with input/output JSON payloads, approval flow, and error states.',
+    tags: ["AI","Tools","Inspector","JSON","Trace"],
+    version: 'v1.0.0',
+    lastUpdated: 'Dec 2026',
+    related: [{"title":"Action Confirmation","href":"/docs/components/action-confirmation"},{"title":"Subagent Run","href":"/docs/components/subagent-run"}],
+    credit: DEFAULT_CREDIT,
+  },
 };
 
 export function normalizeSlug(pathnameOrSlug?: string): string {

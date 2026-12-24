@@ -1,0 +1,78 @@
+---
+title: Conversation Checkpoint
+category: AI Elements
+description: Conversation branch marker allowing users to restore thread state back to an earlier turn.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ConversationCheckpointDemo } from '@/components/demos/ai-elements/conversation-checkpoint-demo';
+
+<Preview
+  component="conversation-checkpoint"
+  cliCommand="npx shadcn@latest add @shitui/conversation-checkpoint"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ConversationCheckpointDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Checkpoint, restoreMessagesAtCheckpoint } from '@/components/shitui/ConversationCheckpoint';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Conversation branch marker allowing users to restore thread state back to an earlier turn.',
+      code: `<Checkpoint
+  label="Pricing card ready"
+  timestamp="10:42 AM"
+  onRestore={() => setMessages((prev) => restoreMessagesAtCheckpoint(prev, id))}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'One-Click Thread Rewind',
+      description: 'Includes restoreMessagesAtCheckpoint helper to slice messages cleanly back to a checkpoint.',
+    },
+    {
+      title: 'Inline & Pill Variants',
+      description: 'Renders as a centered separator line with timestamp or a compact pill.',
+    },
+    {
+      title: 'Smooth Micro-Interactions',
+      description: 'Subtle hover, tap, and icon rotation animations with WCAG 2.2 AA focus states.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'restored',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the restored prop.',
+    },
+    {
+      name: 'tooltip',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the tooltip prop.',
+    },
+    {
+      name: 'onRestore',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Configures the onRestore prop.',
+    }
+  ]}
+/>

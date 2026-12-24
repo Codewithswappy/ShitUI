@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { DuoGithub } from './DuoIcons';
+import { SnowCap } from './SnowCap';
 
 // Official GitHub Mark SVG
 function GithubMarkIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -139,20 +140,22 @@ export function GitHubStarButton({
       : starCount;
 
   return (
-    <a
-      href="https://github.com/Codewithswappy/ShitUI"
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      title="Star ShitUI on GitHub"
-      aria-label={`Star ShitUI on GitHub (${formattedStars} stars)`}
-      className={cn(
-        'group relative inline-flex items-center gap-1.5 rounded-lg bg-[#3074fe] text-white shadow-pill-glow select-none cursor-pointer active:scale-95 transition-all duration-200 overflow-hidden shrink-0',
-        size === 'sm' ? 'h-8 px-2.5 text-xs' : 'h-10 px-3.5 text-xs sm:text-sm font-medium',
-        className
-      )}
-    >
+    <div className="relative inline-flex shrink-0">
+      <SnowCap variant="button" />
+      <a
+        href="https://github.com/Codewithswappy/ShitUI"
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        title="Star ShitUI on GitHub"
+        aria-label={`Star ShitUI on GitHub (${formattedStars} stars)`}
+        className={cn(
+          'group relative inline-flex items-center gap-1.5 rounded-lg bg-[#3074fe] text-white shadow-pill-glow select-none cursor-pointer active:scale-95 transition-all duration-200 overflow-hidden shrink-0',
+          size === 'sm' ? 'h-8 px-2.5 text-xs' : 'h-10 px-3.5 text-xs sm:text-sm font-medium',
+          className
+        )}
+      >
       {/* Icon Swap Container with Liquid Bouncy Spring Animation */}
       <div className="relative flex h-4 w-4 shrink-0 items-center justify-center">
         {/* 1. GitHub Icon (Default state, exits on hover) */}
@@ -206,7 +209,8 @@ export function GitHubStarButton({
       >
         {formattedStars}
       </motion.span>
-    </a>
+      </a>
+    </div>
   );
 }
 

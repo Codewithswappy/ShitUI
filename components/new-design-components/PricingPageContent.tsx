@@ -89,7 +89,7 @@ export function PricingPageContent({ paymentUrls }: { paymentUrls?: TierPaymentU
                   Listed on the Sponsors Page with a Backlink
                 </h3>
                 <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
-                  A permanent listing on our dedicated <Link href="/sponsors" className="text-primary hover:underline">/sponsors</Link> directory page. This gives your website direct referral traffic and a strong backlink from an active developer domain.
+                  A dedicated listing on our <Link href="/sponsors" className="text-primary hover:underline">/sponsors</Link> directory page for the duration of your sponsorship. This gives your website direct referral traffic and a strong backlink from an active developer domain.
                 </p>
               </div>
 

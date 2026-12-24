@@ -1,0 +1,65 @@
+---
+title: Prompt Suggestions
+category: AI Elements
+description: Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { PromptSuggestionsDemo } from '@/components/demos/ai-elements/prompt-suggestions-demo';
+
+<Preview
+  component="prompt-suggestions"
+  cliCommand="npx shadcn@latest add @shitui/prompt-suggestions"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <PromptSuggestionsDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Suggestions, Suggestion } from '@/components/shitui/PromptSuggestions';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling.',
+      code: `<Suggestions>
+  <Suggestion suggestion="Summarize this pull request" onClick={handleSelect} />
+  <Suggestion suggestion="Write unit tests for auth" onClick={handleSelect} />
+</Suggestions>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Dynamic Edge Fade',
+      description: 'Automatically masks left/right edges when chips overflow horizontally.',
+    },
+    {
+      title: 'Keyboard Arrow Navigation',
+      description: 'Step through suggestion chips with ArrowLeft, ArrowRight, Home, and End.',
+    },
+    {
+      title: 'Wrap or Scroll Modes',
+      description: 'Use default horizontal scroll or wrap prop for multi-line chip grids.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'wrap',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Wrap chips onto multiple lines instead of horizontal scroll with edge fade.',
+    }
+  ]}
+/>

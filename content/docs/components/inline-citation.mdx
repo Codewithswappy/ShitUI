@@ -1,0 +1,113 @@
+---
+title: Inline Citation
+category: AI Elements
+description: Compact inline source badge with multi-slide hover card, domain favicons, and keyboard navigation.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { InlineCitationDemo } from '@/components/demos/ai-elements/inline-citation-demo';
+
+<Preview
+  component="inline-citation"
+  cliCommand="npx shadcn@latest add @shitui/inline-citation"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <InlineCitationDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { InlineCitation } from '@/components/shitui/InlineCitation';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Compact inline source badge with multi-slide hover card, domain favicons, and keyboard navigation.',
+      code: `<p>
+  Annual plans include a 20% discount
+  <InlineCitation
+    index={1}
+    domain="react.dev"
+    title="Volume Pricing Policy"
+    excerpt="15+ annual seats qualify for a 20% tier discount."
+    href="https://react.dev"
+  />
+</p>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Number, Pill & Bracket Markers',
+      description: 'Switch between numeric badges, domain pills, and bracketed citations.',
+    },
+    {
+      title: 'Multi-Source Carousel',
+      description: 'Step through multiple cited sources inside a single hover card with ArrowLeft/ArrowRight.',
+    },
+    {
+      title: 'Touch & Keyboard Accessible',
+      description: 'Opens on hover, focus, or tap and dismisses cleanly with Escape.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'sources',
+      type: 'InlineCitationSourceItem[]',
+      default: 'undefined',
+      description: 'Configures the sources prop.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the delay prop.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the closeDelay prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

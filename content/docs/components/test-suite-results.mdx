@@ -1,0 +1,113 @@
+---
+title: Test Suite Results
+category: AI Elements
+description: Test runner trace summarizing passed and failed suites with expandable failure stack traces.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { TestSuiteResultsDemo } from '@/components/demos/ai-elements/test-suite-results-demo';
+
+<Preview
+  component="test-suite-results"
+  cliCommand="npx shadcn@latest add @shitui/test-suite-results"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <TestSuiteResultsDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { TestResults } from '@/components/shitui/TestSuiteResults';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Test runner trace summarizing passed and failed suites with expandable failure stack traces.',
+      code: `<TestResults
+  isStreaming={isStreaming}
+  suites={[
+    {
+      id: 'auth',
+      file: 'auth.test.ts',
+      cases: [{ id: '1', name: 'signs session cookie', status: 'passed', durationMs: 12 }],
+    },
+  ]}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Suite & Case Aggregation',
+      description: 'Automatically summarizes passed, failed, skipped counts and total duration.',
+    },
+    {
+      title: 'Auto-Expand Failures',
+      description: 'Opens failed suites and test cases automatically so errors are immediately visible.',
+    },
+    {
+      title: 'Measured Collapse Motion',
+      description: 'Smooth ResizeObserver-measured height and blur transitions.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'suites',
+      type: 'TestSuiteResult[]',
+      default: 'undefined',
+      description: 'Configures the suites prop.',
+    },
+    {
+      name: 'summary',
+      type: 'TestSummary',
+      default: 'undefined',
+      description: 'Configures the summary prop.',
+    },
+    {
+      name: 'isStreaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isStreaming prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

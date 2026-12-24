@@ -1,0 +1,120 @@
+---
+title: Error Stack Trace
+category: AI Elements
+description: Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ErrorStackTraceDemo } from '@/components/demos/ai-elements/error-stack-trace-demo';
+
+<Preview
+  component="error-stack-trace"
+  cliCommand="npx shadcn@latest add @shitui/error-stack-trace"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ErrorStackTraceDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { StackTrace } from '@/components/shitui/ErrorStackTrace';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering.',
+      code: `<StackTrace
+  errorName="TypeError"
+  message="Cannot read properties of undefined (reading 'seats')"
+  frames={[{ fn: 'calculateDiscount', location: 'lib/pricing.ts:42:18' }]}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Internal Frame Filtering',
+      description: 'Toggle visibility of framework and node_modules frames with a single click.',
+    },
+    {
+      title: 'Interactive Frame Selection',
+      description: 'Attach onFrameClick to jump to or preview source lines for any stack frame.',
+    },
+    {
+      title: 'One-Click Copy',
+      description: 'Copies the formatted error message and full stack trace to the clipboard.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'errorName',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the errorName prop.',
+    },
+    {
+      name: 'message',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the message prop.',
+    },
+    {
+      name: 'frames',
+      type: 'StackFrame[]',
+      default: 'undefined',
+      description: 'Configures the frames prop.',
+    },
+    {
+      name: 'trace',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional raw stack string (auto-parsed when `frames` is omitted).',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'defaultShowInternal',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultShowInternal prop.',
+    },
+    {
+      name: 'onFrameClick',
+      type: '(frame: StackFrame) => void',
+      default: 'undefined',
+      description: 'Configures the onFrameClick prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Configures the children prop.',
+    }
+  ]}
+/>

@@ -1,0 +1,66 @@
+---
+title: Avatar
+category: Components
+description: Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { AvatarDemo } from '@/components/demos/avatar-demo';
+
+<Preview
+  component="avatar"
+  cliCommand="npx shadcn@latest add @shitui/avatar"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <AvatarDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/shitui/Avatar';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts.',
+      code: `<Avatar>
+  <AvatarImage src="/avatar.png" alt="Assistant" />
+  <AvatarFallback>AI</AvatarFallback>
+  <AvatarBadge aria-label="Online" />
+</Avatar>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Sizes & Fallbacks',
+      description: 'Supports sm, default, and lg sizes with graceful image fallback initials.',
+    },
+    {
+      title: 'Status Badges',
+      description: 'Attach AvatarBadge for online indicators or verified checkmarks.',
+    },
+    {
+      title: 'AvatarGroup & Overflow',
+      description: 'Stack multiple avatars cleanly with AvatarGroupCount overflow pills.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'size',
+      type: 'AvatarSize',
+      default: 'undefined',
+      description: 'Configures the size prop.',
+    }
+  ]}
+/>

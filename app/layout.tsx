@@ -5,7 +5,6 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import { ThemeProvider } from 'next-themes';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { ViewTransitions } from 'next-view-transitions';
-import { RebrandBanner } from '@/components/new-design-components/RebrandBanner';
 import { SearchProvider } from '@/components/new-design-components/search-context';
 import { CommandPaletteModal } from '@/components/new-design-components/CommandPaletteModal';
 import { DatabuddyProvider } from '@databuddy/sdk/react';
@@ -391,7 +390,6 @@ export default function RootLayout({
           >
             <SearchProvider>
               <div className="flex min-h-screen flex-col">
-                <RebrandBanner />
                 {children}
               </div>
               <CommandPaletteModal />

@@ -1,0 +1,122 @@
+---
+title: Tool Call Inspector
+category: AI Elements
+description: Collapsible tool-call inspector with input/output JSON payloads, approval flow, and error states.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ToolCallInspectorDemo } from '@/components/demos/ai-elements/tool-call-inspector-demo';
+
+<Preview
+  component="tool-call-inspector"
+  cliCommand="npx shadcn@latest add @shitui/tool-call-inspector"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ToolCallInspectorDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ToolCall } from '@/components/shitui/ToolCallInspector';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Collapsible tool-call inspector with input/output JSON payloads, approval flow, and error states.',
+      code: `<ToolCall
+  name="query_logs"
+  title="Ran query_logs"
+  status="success"
+  input={{ service: 'checkout-api' }}
+  output={{ status: 200 }}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'AI SDK Tool Part States',
+      description: 'Maps input-streaming, input-available, approval-requested, output-available, and output-error.',
+    },
+    {
+      title: 'Inline or Sheet Output',
+      description: 'Display compact outputs inline or open long payloads in a slide-over sheet.',
+    },
+    {
+      title: 'Built-in Approval Actions',
+      description: 'Supports inline Approve/Deny callbacks when confirmation is required.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'name',
+      type: 'string',
+      default: 'required',
+      description: 'Configures the name prop.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the title prop.',
+    },
+    {
+      name: 'status',
+      type: 'ToolStatus',
+      default: 'undefined',
+      description: 'Configures the status prop.',
+    },
+    {
+      name: 'partState',
+      type: 'ToolPartState',
+      default: 'undefined',
+      description: 'Configures the partState prop.',
+    },
+    {
+      name: 'isStreaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isStreaming prop.',
+    },
+    {
+      name: 'isClientTool',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isClientTool prop.',
+    },
+    {
+      name: 'approved',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the approved prop.',
+    },
+    {
+      name: 'durationMs',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the durationMs prop.',
+    },
+    {
+      name: 'input',
+      type: 'Record<string, unknown> | string',
+      default: 'undefined',
+      description: 'Configures the input prop.',
+    },
+    {
+      name: 'output',
+      type: 'Record<string, unknown> | string',
+      default: 'undefined',
+      description: 'Configures the output prop.',
+    }
+  ]}
+/>

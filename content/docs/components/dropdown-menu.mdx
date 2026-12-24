@@ -1,0 +1,122 @@
+---
+title: Dropdown Menu
+category: Components
+description: Accessible floating menu with keyboard navigation, nested submenus, checkboxes, and radio groups.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { DropdownMenuDemo } from '@/components/demos/dropdown-menu-demo';
+
+<Preview
+  component="dropdown-menu"
+  cliCommand="npx shadcn@latest add @shitui/dropdown-menu"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <DropdownMenuDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/shitui/DropdownMenu';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Accessible floating menu with keyboard navigation, nested submenus, checkboxes, and radio groups.',
+      code: `<DropdownMenu>
+  <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onSelect={() => {}}>Profile</DropdownMenuItem>
+    <DropdownMenuItem onSelect={() => {}}>Settings</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Single & Multi Selection',
+      description: 'Supports standard actions, selectionMode="single" radio items, and selectionMode="multiple" checkboxes.',
+    },
+    {
+      title: 'Nested Submenus & Shortcuts',
+      description: 'Built-in DropdownMenuSub, DropdownMenuShortcut trailing slots, and destructive item styling.',
+    },
+    {
+      title: 'Full Keyboard Navigation',
+      description: 'Arrow keys, Home/End, Escape, and type-ahead support out of the box.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'selectionMode',
+      type: 'DropdownSelectionMode',
+      default: 'undefined',
+      description: 'Configures the selectionMode prop.',
+    },
+    {
+      name: 'value',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the value prop.',
+    },
+    {
+      name: 'defaultValue',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the defaultValue prop.',
+    },
+    {
+      name: 'onValueChange',
+      type: '(value: string) => void',
+      default: 'undefined',
+      description: 'Configures the onValueChange prop.',
+    },
+    {
+      name: 'selectedValues',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Configures the selectedValues prop.',
+    },
+    {
+      name: 'defaultSelectedValues',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Configures the defaultSelectedValues prop.',
+    },
+    {
+      name: 'onSelectedValuesChange',
+      type: '(values: string[]) => void',
+      default: 'undefined',
+      description: 'Configures the onSelectedValuesChange prop.',
+    }
+  ]}
+/>

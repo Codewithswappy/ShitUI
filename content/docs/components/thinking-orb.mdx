@@ -1,0 +1,98 @@
+---
+title: Thinking Orb
+category: AI Elements
+description: Animated AI presence orb with 9 distinct particle states and optional cursor gravity.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ThinkingOrbDemo } from '@/components/demos/ai-elements/thinking-orb-demo';
+
+<Preview
+  component="thinking-orb"
+  cliCommand="npx shadcn@latest add @shitui/thinking-orb"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ThinkingOrbDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ThinkingOrb } from '@/components/shitui/ThinkingOrb';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Animated AI presence orb with 9 distinct particle states and optional cursor gravity.',
+      code: `<ThinkingOrb state="working" size={32} cursorGravity />`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: '9 Semantic States',
+      description: 'Supports working, searching, solving, listening, connecting, composing, breathing, weaving, and shaping.',
+    },
+    {
+      title: 'Interactive Cursor Gravity',
+      description: 'Optional cursorGravity gently attracts particles toward the pointer.',
+    },
+    {
+      title: 'Reduced Motion & Pause Support',
+      description: 'Respects prefers-reduced-motion and supports explicit paused control.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'state',
+      type: 'ThinkingOrbState',
+      default: 'undefined',
+      description: 'Configures the state prop.',
+    },
+    {
+      name: 'size',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the size prop.',
+    },
+    {
+      name: 'speed',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the speed prop.',
+    },
+    {
+      name: 'dark',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the dark prop.',
+    },
+    {
+      name: 'paused',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the paused prop.',
+    },
+    {
+      name: 'cursorGravity',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the cursorGravity prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

@@ -95,18 +95,15 @@ function NewDocsLayoutInner({
   return (
     <div
       className={cn(
-        'flex h-screen w-full flex-col overflow-hidden bg-background text-foreground select-none',
+        'bg-background text-foreground flex h-screen w-full flex-col overflow-hidden select-none',
         className
       )}
     >
       {/* 1. Top Header */}
-      <DocsHeader
-        isSidebarOpen={isOpen || isMobileOpen}
-        onToggleSidebar={handleToggleSidebar}
-      />
+      <DocsHeader isSidebarOpen={isOpen || isMobileOpen} onToggleSidebar={handleToggleSidebar} />
 
       {/* 2. Main 3-Column Workspace Panel Container */}
-      <div className="relative flex flex-1 w-full overflow-hidden">
+      <div className="relative flex w-full flex-1 overflow-hidden">
         {/* Left Panel: Collapsible Sidebar */}
         <motion.aside
           initial={false}
@@ -119,18 +116,19 @@ function NewDocsLayoutInner({
             damping: 32,
             mass: 0.9,
           }}
-          className="hidden lg:block shrink-0 h-full overflow-hidden z-30 border-0 shadow-none bg-transparent rounded-none"
+          className="z-30 hidden h-full shrink-0 overflow-hidden rounded-none border-0 bg-transparent shadow-none lg:block"
         >
-          <div className="w-[264px] h-full flex flex-col overflow-hidden px-2.5 py-3 select-none">
+          <div className="flex h-full w-[264px] flex-col overflow-hidden px-2.5 py-3 select-none">
             {/* Top Navigation Links (scrollable, with smooth bottom fade mask when scrolling) */}
             <div
               className={cn(
-                'flex-1 min-h-0 overflow-y-auto scrollbar-thin transition-opacity duration-200',
-                isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                'scrollbar-thin min-h-0 flex-1 overflow-y-auto transition-opacity duration-200',
+                isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
               )}
               style={{
                 maskImage: 'linear-gradient(to bottom, black calc(100% - 24px), transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black calc(100% - 24px), transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, black calc(100% - 24px), transparent 100%)',
               }}
             >
               <DocsSidebar
@@ -150,15 +148,13 @@ function NewDocsLayoutInner({
         </motion.aside>
 
         {/* Center Panel: Component Preview Stage */}
-        <main
-          className="relative z-20 flex flex-1 h-full min-w-0 overflow-hidden border-0 shadow-none bg-transparent rounded-none transition-all duration-300"
-        >
+        <main className="relative z-20 flex h-full min-w-0 flex-1 overflow-hidden rounded-none border-0 bg-transparent shadow-none transition-all duration-300">
           {!blank ? (
             <div className="relative flex h-full w-full items-center justify-center overflow-auto">
               {children}
             </div>
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground/60">
+            <div className="text-muted-foreground/60 flex h-full w-full items-center justify-center text-sm">
               Select a component from the sidebar
             </div>
           )}
@@ -168,16 +164,16 @@ function NewDocsLayoutInner({
         <aside
           data-slot="docs-right-panel"
           aria-label="Component details panel"
-          className="relative z-10 hidden lg:flex w-80 shrink-0 h-full p-4 pl-3 flex-col justify-between overflow-hidden gap-3"
+          className="relative z-10 hidden h-full w-80 shrink-0 flex-col justify-between gap-3 overflow-hidden p-4 pl-3 lg:flex"
         >
           {/* Upper Section: Component Details (Title, Tags, Credits, Contact) */}
-          <div className="flex-1 min-h-0 overflow-hidden">
+          <div className="min-h-0 flex-1 overflow-hidden">
             {isComponentPage && <DocRightPanel />}
           </div>
 
           {/* Lower Section: Sponsor Card pinned to bottom */}
           <div className="relative w-full shrink-0 pt-1">
-            <DocSponsors className="w-full h-[200px] min-h-[200px]" />
+            <DocSponsors className="h-[200px] min-h-[200px] w-full" />
           </div>
         </aside>
       </div>
@@ -185,7 +181,7 @@ function NewDocsLayoutInner({
       {/* Mobile & Tablet Bottom Sheet Drawer (< 1024px) */}
       <AnimatePresence>
         {isMobileOpen && (
-          <div className="fixed inset-0 z-60 lg:hidden select-none">
+          <div className="fixed inset-0 z-60 select-none lg:hidden">
             {/* Backdrop with smooth blur fade */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -193,7 +189,7 @@ function NewDocsLayoutInner({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
               onClick={() => setIsMobileOpen(false)}
-              className="absolute inset-0 bg-black/55 dark:bg-black/75 backdrop-blur-xs"
+              className="absolute inset-0 bg-black/55 backdrop-blur-xs dark:bg-black/75"
             />
 
             {/* Bottom Sheet Drawer Modal */}
@@ -215,30 +211,30 @@ function NewDocsLayoutInner({
                   setIsMobileOpen(false);
                 }
               }}
-              className="absolute inset-x-0 bottom-0 h-[78vh] max-h-[720px] flex flex-col rounded-t-[26px] border-t border-border/70 bg-card/98 dark:bg-neutral-950/98 backdrop-blur-2xl shadow-2xl overflow-hidden will-change-transform"
+              className="border-border/70 bg-card/98 absolute inset-x-0 bottom-0 flex h-[78vh] max-h-[720px] flex-col overflow-hidden rounded-t-[26px] border-t shadow-2xl backdrop-blur-2xl will-change-transform dark:bg-neutral-950/98"
             >
               {/* Drag Handle Bar at top */}
-              <div className="flex w-full justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing">
-                <div className="h-1.5 w-12 rounded-full bg-muted-foreground/25 hover:bg-muted-foreground/45 transition-colors" />
+              <div className="flex w-full cursor-grab justify-center pt-3 pb-1 active:cursor-grabbing">
+                <div className="bg-muted-foreground/25 hover:bg-muted-foreground/45 h-1.5 w-12 rounded-full transition-colors" />
               </div>
 
               {/* Sheet Header Row - Clean Navigation Title & Close Button Only */}
-              <div className="flex items-center justify-between px-5 py-2.5 shrink-0">
-                <span className="text-sm font-semibold tracking-tight text-foreground">
+              <div className="flex shrink-0 items-center justify-between px-5 py-2.5">
+                <span className="text-foreground text-sm font-semibold tracking-tight">
                   Navigation
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsMobileOpen(false)}
                   aria-label="Close navigation"
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted active:scale-95 transition-all cursor-pointer"
+                  className="bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-all active:scale-95"
                 >
                   <IconX className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Scrollable Navigation Sidebar Content */}
-              <div className="flex-1 overflow-y-auto px-4 py-3 scrollbar-thin">
+              <div className="scrollbar-thin flex-1 overflow-y-auto px-4 py-3">
                 <DocsSidebar
                   sections={sidebar}
                   isOpen={true}
@@ -252,7 +248,7 @@ function NewDocsLayoutInner({
                 />
                 {/* Mobile Drawer Bottom Sponsor Card */}
                 <div className="mt-4 mb-2 w-full">
-                  <DocSponsors className="w-full h-[155px]" />
+                  <DocSponsors className="h-[155px] w-full" />
                 </div>
                 {/* Generous bottom padding for safe area */}
                 <div className="h-16 w-full shrink-0" aria-hidden="true" />

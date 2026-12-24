@@ -1,0 +1,123 @@
+---
+title: Execution Plan
+category: AI Elements
+description: Step-by-step agent execution plan with progress counters, live running status, and collapsible details.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ExecutionPlanDemo } from '@/components/demos/ai-elements/execution-plan-demo';
+
+<Preview
+  component="execution-plan"
+  cliCommand="npx shadcn@latest add @shitui/execution-plan"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ExecutionPlanDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Plan } from '@/components/shitui/ExecutionPlan';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Step-by-step agent execution plan with progress counters, live running status, and collapsible details.',
+      code: `<Plan
+  title="Plan: ship multi-region webhooks"
+  isStreaming={isStreaming}
+  steps={[
+    { id: '1', title: 'Design payload', status: 'done' },
+    { id: '2', title: 'Add retry queue', status: 'active' },
+  ]}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Automatic Progress Counter',
+      description: 'Computes and displays done/total step counts automatically in the header.',
+    },
+    {
+      title: 'Present-to-Past Streaming',
+      description: 'Highlights active steps with ThinkingOrb and shimmer while isStreaming is true.',
+    },
+    {
+      title: 'Auto-Collapse on Completion',
+      description: 'Optional autoCollapse folds completed plans cleanly while preserving manual toggle.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'title',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the title prop.',
+    },
+    {
+      name: 'description',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional overview text shown inside PlanContent above the steps.',
+    },
+    {
+      name: 'steps',
+      type: 'PlanStep[]',
+      default: 'undefined',
+      description: 'Configures the steps prop.',
+    },
+    {
+      name: 'isStreaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isStreaming prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultExpanded',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultExpanded prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'autoCollapse',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Auto-collapse once all steps are done (unless user manually toggled).',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

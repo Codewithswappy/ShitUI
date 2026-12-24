@@ -1,0 +1,79 @@
+---
+title: Model Effort Selector
+category: AI Elements
+description: Model and reasoning-effort picker with provider icons, capability tags, and keyboard search.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ModelEffortSelectorDemo } from '@/components/demos/ai-elements/model-effort-selector-demo';
+
+<Preview
+  component="model-effort-selector"
+  cliCommand="npx shadcn@latest add @shitui/model-effort-selector"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ModelEffortSelectorDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ModelEffortBar } from '@/components/shitui/ModelEffortSelector';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Model and reasoning-effort picker with provider icons, capability tags, and keyboard search.',
+      code: `<ModelEffortBar
+  modelId={model}
+  effort={effort}
+  onModelChange={setModel}
+  onEffortChange={setEffort}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Provider Icons & Tags',
+      description: 'Displays OpenAI, Anthropic, Google, and Auto icons alongside capability badges.',
+    },
+    {
+      title: 'Multiple Effort Layouts',
+      description: 'Supports inline dropdown, segmented control, or nested submenu effort selection.',
+    },
+    {
+      title: 'Searchable Large Catalogs',
+      description: 'Filter large model lists with catalogLayout="submenus" or "grouped".',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      type: 'ModelTriggerVariant',
+      default: 'undefined',
+      description: 'Configures the variant prop.',
+    },
+    {
+      name: 'size',
+      type: 'ModelTriggerSize',
+      default: 'undefined',
+      description: 'Configures the size prop.',
+    },
+    {
+      name: 'shape',
+      type: 'ModelTriggerShape',
+      default: 'undefined',
+      description: 'Configures the shape prop.',
+    }
+  ]}
+/>

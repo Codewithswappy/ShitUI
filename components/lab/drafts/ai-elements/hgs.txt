@@ -1,0 +1,9 @@
+Chat & Citation Controls
+
+ModelEffortSelector.tsx
+ContextTokenMeter.tsx
+InlineCitation.tsx
+
+Agent Tasks, Queues & Plans 4. LiveTaskRow.tsx 5. TaskQueue.tsx (uses task row patterns) 6. ExecutionPlan.tsx 7. SubagentRun.tsx 8. ConversationCheckpoint.tsx
+
+Developer & Code Verification 9. CommandTerminal.tsx 10. TestSuiteResults.tsx 11. ErrorStackTrace.tsx 12. FileDiffTree.tsx

@@ -1,0 +1,121 @@
+---
+title: Live Task Row
+category: AI Elements
+description: Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { LiveTaskRowDemo } from '@/components/demos/ai-elements/live-task-row-demo';
+
+<Preview
+  component="live-task-row"
+  cliCommand="npx shadcn@latest add @shitui/live-task-row"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <LiveTaskRowDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Task } from '@/components/shitui/LiveTaskRow';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete.',
+      code: `<Task
+  title="Finding the project files"
+  status="running"
+  orbState="searching"
+  steps={[{ id: '1', kind: 'search', label: 'Search', file: 'app/page.tsx', status: 'running' }]}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Sequential Step Discovery',
+      description: 'Designed for tasks whose steps appear dynamically as the agent executes.',
+    },
+    {
+      title: 'File Pills & Icons',
+      description: 'Renders search, read, edit, and command icons with clickable file badges.',
+    },
+    {
+      title: 'Orb State Integration',
+      description: 'Supports ThinkingOrb states (searching, listening, shaping, working, connecting).',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'title',
+      type: 'string',
+      default: 'undefined',
+      description: 'Convenience title for standalone usage (omit when composing <TaskTrigger> manually).',
+    },
+    {
+      name: 'status',
+      type: 'TaskStatus',
+      default: 'undefined',
+      description: 'Configures the status prop.',
+    },
+    {
+      name: 'orbState',
+      type: 'ThinkingOrbState',
+      default: 'undefined',
+      description: 'Semantic ThinkingOrb variant while running (e.g. \'searching\', \'shaping\', \'working\').',
+    },
+    {
+      name: 'elapsed',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the elapsed prop.',
+    },
+    {
+      name: 'steps',
+      type: 'TaskStep[]',
+      default: 'undefined',
+      description: 'Structured steps discovered as the agent works.',
+    },
+    {
+      name: 'logs',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Simple string log lines (backward-compatible shorthand).',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'autoCollapse',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Auto-open while `status === \'running\'` (or `\'error\'`) and auto-close when `\'done\'` unless user toggled.',
+    }
+  ]}
+/>

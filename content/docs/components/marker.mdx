@@ -1,0 +1,74 @@
+---
+title: Marker
+category: Components
+description: Inline conversation marker supporting default, bordered, labeled separator, shimmer status, and link variants.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { MarkerDemo } from '@/components/demos/marker-demo';
+
+<Preview
+  component="marker"
+  cliCommand="npx shadcn@latest add @shitui/marker"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <MarkerDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Marker, MarkerIcon, MarkerContent } from '@/components/shitui/Marker';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Inline conversation marker supporting default, bordered, labeled separator, shimmer status, and link variants.',
+      code: `<Marker variant="separator">
+  <MarkerContent>Today</MarkerContent>
+</Marker>
+<Marker>
+  <MarkerIcon><CheckCircle2 className="h-3.5 w-3.5" /></MarkerIcon>
+  <MarkerContent>Explored 4 files</MarkerContent>
+</Marker>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Three Layout Variants',
+      description: 'Supports default inline, border bottom-separated row, and centered separator divider.',
+    },
+    {
+      title: 'Shimmer Status Support',
+      description: 'Pass shimmer on MarkerContent with role="status" for live progress announcements.',
+    },
+    {
+      title: 'Polymorphic Render Prop',
+      description: 'Turn any marker into a focusable button or link using the render prop.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      type: 'MarkerVariant',
+      default: 'undefined',
+      description: 'Configures the variant prop.',
+    },
+    {
+      name: 'render',
+      type: '| React.ReactElement | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactElement)',
+      default: 'undefined',
+      description: 'Configures the render prop.',
+    }
+  ]}
+/>

@@ -1,0 +1,87 @@
+---
+title: Action Confirmation
+category: AI Elements
+description: Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ActionConfirmationDemo } from '@/components/demos/ai-elements/action-confirmation-demo';
+
+<Preview
+  component="action-confirmation"
+  cliCommand="npx shadcn@latest add @shitui/action-confirmation"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ActionConfirmationDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ActionConfirmation } from '@/components/shitui/ActionConfirmation';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions.',
+      code: `<ActionConfirmation
+  title="Run env-vault rotate --env staging?"
+  description="Applies new key rotation in the staging workspace."
+  command="env-vault rotate --env staging"
+  state="approval-requested"
+  onApprove={() => handleApprove()}
+  onDeny={() => handleDeny()}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Human-in-the-Loop States',
+      description: 'Supports approval-requested, approval-responded, output-available, and output-denied states.',
+    },
+    {
+      title: 'Command Preview',
+      description: 'Displays the exact command or action payload before execution so users can verify side effects.',
+    },
+    {
+      title: 'Accessible Keyboard & Touch Controls',
+      description: 'Full keyboard focus management, ARIA status announcements, and 44px-friendly touch targets.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'approval',
+      type: '{ id: string; approved?: boolean; reason?: string }',
+      default: 'undefined',
+      description: 'Configures the approval prop.',
+    },
+    {
+      name: 'state',
+      type: 'ConfirmationState',
+      default: 'required',
+      description: 'Configures the state prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

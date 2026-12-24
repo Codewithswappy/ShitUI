@@ -1,0 +1,82 @@
+---
+title: Message Bubble
+category: AI Elements
+description: Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { MessageBubbleDemo } from '@/components/demos/ai-elements/message-bubble-demo';
+
+<Preview
+  component="message-bubble"
+  cliCommand="npx shadcn@latest add @shitui/message-bubble"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <MessageBubbleDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Bubble, BubbleGroup, BubbleContent, BubbleReactions } from '@/components/shitui/MessageBubble';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps.',
+      code: `<BubbleGroup>
+  <Bubble align="start" variant="secondary">
+    <BubbleContent>Hey! Want to see chat bubbles?</BubbleContent>
+  </Bubble>
+  <Bubble align="start" variant="secondary">
+    <BubbleContent>They group cleanly and support reactions.</BubbleContent>
+    <BubbleReactions><span>👍</span></BubbleReactions>
+  </Bubble>
+</BubbleGroup>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Seven Surface Variants',
+      description: 'Includes default, secondary, muted, tinted, outline, destructive, and ghost.',
+    },
+    {
+      title: 'BubbleGroup & Tails',
+      description: 'Automatically places the tail only on the last bubble in a consecutive group.',
+    },
+    {
+      title: 'Reactions & Meta',
+      description: 'Attach BubbleReactions pills and BubbleMeta timestamps cleanly.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'align',
+      type: '\'start\' | \'end\'',
+      default: 'undefined',
+      description: 'Configures the align prop.',
+    },
+    {
+      name: 'variant',
+      type: 'BubbleVariant',
+      default: 'undefined',
+      description: 'Configures the variant prop.',
+    },
+    {
+      name: 'tail',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the tail prop.',
+    }
+  ]}
+/>

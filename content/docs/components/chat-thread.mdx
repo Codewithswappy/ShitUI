@@ -1,0 +1,71 @@
+---
+title: Chat Thread
+category: AI Elements
+description: Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ChatThreadDemo } from '@/components/demos/ai-elements/chat-thread-demo';
+
+<Preview
+  component="chat-thread"
+  cliCommand="npx shadcn@latest add @shitui/chat-thread"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ChatThreadDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ChatThread, ChatThreadHeader, ChatThreadEmpty } from '@/components/shitui/ChatThread';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer.',
+      code: `<ChatThread>
+  <ChatThreadHeader title="Workspace Assistant" subtitle="Inspect logs and verify deployments." />
+  <ChatThreadEmpty title="Start a conversation" description="Ask a question below to begin." />
+</ChatThread>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Complete Thread Shell',
+      description: 'Combines ChatThreadHeader, ChatThreadEmpty, MessageScroller, and SmartPromptInput.',
+    },
+    {
+      title: 'Empty State Support',
+      description: 'Built-in ChatThreadEmpty slot with icon, title, and description for new conversations.',
+    },
+    {
+      title: 'Responsive Container',
+      description: 'Cleanly constrains height and overflow for sidebars, modals, and full-page chat.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Content rendered inside ChatThread.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional Tailwind CSS class names for custom styling.',
+    }
+  ]}
+/>

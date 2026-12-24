@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Link } from 'next-view-transitions';
 import { motion } from 'motion/react';
 import { DuoHome, DuoClock, RoundedMagniferIcon, DuoCuteStar } from './DuoIcons';
+import { SnowCap } from './SnowCap';
 import { cn } from '@/lib/utils';
 
 export interface CategoryOption {
@@ -129,7 +130,7 @@ export function NavPills({ onOpenSearch, className }: NavPillsProps) {
         onScroll={handleScroll}
         onMouseLeave={() => setHoveredId(null)}
         style={maskStyle}
-        className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none sm:gap-2 p-1"
+        className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-none sm:gap-2 px-1 pt-2.5 pb-1"
       >
         {NAV_ITEMS.map((item) => {
           const isHighlighted = currentHighlight === item.id;
@@ -137,6 +138,9 @@ export function NavPills({ onOpenSearch, className }: NavPillsProps) {
 
           const innerContent = (
             <>
+              {/* Realistic Snow Cap on Top of Pill */}
+              <SnowCap variant="pill" />
+
               {/* Smooth Liquid Sliding Blue Pill with shadow-pill-glow */}
               {isHighlighted && (
                 <motion.div

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "type": "registry:ui",
+  "title": "Status Badge",
+  "description": "Status Badge component for React.",
+  "dependencies": [
+    "react",
+    "motion"
+  ],
+  "devDependencies": [
+    "@types/react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/status-badge.tsx",
+      "content": "'use client';\n\nimport React from 'react';\nimport { motion, useReducedMotion } from 'motion/react';\nimport { cn } from '@/lib/utils';\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport type BadgeVariant =\n  | 'default'\n  | 'secondary'\n  | 'destructive'\n  | 'outline'\n  | 'ghost'\n  | 'link'\n  | 'success';\n\nconst VARIANT_CLASSES: Record<BadgeVariant, string> = {\n  default: 'bg-foreground text-background',\n  secondary:\n    'bg-foreground/[0.08] text-foreground dark:bg-white/[0.12] dark:text-foreground',\n  outline:\n    'bg-transparent text-foreground ring-1 ring-inset ring-border/85',\n  ghost:\n    'bg-transparent text-foreground/75 hover:bg-foreground/[0.06] hover:text-foreground dark:hover:bg-white/[0.08]',\n  link:\n    'bg-transparent px-1.5 text-sky-700 underline-offset-4 hover:underline dark:text-sky-400',\n  success:\n    'bg-emerald-500/14 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',\n  destructive:\n    'bg-rose-500/14 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',\n};\n\nexport interface BadgeProps\n  extends Omit<\n    React.HTMLAttributes<HTMLSpanElement>,\n    'onAnimationStart' | 'onDrag' | 'onDragStart' | 'onDragEnd'\n  > {\n  variant?: BadgeVariant;\n  /** Optional element to render as (e.g. <a href=\"...\" />) while keeping Badge styling */\n  render?: React.ReactElement<React.HTMLAttributes<HTMLElement>>;\n}\n\nexport function Badge({\n  variant = 'default',\n  render,\n  className,\n  children,\n  ...props\n}: BadgeProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const isInteractive = Boolean(render || variant === 'link');\n\n  const classes = cn(\n    'inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-normal tracking-tight',\n    '[&_svg]:pointer-events-none [&_svg]:size-3 [&_svg]:shrink-0',\n    '[&_[data-icon=inline-start]]:-ml-0.5 [&_[data-icon=inline-end]]:-mr-0.5',\n    'transition-[background-color,color,transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',\n    isInteractive &&\n      'cursor-pointer [-webkit-tap-highlight-color:transparent] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',\n    VARIANT_CLASSES[variant],\n    className\n  );\n\n  if (render) {\n    return React.cloneElement(render, {\n      ...props,\n      ...render.props,\n      className: cn(classes, render.props.className),\n      children: render.props.children ?? children,\n    });\n  }\n\n  return (\n    <motion.span\n      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}\n      animate={{ opacity: 1, scale: 1 }}\n      transition={{ duration: 0.16, ease: EASE_OUT }}\n      className={classes}\n      {...props}\n    >\n      {children}\n    </motion.span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+---
+title: Command Terminal
+category: AI Elements
+description: Streaming shell command trace with live output, exit-code error states, and copyable terminal output.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { CommandTerminalDemo } from '@/components/demos/ai-elements/command-terminal-demo';
+
+<Preview
+  component="command-terminal"
+  cliCommand="npx shadcn@latest add @shitui/command-terminal"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <CommandTerminalDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Terminal } from '@/components/shitui/CommandTerminal';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Streaming shell command trace with live output, exit-code error states, and copyable terminal output.',
+      code: `<Terminal
+  command="pnpm build"
+  output={output}
+  isStreaming={isStreaming}
+  autoCollapse
+  elapsed="1.4s"
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Auto-Open on Stream',
+      description: 'Expands when output arrives while streaming and optionally auto-collapses on exit code 0.',
+    },
+    {
+      title: 'Exit-Code Error State',
+      description: 'Automatically highlights non-zero exit codes with error styling and keeps output visible.',
+    },
+    {
+      title: 'AI SDK Stream Helper',
+      description: 'Includes getTerminalOutput(parts, toolCallId) for streaming data-terminal parts.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'command',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the command prop.',
+    },
+    {
+      name: 'output',
+      type: 'string | string[]',
+      default: 'undefined',
+      description: 'Configures the output prop.',
+    },
+    {
+      name: 'exitCode',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the exitCode prop.',
+    },
+    {
+      name: 'isStreaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isStreaming prop.',
+    },
+    {
+      name: 'autoScroll',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the autoScroll prop.',
+    },
+    {
+      name: 'autoCollapse',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Auto-collapse once streaming finishes with exitCode 0 (user click still wins).',
+    },
+    {
+      name: 'elapsed',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the elapsed prop.',
+    },
+    {
+      name: 'onClear',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Configures the onClear prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    }
+  ]}
+/>

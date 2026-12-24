@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Marker",
+  "type": "registry:ui",
+  "title": "Marker",
+  "description": "Marker component for React.",
+  "dependencies": [
+    "react",
+    "motion"
+  ],
+  "devDependencies": [
+    "@types/react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/marker.tsx",
+      "content": "'use client';\n\nimport React from 'react';\nimport { motion, useReducedMotion } from 'motion/react';\nimport { cn } from '@/lib/utils';\n\nexport type MarkerVariant = 'default' | 'border' | 'separator';\n\nexport function markerVariants(variant: MarkerVariant = 'default', className?: string) {\n  return cn(\n    'flex w-full items-center gap-2 text-xs text-muted-foreground',\n    variant === 'default' && 'py-0.5',\n    variant === 'border' && 'border-b border-border/65 pb-2',\n    variant === 'separator' && 'gap-2.5 py-1',\n    className\n  );\n}\n\nexport interface MarkerProps extends React.HTMLAttributes<HTMLElement> {\n  variant?: MarkerVariant;\n  render?:\n    | React.ReactElement\n    | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactElement);\n}\n\n/**\n * Displays an inline status, system note, bordered row, or labeled separator in a conversation.\n * Presentational by default; pass `role=\"status\"` for live progress or `render` for links/buttons.\n */\nexport function Marker({\n  variant = 'default',\n  render,\n  className,\n  children,\n  ...props\n}: MarkerProps) {\n  const rootProps: React.HTMLAttributes<HTMLElement> = {\n    ...props,\n    className: markerVariants(variant, className),\n  };\n\n  if (variant === 'separator') {\n    const content = (\n      <>\n        <span\n          className=\"from-transparent via-border/75 to-border/75 h-px flex-1 bg-gradient-to-r\"\n          aria-hidden=\"true\"\n        />\n        {children}\n        <span\n          className=\"from-border/75 via-border/75 to-transparent h-px flex-1 bg-gradient-to-r\"\n          aria-hidden=\"true\"\n        />\n      </>\n    );\n\n    if (typeof render === 'function') {\n      return render({ ...rootProps, children: content });\n    }\n    return <div {...rootProps}>{content}</div>;\n  }\n\n  if (typeof render === 'function') {\n    return render({ ...rootProps, children });\n  }\n  if (React.isValidElement(render)) {\n    return React.cloneElement(\n      render as React.ReactElement<React.HTMLAttributes<HTMLElement>>,\n      rootProps,\n      children\n    );\n  }\n\n  return <div {...rootProps}>{children}</div>;\n}\n\nexport function MarkerIcon({\n  children,\n  className,\n}: {\n  children?: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <span\n      className={cn('text-muted-foreground/75 inline-flex shrink-0 items-center', className)}\n      aria-hidden=\"true\"\n    >\n      {children}\n    </span>\n  );\n}\n\nexport function MarkerContent({\n  shimmer = false,\n  children,\n  className,\n}: {\n  shimmer?: boolean;\n  children: React.ReactNode;\n  className?: string;\n}) {\n  const prefersReducedMotion = useReducedMotion();\n\n  if (shimmer && !prefersReducedMotion) {\n    return (\n      <motion.div\n        animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}\n        transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}\n        style={{ backgroundSize: '200% 100%' }}\n        className={cn(\n          'bg-[linear-gradient(90deg,var(--muted-foreground)_0%,var(--muted-foreground)_38%,var(--foreground)_50%,var(--muted-foreground)_62%,var(--muted-foreground)_100%)] bg-clip-text text-transparent forced-colors:text-[CanvasText]',\n          className\n        )}\n      >\n        {children}\n      </motion.div>\n    );\n  }\n\n  return <div className={cn('min-w-0', className)}>{children}</div>;\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

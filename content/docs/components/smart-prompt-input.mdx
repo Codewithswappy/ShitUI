@@ -1,0 +1,101 @@
+---
+title: Smart Prompt Input
+category: AI Elements
+description: Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { SmartPromptInputDemo } from '@/components/demos/ai-elements/smart-prompt-input-demo';
+
+<Preview
+  component="smart-prompt-input"
+  cliCommand="npx shadcn@latest add @shitui/smart-prompt-input"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <SmartPromptInputDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { SmartPromptInput } from '@/components/shitui/SmartPromptInput';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state.',
+      code: `<SmartPromptInput
+  placeholder="Ask anything… Type / for commands or @ for context"
+  onSubmit={(value) => sendMessage(value)}
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Slash Commands & @Mentions',
+      description: 'Keyboard-navigable floating popover with gliding active highlight and tap feedback.',
+    },
+    {
+      title: 'Horizontal Scrollable Attachments',
+      description: 'Single-row attachment strip with dynamic edge fade prevents vertical bloat.',
+    },
+    {
+      title: 'Streaming Stop & Compact Mode',
+      description: 'Swaps Send to Stop while streaming and supports compact mode for tight threads.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'onSubmit',
+      type: '(value: string) => void',
+      default: 'undefined',
+      description: 'Configures the onSubmit prop.',
+    },
+    {
+      name: 'onStop',
+      type: '() => void',
+      default: 'undefined',
+      description: 'Configures the onStop prop.',
+    },
+    {
+      name: 'streaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the streaming prop.',
+    },
+    {
+      name: 'placeholder',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the placeholder prop.',
+    },
+    {
+      name: 'compact',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the compact prop.',
+    },
+    {
+      name: 'showTriggers',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the showTriggers prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

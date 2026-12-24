@@ -1,0 +1,125 @@
+---
+title: Context Token Meter
+category: AI Elements
+description: Interactive context window usage meter with segmented category breakdown and hover card.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ContextTokenMeterDemo } from '@/components/demos/ai-elements/context-token-meter-demo';
+
+<Preview
+  component="context-token-meter"
+  cliCommand="npx shadcn@latest add @shitui/context-token-meter"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ContextTokenMeterDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Context, ContextTrigger, ContextContent, ContextContentHeader, ContextContentBody, ContextInputUsage, ContextOutputUsage } from '@/components/shitui/ContextTokenMeter';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Interactive context window usage meter with segmented category breakdown and hover card.',
+      code: `<Context usedTokens={48200} maxTokens={128000}>
+  <ContextTrigger />
+  <ContextContent>
+    <ContextContentHeader />
+    <ContextContentBody>
+      <ContextInputUsage />
+      <ContextOutputUsage />
+    </ContextContentBody>
+  </ContextContent>
+</Context>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Trigger Variants & Thresholds',
+      description: 'Supports default, outline, secondary, ghost, and ring triggers with warning/critical colors.',
+    },
+    {
+      title: 'Detailed Hover Breakdown',
+      description: 'Shows input, output, reasoning, and cached token usage with cost estimates.',
+    },
+    {
+      title: 'Inline ContextWindow Card',
+      description: 'Standalone segmented bar card for embedding token distribution inline.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'usedTokens',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the usedTokens prop.',
+    },
+    {
+      name: 'maxTokens',
+      type: 'number',
+      default: 'required',
+      description: 'Configures the maxTokens prop.',
+    },
+    {
+      name: 'usage',
+      type: 'LanguageModelUsage',
+      default: 'undefined',
+      description: 'Configures the usage prop.',
+    },
+    {
+      name: 'modelId',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the modelId prop.',
+    },
+    {
+      name: 'delay',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the delay prop.',
+    },
+    {
+      name: 'closeDelay',
+      type: 'number',
+      default: 'undefined',
+      description: 'Configures the closeDelay prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    }
+  ]}
+/>

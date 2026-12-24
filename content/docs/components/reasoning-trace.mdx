@@ -1,0 +1,119 @@
+---
+title: Reasoning Trace
+category: AI Elements
+description: Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ReasoningTraceDemo } from '@/components/demos/ai-elements/reasoning-trace-demo';
+
+<Preview
+  component="reasoning-trace"
+  cliCommand="npx shadcn@latest add @shitui/reasoning-trace"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ReasoningTraceDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ReasoningStream, ReasoningTrigger, ReasoningContent } from '@/components/shitui/ReasoningTrace';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace.',
+      code: `<ReasoningStream isStreaming={isStreaming} duration={duration}>
+  <ReasoningTrigger />
+  <ReasoningContent>{streamText}</ReasoningContent>
+</ReasoningStream>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Streaming Text & Step Modes',
+      description: 'Supports both ReasoningStream (prose stream) and Reasoning (structured steps).',
+    },
+    {
+      title: 'Live Duration Timer',
+      description: 'Displays elapsed thinking time and settles cleanly once streaming finishes.',
+    },
+    {
+      title: 'Auto-Collapse Support',
+      description: 'Folds away reasoning details cleanly while remaining expandable on click.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'steps',
+      type: 'ReasoningStep[]',
+      default: 'required',
+      description: 'Configures the steps prop.',
+    },
+    {
+      name: 'isStreaming',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Override streaming state; inferred from active/pending steps if omitted',
+    },
+    {
+      name: 'durationSeconds',
+      type: 'number',
+      default: 'undefined',
+      description: 'Elapsed thinking time in seconds (e.g. 4.5 -> "Thought for 4.5s")',
+    },
+    {
+      name: 'streamingLabel',
+      type: 'string',
+      default: 'undefined',
+      description: 'Header text while streaming. Default: "Thinking"',
+    },
+    {
+      name: 'completedLabel',
+      type: 'string',
+      default: 'undefined',
+      description: 'Header text when complete. Default: "Thought"',
+    },
+    {
+      name: 'autoCollapse',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Auto-collapse when thinking finishes. Default: true',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Controlled open state',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Uncontrolled initial open state. Default: true',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Callback when expanded state changes',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

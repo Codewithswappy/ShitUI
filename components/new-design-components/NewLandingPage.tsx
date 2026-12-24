@@ -6,6 +6,7 @@ import { CuratedGallery } from './CuratedGallery';
 import { SponsorsSection } from './SponsorsSection';
 import { Testimonials } from './Testimonials';
 import { NewFooter } from './NewFooter';
+import { LandingSnowfall } from './LandingSnowfall';
 import { useSearchContext } from './search-context';
 
 export function NewLandingPage() {
@@ -30,7 +31,16 @@ export function NewLandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-background font-sans text-foreground transition-colors selection:bg-primary/20 selection:text-primary">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-background font-sans text-foreground transition-colors selection:bg-primary/20 selection:text-primary">
+      {/* Unified top halo layer spanning across both navbar and hero as one */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[380px] sm:h-[420px] bg-[radial-gradient(ellipse_85%_85%_at_50%_0%,rgba(186,230,253,0.34)_0%,rgba(224,242,254,0.16)_45%,transparent_80%)] dark:bg-[radial-gradient(ellipse_85%_90%_at_50%_0%,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.06)_42%,transparent_80%)]"
+      />
+
+      {/* Natural falling snow + subtle sparkles across landing page */}
+      <LandingSnowfall />
+
       {/* 1. Top Brand Header with integrated pill navigation (Sponsors, Changelog, Search) & theme toggle */}
       <TopNavigation
         starsCount={stars}
@@ -38,7 +48,7 @@ export function NewLandingPage() {
       />
 
       {/* 2. Main Multi-column Curated Showcase Gallery with Hero Card */}
-      <main className="w-full">
+      <main className="relative z-10 w-full">
         <CuratedGallery activeCategory="all" />
       </main>
 
@@ -48,8 +58,8 @@ export function NewLandingPage() {
       {/* 4. Bento Sponsors & Backers Showcase */}
       <SponsorsSection />
 
-      {/* 5. Elegant Minimal Footer with built-in Gradual Blur */}
-      <NewFooter />
+      {/* 5. Elegant Minimal Footer (bottom gradual blur disabled for now) */}
+      <NewFooter showGradualBlur={false} />
     </div>
   );
 }

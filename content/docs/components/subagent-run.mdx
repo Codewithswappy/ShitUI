@@ -1,0 +1,123 @@
+---
+title: Subagent Run
+category: AI Elements
+description: Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { SubagentRunDemo } from '@/components/demos/ai-elements/subagent-run-demo';
+
+<Preview
+  component="subagent-run"
+  cliCommand="npx shadcn@latest add @shitui/subagent-run"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <SubagentRunDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Subagent } from '@/components/shitui/SubagentRun';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output.',
+      code: `<Subagent
+  title="Ran the research agent"
+  status="done"
+  model="claude-sonnet-4-5"
+  elapsed="1.8s"
+  toolCalls={[{ id: '1', title: 'Read src/webhooks/verify.ts', status: 'done' }]}
+  result="Signatures are verified with HMAC-SHA256."
+/>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Model & Tool Metadata',
+      description: 'Shows delegated model icon pill, tool badges, task prompt, and elapsed duration.',
+    },
+    {
+      title: 'Nested Tool Calls',
+      description: 'Streams child tool calls inside a measured collapsible trace.',
+    },
+    {
+      title: 'Text & Code Output',
+      description: 'Supports both prose summary results and structured CodeBlock JSON output.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'role',
+      type: 'string',
+      default: 'undefined',
+      description: 'Display name or action title (e.g. "Ran the research agent").',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the title prop.',
+    },
+    {
+      name: 'task',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the task prop.',
+    },
+    {
+      name: 'status',
+      type: 'SubagentStatus',
+      default: 'undefined',
+      description: 'Configures the status prop.',
+    },
+    {
+      name: 'model',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the model prop.',
+    },
+    {
+      name: 'modelFamily',
+      type: 'ModelFamily',
+      default: 'undefined',
+      description: 'Configures the modelFamily prop.',
+    },
+    {
+      name: 'elapsed',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the elapsed prop.',
+    },
+    {
+      name: 'toolsUsed',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Configures the toolsUsed prop.',
+    },
+    {
+      name: 'toolCalls',
+      type: 'SubagentToolCall[]',
+      default: 'undefined',
+      description: 'Configures the toolCalls prop.',
+    },
+    {
+      name: 'result',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the result prop.',
+    }
+  ]}
+/>

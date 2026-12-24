@@ -1,0 +1,92 @@
+---
+title: Chain of Thought
+category: AI Elements
+description: Structured multi-step reasoning chain with collapsible tool badges and search previews.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { ChainOfThoughtDemo } from '@/components/demos/ai-elements/chain-of-thought-demo';
+
+<Preview
+  component="chain-of-thought"
+  cliCommand="npx shadcn@latest add @shitui/chain-of-thought"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <ChainOfThoughtDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { ChainOfThought, ChainOfThoughtHeader, ChainOfThoughtContent, ChainOfThoughtStep } from '@/components/shitui/ChainOfThought';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Structured multi-step reasoning chain with collapsible tool badges and search previews.',
+      code: `<ChainOfThought defaultOpen>
+  <ChainOfThoughtHeader status="complete">Investigated in 3 steps</ChainOfThoughtHeader>
+  <ChainOfThoughtContent>
+    <ChainOfThoughtStep status="complete" label="Checked EU edge telemetry" />
+    <ChainOfThoughtStep status="complete" label="Inspected webhook handler" />
+  </ChainOfThoughtContent>
+</ChainOfThought>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Step-by-Step Progression',
+      description: 'Shows active, pending, complete, and error states for each reasoning step.',
+    },
+    {
+      title: 'Nested Code & Search Results',
+      description: 'Embed CodeBlock logs, search source pills, or images inside collapsible steps.',
+    },
+    {
+      title: 'Measured Motion',
+      description: 'Smooth ResizeObserver collapse and popLayout icon morphing.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

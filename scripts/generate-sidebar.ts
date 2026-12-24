@@ -23,6 +23,7 @@ const STATIC_SECTIONS = [
 // Preferred section order
 const SECTION_ORDER = [
   'Components',
+  'AI Elements',
   'Blocks',
   'Text',
   '3D',

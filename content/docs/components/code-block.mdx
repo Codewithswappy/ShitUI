@@ -1,0 +1,122 @@
+---
+title: Code Block
+category: AI Elements
+description: Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { CodeBlockDemo } from '@/components/demos/ai-elements/code-block-demo';
+
+<Preview
+  component="code-block"
+  cliCommand="npx shadcn@latest add @shitui/code-block"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <CodeBlockDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent } from '@/components/shitui/CodeBlock';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy.',
+      code: `<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle>route.ts</CodeBlockTitle>
+    <CodeBlockActions><CodeBlockCopyButton value={code} /></CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent lineNumbers>{code}</CodeBlockContent>
+</CodeBlock>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Built-in Toolbar Actions',
+      description: 'Supports Copy, Download, and Line Wrap toggles right in CodeBlockHeader.',
+    },
+    {
+      title: 'Diff & Line Numbers',
+      description: 'CodeBlockLine supports added/removed diff highlights and configurable startLine.',
+    },
+    {
+      title: 'Expandable Overflow',
+      description: 'Smoothly collapses tall snippets with a floating Show more / Show less pill.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'variant',
+      type: 'CodeBlockVariant',
+      default: 'undefined',
+      description: 'Configures the variant prop.',
+    },
+    {
+      name: 'size',
+      type: 'CodeBlockSize',
+      default: 'undefined',
+      description: 'Configures the size prop.',
+    },
+    {
+      name: 'code',
+      type: 'string',
+      default: 'undefined',
+      description: 'Shorthand props for single-tag usage (<CodeBlock code="..." />)',
+    },
+    {
+      name: 'language',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the language prop.',
+    },
+    {
+      name: 'filename',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the filename prop.',
+    },
+    {
+      name: 'showCopy',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the showCopy prop.',
+    },
+    {
+      name: 'showDownload',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the showDownload prop.',
+    },
+    {
+      name: 'showLineNumbers',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the showLineNumbers prop.',
+    },
+    {
+      name: 'highlight',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the highlight prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Configures the children prop.',
+    }
+  ]}
+/>

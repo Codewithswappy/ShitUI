@@ -1,0 +1,77 @@
+---
+title: Message Scroller
+category: AI Elements
+description: Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { MessageScrollerDemo } from '@/components/demos/ai-elements/message-scroller-demo';
+
+<Preview
+  component="message-scroller"
+  cliCommand="npx shadcn@latest add @shitui/message-scroller"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <MessageScrollerDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton } from '@/components/shitui/MessageScroller';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill.',
+      code: `<MessageScrollerProvider autoScroll>
+  <MessageScroller>
+    <MessageScrollerViewport className="max-h-64">
+      <MessageScrollerContent>
+        <MessageScrollerItem messageId="m1" scrollAnchor>Hello!</MessageScrollerItem>
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Sticky-Bottom Auto-Scroll',
+      description: 'Follows new streamed messages automatically while respecting manual upward scrolling.',
+    },
+    {
+      title: 'Floating Jump Button',
+      description: 'MessageScrollerButton appears smoothly whenever the user scrolls away from the latest turn.',
+    },
+    {
+      title: 'Anchor Items',
+      description: 'Mark turns with scrollAnchor for precise scroll-into-view behavior.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Content rendered inside MessageScroller.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Optional Tailwind CSS class names for custom styling.',
+    }
+  ]}
+/>

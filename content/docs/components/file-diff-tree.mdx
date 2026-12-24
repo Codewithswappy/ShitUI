@@ -1,0 +1,114 @@
+---
+title: File Diff Tree
+category: AI Elements
+description: Interactive file-system tree displaying agent-modified, added, and deleted files with diff indicators.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { FileDiffTreeDemo } from '@/components/demos/ai-elements/file-diff-tree-demo';
+
+<Preview
+  component="file-diff-tree"
+  cliCommand="npx shadcn@latest add @shitui/file-diff-tree"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <FileDiffTreeDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { FileTree, FileTreeFolder, FileTreeFile } from '@/components/shitui/FileDiffTree';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Interactive file-system tree displaying agent-modified, added, and deleted files with diff indicators.',
+      code: `<FileTree selectedPath={selected} onSelect={setSelected}>
+  <FileTreeFolder path="app" name="app">
+    <FileTreeFile path="app/page.tsx" name="page.tsx" status="modified" additions={6} deletions={2} />
+  </FileTreeFolder>
+</FileTree>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Diff & Explorer Modes',
+      description: 'Supports added, modified, and deleted badges with +/- line counts, or clean explorer mode.',
+    },
+    {
+      title: 'Controlled Expansion & Selection',
+      description: 'Supports expandedPaths, selectedPath, and per-file action slots.',
+    },
+    {
+      title: 'Smooth Folder Motion',
+      description: 'Spring chevron rotation and measured height collapse on nested folders.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'nodes',
+      type: 'FileTreeNode[]',
+      default: 'undefined',
+      description: 'Configures the nodes prop.',
+    },
+    {
+      name: 'selectedId',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the selectedId prop.',
+    },
+    {
+      name: 'selectedPath',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the selectedPath prop.',
+    },
+    {
+      name: 'expandedPaths',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Configures the expandedPaths prop.',
+    },
+    {
+      name: 'defaultExpanded',
+      type: 'string[]',
+      default: 'undefined',
+      description: 'Configures the defaultExpanded prop.',
+    },
+    {
+      name: 'onExpandedChange',
+      type: '(paths: string[]) => void',
+      default: 'undefined',
+      description: 'Configures the onExpandedChange prop.',
+    },
+    {
+      name: 'onSelect',
+      type: '(nodeOrPath: any) => void',
+      default: 'undefined',
+      description: 'Configures the onSelect prop.',
+    },
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'undefined',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>

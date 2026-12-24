@@ -1,0 +1,110 @@
+---
+title: Source Links
+category: AI Elements
+description: Collapsible cited-sources bar with stacked domain favicons and expandable reference list.
+---
+
+import { Preview } from '@/components/mdx/preview';
+import { PropsTable } from '@/components/mdx/PropsTable';
+import { UsageGuide } from '@/components/mdx/UsageGuide';
+import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { SourceLinksDemo } from '@/components/demos/ai-elements/source-links-demo';
+
+<Preview
+  component="source-links"
+  cliCommand="npx shadcn@latest add @shitui/source-links"
+>
+  <div className="w-full flex items-center justify-center p-4">
+    <SourceLinksDemo />
+  </div>
+</Preview>
+
+<UsageGuide
+  steps={[
+    {
+      title: 'Import the component',
+      code: `import { Sources, SourcesTrigger, SourcesContent, Source } from '@/components/shitui/SourceLinks';`,
+    },
+    {
+      title: 'Quick Start',
+      description: 'Collapsible cited-sources bar with stacked domain favicons and expandable reference list.',
+      code: `<Sources defaultOpen>
+  <SourcesTrigger count={2} previewUrls={['https://nextjs.org', 'https://react.dev']} />
+  <SourcesContent>
+    <Source href="https://nextjs.org" title="Next.js Docs" index={0} />
+    <Source href="https://react.dev" title="React Docs" index={1} />
+  </SourcesContent>
+</Sources>`,
+    },
+  ]}
+/>
+
+<FeaturesList
+  features={[
+    {
+      title: 'Stacked Favicon Previews',
+      description: 'SourcesTrigger displays up to 3 overlapping domain icons alongside source count.',
+    },
+    {
+      title: 'AI SDK Deduplication',
+      description: 'Includes dedupeSourceUrls helper for cleaning streamed source-url parts.',
+    },
+    {
+      title: 'Domain Labels & Fallback',
+      description: 'Optional showDomain prop and automatic hostname fallback when title is omitted.',
+    }
+  ]}
+/>
+
+<PropsTable
+  props={[
+    {
+      name: 'children',
+      type: 'React.ReactNode',
+      default: 'required',
+      description: 'Configures the children prop.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the open prop.',
+    },
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultOpen prop.',
+    },
+    {
+      name: 'onOpenChange',
+      type: '(open: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onOpenChange prop.',
+    },
+    {
+      name: 'isExpanded',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the isExpanded prop.',
+    },
+    {
+      name: 'defaultExpanded',
+      type: 'boolean',
+      default: 'undefined',
+      description: 'Configures the defaultExpanded prop.',
+    },
+    {
+      name: 'onExpandedChange',
+      type: '(expanded: boolean) => void',
+      default: 'undefined',
+      description: 'Configures the onExpandedChange prop.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      default: 'undefined',
+      description: 'Configures the className prop.',
+    }
+  ]}
+/>
