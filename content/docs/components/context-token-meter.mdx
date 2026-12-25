@@ -4,11 +4,11 @@ category: AI Elements
 description: Interactive context window usage meter with segmented category breakdown and hover card.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ContextTokenMeterDemo } from '@/components/demos/ai-elements/context-token-meter-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ContextTokenMeterDemo } from '@/app/demos/ai-elements/context-token-meter-demo';
 
 <Preview
   component="context-token-meter"
@@ -23,7 +23,7 @@ import { ContextTokenMeterDemo } from '@/components/demos/ai-elements/context-to
   steps={[
     {
       title: 'Import the component',
-      code: `import { Context, ContextTrigger, ContextContent, ContextContentHeader, ContextContentBody, ContextInputUsage, ContextOutputUsage } from '@/components/shitui/ContextTokenMeter';`,
+      code: `import { Context, ContextTrigger, ContextContent, ContextContentHeader, ContextContentBody, ContextInputUsage, ContextOutputUsage } from '@/components/ui/context-token-meter';`,
     },
     {
       title: 'Quick Start',

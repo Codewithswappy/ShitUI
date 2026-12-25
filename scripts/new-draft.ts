@@ -21,16 +21,16 @@ const title = name
   .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
   .join(' ');
 
-const draftsDir = path.join(process.cwd(), 'components/lab/drafts');
+const draftsDir = path.join(process.cwd(), 'app/(pages)/lab/drafts');
 const targetFile = path.join(draftsDir, `${pascalName}.tsx`);
-const registryFile = path.join(process.cwd(), 'components/lab/registry.ts');
+const registryFile = path.join(process.cwd(), 'app/(pages)/lab/registry.ts');
 
 if (!fs.existsSync(draftsDir)) {
   fs.mkdirSync(draftsDir, { recursive: true });
 }
 
 if (fs.existsSync(targetFile)) {
-  console.log(`⚠️ Draft already exists: components/lab/drafts/${pascalName}.tsx`);
+  console.log(`⚠️ Draft already exists: app/(pages)/lab/drafts/${pascalName}.tsx`);
   process.exit(0);
 }
 
@@ -66,7 +66,7 @@ export function ${pascalName}({ className, ...props }: ${pascalName}Props) {
           ${title}
         </h4>
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
-          Prototype created in /lab. Edit in components/lab/drafts/${pascalName}.tsx
+          Prototype created in /lab. Edit in app/(pages)/lab/drafts/${pascalName}.tsx
         </p>
       </div>
     </motion.div>
@@ -77,7 +77,7 @@ export default ${pascalName};
 `;
 
 fs.writeFileSync(targetFile, template, 'utf-8');
-console.log(`✅ Created draft: components/lab/drafts/${pascalName}.tsx`);
+console.log(`✅ Created draft: app/(pages)/lab/drafts/${pascalName}.tsx`);
 
 // Update registry.ts if file exists
 if (fs.existsSync(registryFile)) {
@@ -99,9 +99,9 @@ if (fs.existsSync(registryFile)) {
     tags: ['motion', '${category}'],
   },\n];`;
 
-  content = content.replace(/\n\];/, `,\n${draftEntry}`);
+  content = content.replace(/,?\r?\n\];/, `,\n${draftEntry}`);
   fs.writeFileSync(registryFile, content, 'utf-8');
-  console.log(`✅ Registered in: components/lab/registry.ts`);
+  console.log(`✅ Registered in: app/(pages)/lab/registry.ts`);
 }
 
 console.log(`\n🚀 Open http://localhost:3000/lab to test your new component!`);

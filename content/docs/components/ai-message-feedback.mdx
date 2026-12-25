@@ -4,11 +4,11 @@ category: Components
 description: Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { AiMessageFeedbackDemo } from '@/components/demos/ai-message-feedback-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { AiMessageFeedbackDemo } from '@/app/demos/ai-message-feedback-demo';
 
 <Preview component="ai-message-feedback" cliCommand="npx shadcn@latest add @shitui/ai-message-feedback">
   <AiMessageFeedbackDemo />
@@ -18,7 +18,7 @@ import { AiMessageFeedbackDemo } from '@/components/demos/ai-message-feedback-de
   steps={[
     {
       title: 'Import the component',
-      code: `import { AIMessageFeedback } from '@/components/shitui/AiMessageFeedback';`,
+      code: `import { AIMessageFeedback } from '@/components/ui/ai-message-feedback';`,
     },
     {
       title: 'Quick Start',

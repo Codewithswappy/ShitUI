@@ -4,11 +4,11 @@ category: Text Animation
 description: A smoky text animation with blur and spring effects that creates an ethereal appearance.
 ---
 
-import { VaporSmokeText } from '@/components/shitui/VaporSmokeText';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { VaporSmokeText } from '@/components/ui/text/vapor-smoke-text';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="vapor-smokeText" rotate cliCommand="npx shadcn@latest add @shitui/vapor-smoke-text">
   <div className="w-full h-[300px] flex items-center justify-center">
@@ -20,7 +20,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import { VaporSmokeText } from "@/components/shitui/VaporSmokeText";`,
+      code: `import { VaporSmokeText } from "@/components/ui/vapor-smoke-text";`,
     },
     {
       title: 'Use in your application',
@@ -38,7 +38,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
     title: "With Trigger Control",
     code: `"use client";
 import { useState } from 'react';
-import { VaporSmokeText } from "@/components/shitui/VaporSmokeText";
+import { VaporSmokeText } from "@/components/ui/vapor-smoke-text";
 
 export default function ControlledAnimation() {
   const [show, setShow] = useState(false);

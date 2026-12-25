@@ -4,11 +4,11 @@ category: AI Elements
 description: Collapsible cited-sources bar with stacked domain favicons and expandable reference list.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { SourceLinksDemo } from '@/components/demos/ai-elements/source-links-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { SourceLinksDemo } from '@/app/demos/ai-elements/source-links-demo';
 
 <Preview
   component="source-links"
@@ -23,7 +23,7 @@ import { SourceLinksDemo } from '@/components/demos/ai-elements/source-links-dem
   steps={[
     {
       title: 'Import the component',
-      code: `import { Sources, SourcesTrigger, SourcesContent, Source } from '@/components/shitui/SourceLinks';`,
+      code: `import { Sources, SourcesTrigger, SourcesContent, Source } from '@/components/ui/source-links';`,
     },
     {
       title: 'Quick Start',

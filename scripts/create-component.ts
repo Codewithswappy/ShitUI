@@ -1,4 +1,6 @@
 // scripts/create-component.ts
+import { componentSection } from './component-section';
+import { pascalToKebab } from '../lib/component-paths';
 import fs from 'fs';
 import path from 'path';
 import readline from 'readline';
@@ -20,7 +22,7 @@ async function main() {
     process.exit(1);
   }
 
-  const category = await question('Category (e.g., buttons, cards, text-animation): ');
+  const category = await question('Category (Components, AI Elements, Blocks, Text, 3D, Backgrounds): ');
   if (!category) {
     console.log('❌ Category is required.');
     process.exit(1);
@@ -41,16 +43,14 @@ async function main() {
     })
     .join('');
 
-  // Define paths matching current ShitUI structure:
-  // Component source lives at components/shitui/<PascalName>/<PascalName>.tsx
-  const compDir = path.join(process.cwd(), 'components/shitui', componentPascalName);
+  const section = componentSection(category);
+  const compDir = path.join(process.cwd(), 'components/ui', section.folder);
   const compFile = path.join(compDir, `${componentPascalName}.tsx`);
-  const compIndexFile = path.join(compDir, 'index.ts');
-  const compBridgeFile = path.join(process.cwd(), 'components/shitui', `${componentPascalName}.tsx`);
+  const slug = pascalToKebab(componentPascalName);
 
   // Target docs directory - all components live in content/docs/components
   const docsDir = path.join(process.cwd(), 'content/docs/components');
-  const docsFile = path.join(docsDir, `${name}.mdx`);
+  const docsFile = path.join(docsDir, `${slug}.mdx`);
 
   if (!fs.existsSync(compDir)) fs.mkdirSync(compDir, { recursive: true });
   if (!fs.existsSync(docsDir)) fs.mkdirSync(docsDir, { recursive: true });
@@ -78,30 +78,19 @@ export function ${componentPascalName}({ className, children, ...props }: ${comp
 export default ${componentPascalName};
 `;
 
-  // 2. Component Folder index.ts
-  const indexTemplate = `export * from './${componentPascalName}';
-export { default } from './${componentPascalName}';
-`;
-
-  // 3. Compatibility Root Bridge
-  const bridgeTemplate = `export { default } from './${componentPascalName}/index';
-export * from './${componentPascalName}/index';
-`;
-
-  // 4. Docs MDX Template using <Preview component="...">
   const docsTemplate = `---
 title: ${title}
-category: ${category.trim()}
+category: ${section.title}
 description: A new component for ShitUI
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { ${componentPascalName} } from '@/components/shitui/${componentPascalName}';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import { ${componentPascalName} } from '@/components/ui/${section.folder}/${componentPascalName}';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
-<Preview component="${name}" cliCommand="npx shadcn@latest add @shitui/${name}">
+<Preview component="${slug}" cliCommand="npx shadcn@latest add @shitui/${slug}">
   <${componentPascalName} />
 </Preview>
 
@@ -109,7 +98,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   {
     title: "Import the component",
     code: \`'use client';
-import { ${componentPascalName} } from '@/components/shitui/${componentPascalName}';\`
+import { ${componentPascalName} } from '@/components/ui/${slug}';\`
   },
   {
     title: "Render component",
@@ -158,18 +147,6 @@ import { ${componentPascalName} } from '@/components/shitui/${componentPascalNam
   } else {
     fs.writeFileSync(compFile, compTemplate);
     console.log(`✅ Created ${compFile}`);
-  }
-
-  // Write index.ts
-  if (!fs.existsSync(compIndexFile)) {
-    fs.writeFileSync(compIndexFile, indexTemplate);
-    console.log(`✅ Created ${compIndexFile}`);
-  }
-
-  // Write Root Bridge File
-  if (!fs.existsSync(compBridgeFile)) {
-    fs.writeFileSync(compBridgeFile, bridgeTemplate);
-    console.log(`✅ Created ${compBridgeFile}`);
   }
 
   // Write Docs File

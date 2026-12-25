@@ -4,11 +4,11 @@ category: Text Animation
 description: A text component where words are repelled by the cursor and snap back with physics-based animations.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import WordMagnet from '@/components/shitui/WordMagnet';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import WordMagnet from '@/components/ui/text/word-magnet';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="word-magnet" cliCommand="npx shadcn@latest add @shitui/word-magnet">
   <div className="flex h-full w-full items-center justify-center p-8 bg-white dark:bg-black rounded-xl">
@@ -24,7 +24,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import WordMagnet from "@/components/shitui/WordMagnet";`,
+      code: `import WordMagnet from "@/components/ui/word-magnet";`,
     },
     {
       title: 'Use in your application',

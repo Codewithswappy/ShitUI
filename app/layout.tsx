@@ -3,10 +3,10 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { ThemeProvider } from 'next-themes';
-import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import GoogleAnalytics from './GoogleAnalytics';
 import { ViewTransitions } from 'next-view-transitions';
-import { SearchProvider } from '@/components/new-design-components/search-context';
-import { CommandPaletteModal } from '@/components/new-design-components/CommandPaletteModal';
+import { SearchProvider } from '@/app/shared/search-context';
+import { CommandPaletteModal } from '@/app/shared/CommandPaletteModal';
 import { DatabuddyProvider } from '@databuddy/sdk/react';
 
 const geistSans = Geist({
@@ -166,7 +166,7 @@ export default function RootLayout({
                         '@type': 'SearchAction',
                         target: {
                           '@type': 'EntryPoint',
-                          urlTemplate: 'https://shitui.in/docs?search={search_term_string}',
+                          urlTemplate: 'https://shitui.in/components?search={search_term_string}',
                         },
                         'query-input': 'required name=search_term_string',
                       },
@@ -182,7 +182,7 @@ export default function RootLayout({
                     email: 'useshit.ui@gmail.com',
                     logo: {
                       '@type': 'ImageObject',
-                      url: 'https://shitui.in/logo/shitlogo1.svg',
+                      url: 'https://shitui.in/logo/shituilogo.svg',
                       width: 512,
                       height: 512,
                     },
@@ -249,7 +249,7 @@ export default function RootLayout({
                         '@type': 'HowToStep',
                         position: 1,
                         name: 'Run the shadcn CLI command',
-                        text: 'Execute npx shadcn@latest add @shitui/[component-name] or npx shadcn@latest add https://shitui.in/r/[component-name].json in your terminal.',
+                        text: 'Execute npx shadcn@latest add @shitui/[component-name] in your terminal.',
                       },
                       {
                         '@type': 'HowToStep',
@@ -274,35 +274,35 @@ export default function RootLayout({
                         '@type': 'ListItem',
                         position: 1,
                         name: 'Liquid Button',
-                        url: 'https://shitui.in/docs/components/liquid-button',
+                        url: 'https://shitui.in/components/liquid-button',
                         description: 'Gooey liquid dripping hover animation button with SVG filter.',
                       },
                       {
                         '@type': 'ListItem',
                         position: 2,
                         name: 'Liquid Tooltip',
-                        url: 'https://shitui.in/docs/components/liquid-tooltip',
+                        url: 'https://shitui.in/components/liquid-tooltip',
                         description: 'Dynamic cursor-tracking elastic jelly morphing tooltip.',
                       },
                       {
                         '@type': 'ListItem',
                         position: 3,
                         name: 'Animated Tab',
-                        url: 'https://shitui.in/docs/components/animated-tab',
+                        url: 'https://shitui.in/components/animated-tab',
                         description: 'Sliding highlight pill navigation tabs powered by Motion.',
                       },
                       {
                         '@type': 'ListItem',
                         position: 4,
                         name: 'Book 3D',
-                        url: 'https://shitui.in/docs/components/book-3d',
+                        url: 'https://shitui.in/components/book-3d',
                         description: 'Interactive 3D book cover tilt with realistic lighting.',
                       },
                       {
                         '@type': 'ListItem',
                         position: 5,
                         name: 'Vapor Smoke Text',
-                        url: 'https://shitui.in/docs/components/vapor-smokeText',
+                        url: 'https://shitui.in/components/vapor-smokeText',
                         description: 'Ethereal particle vapor text dissipation animation.',
                       },
                     ],
@@ -331,7 +331,7 @@ export default function RootLayout({
                         name: 'How do I install ShitUI components with the CLI?',
                         acceptedAnswer: {
                           '@type': 'Answer',
-                          text: 'Run npx shadcn@latest add @shitui/[component-name] (e.g. npx shadcn@latest add @shitui/liquid-tooltip) or use the direct URL npx shadcn@latest add https://shitui.in/r/[component-name].json.',
+                          text: 'Run npx shadcn@latest add @shitui/[component-name] (e.g. npx shadcn@latest add @shitui/liquid-tooltip).',
                         },
                       },
                       {

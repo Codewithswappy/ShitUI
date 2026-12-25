@@ -4,11 +4,11 @@ category: Components
 description: 6-digit verification code input with sliding magnetic focus ring, left-to-right shimmer verification wave, green confirmation glow, merged Verified state, and error collapse-shake.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { KineticOtpInput } from '@/components/ui/components/kinetic-otp-input';
 
 <Preview component="kinetic-otp-input" cliCommand="npx shadcn@latest add @shitui/kinetic-otp-input">
   <div className="w-full flex items-center justify-center py-6 sm:py-10">
@@ -20,7 +20,7 @@ import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
   steps={[
     {
       title: 'Import the component',
-      code: `import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';`,
+      code: `import { KineticOtpInput } from '@/components/ui/kinetic-otp-input';`,
     },
     {
       title: 'Backend API Verification',
@@ -28,7 +28,7 @@ import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
       code: `'use client';
 
 import { useRouter } from 'next/navigation';
-import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+import { KineticOtpInput } from '@/components/ui/kinetic-otp-input';
 
 export function VerifyEmailCard({ email }: { email: string }) {
   const router = useRouter();
@@ -63,7 +63,7 @@ export function VerifyEmailCard({ email }: { email: string }) {
       title: 'Masked PIN Mode (Controlled)',
       description: 'Customize digit length and enable mask mode for security PIN prompts.',
       code: `import { useState } from 'react';
-import { KineticOtpInput } from '@/components/shitui/KineticOtpInput';
+import { KineticOtpInput } from '@/components/ui/kinetic-otp-input';
 
 export function SecurityPinPrompt() {
   const [pin, setPin] = useState('');

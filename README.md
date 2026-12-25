@@ -53,13 +53,8 @@ Support continuous development and feature your product, tool, or brand directly
 
 ## Quick Start (shadcn CLI)
 
-Install any component directly into your project with the official shadcn CLI:
+The shadcn CLI discovers `@shitui` automatically. Run the command for the component you want.
 
-```bash
-npx shadcn@latest add @shitui/[component-name]
-```
-
-**Examples:**
 ```bash
 npx shadcn@latest add @shitui/liquid-button
 npx shadcn@latest add @shitui/liquid-tooltip

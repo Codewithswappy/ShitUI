@@ -18,30 +18,23 @@ Every component installs as source code you own. Pull it in with one CLI command
 Use the official `shadcn` CLI to pull the component source directly into your codebase with zero setup:
 
 ```bash
-npx shadcn@latest add https://shitui.in/r/liquid-button.json
+npx shadcn@latest add @shitui/liquid-button
 ```
 
 Swap `liquid-button` for any component. On **pnpm**, **bun**, or **yarn**, run:
 
 ```bash
 # pnpm
-pnpm dlx shadcn@latest add https://shitui.in/r/liquid-button.json
+pnpm dlx shadcn@latest add @shitui/liquid-button
 
 # bun
-bunx --bun shadcn@latest add https://shitui.in/r/liquid-button.json
+bunx --bun shadcn@latest add @shitui/liquid-button
 
 # yarn
-yarn dlx shadcn@latest add https://shitui.in/r/liquid-button.json
+yarn dlx shadcn@latest add @shitui/liquid-button
 ```
 
-> **Using the `@shitui` shortcut**: If you prefer the short syntax `npx shadcn@latest add @shitui/liquid-button`, add the registry to your `components.json`:
-> ```json
-> {
->   "registries": {
->     "@shitui": "https://shitui.in/r/{name}.json"
->   }
-> }
-> ```
+The shadcn CLI discovers @shitui automatically. No manual registry entry is required.
 
 </Step>
 
@@ -51,7 +44,7 @@ yarn dlx shadcn@latest add https://shitui.in/r/liquid-button.json
 Render it like any other React component:
 
 ```tsx
-import { LiquidButton } from '@/components/shitui/LiquidButton';
+import LiquidButton from '@/components/ui/liquid-button';
 
 export default function App() {
   return <LiquidButton>Click me</LiquidButton>;
@@ -74,7 +67,7 @@ Browse any component in the catalog. Click the **Code** tab in the preview bar t
 <Step>
 ### 2. Copy the files into your project
 
-Create a new file in your project, for example `components/shitui/LiquidButton.tsx`, and paste the component code.
+Create a new file in your project, for example `components/ui/liquid-button.tsx`, and paste the component code.
 
 </Step>
 

@@ -4,11 +4,11 @@ category: AI Elements
 description: Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { MessageBubbleDemo } from '@/components/demos/ai-elements/message-bubble-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { MessageBubbleDemo } from '@/app/demos/ai-elements/message-bubble-demo';
 
 <Preview
   component="message-bubble"
@@ -23,7 +23,7 @@ import { MessageBubbleDemo } from '@/components/demos/ai-elements/message-bubble
   steps={[
     {
       title: 'Import the component',
-      code: `import { Bubble, BubbleGroup, BubbleContent, BubbleReactions } from '@/components/shitui/MessageBubble';`,
+      code: `import { Bubble, BubbleGroup, BubbleContent, BubbleReactions } from '@/components/ui/message-bubble';`,
     },
     {
       title: 'Quick Start',

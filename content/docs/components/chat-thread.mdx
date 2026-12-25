@@ -4,11 +4,11 @@ category: AI Elements
 description: Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ChatThreadDemo } from '@/components/demos/ai-elements/chat-thread-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ChatThreadDemo } from '@/app/demos/ai-elements/chat-thread-demo';
 
 <Preview
   component="chat-thread"
@@ -23,7 +23,7 @@ import { ChatThreadDemo } from '@/components/demos/ai-elements/chat-thread-demo'
   steps={[
     {
       title: 'Import the component',
-      code: `import { ChatThread, ChatThreadHeader, ChatThreadEmpty } from '@/components/shitui/ChatThread';`,
+      code: `import { ChatThread, ChatThreadHeader, ChatThreadEmpty } from '@/components/ui/chat-thread';`,
     },
     {
       title: 'Quick Start',

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { sidebarData } from '../lib/sidebar-data';
 
 const COMPONENTS_DIR = path.join(process.cwd(), 'content/docs/components');
 const OUTPUT_FILE = path.join(process.cwd(), 'public/llms.txt');
@@ -8,7 +9,7 @@ const OUTPUT_FILE = path.join(process.cwd(), 'public/llms.txt');
 function formatTitle(slug: string) {
   return slug
     .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => (w.toLowerCase() === 'ai' ? 'AI' : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ');
 }
 
@@ -18,69 +19,93 @@ function generateLlmsTxt() {
     .filter((file) => file.endsWith('.mdx'))
     .sort();
 
-  const componentLines = files.map((file) => {
+  const bySlug = new Map<string, { title: string; description: string; line: string }>();
+  for (const file of files) {
     const slug = path.basename(file, '.mdx');
     const raw = fs.readFileSync(path.join(COMPONENTS_DIR, file), 'utf8');
     const { data } = matter(raw);
     const title = (data.title as string) || formatTitle(slug);
     const description = ((data.description as string) || '').replace(/\s+/g, ' ').trim();
-    return `- [${title}](https://shitui.in/docs/components/${slug}): ${description} CLI: \`npx shadcn@latest add @shitui/${slug}\``;
-  });
+    const line = `- [${title}](https://shitui.in/components/${slug}): ${description} Install: \`npx shadcn@latest add @shitui/${slug}\``;
+    bySlug.set(slug, { title, description, line });
+  }
+
+  const usedSlugs = new Set<string>();
+  const categoryBlocks: string[] = [];
+
+  for (const section of sidebarData) {
+    if (section.title === 'Getting Started') continue;
+    const sectionLines: string[] = [];
+    for (const item of section.items) {
+      const slug = item.href.split('/').pop() || '';
+      const entry = bySlug.get(slug);
+      if (entry) {
+        sectionLines.push(entry.line);
+        usedSlugs.add(slug);
+      }
+    }
+    if (sectionLines.length > 0) {
+      categoryBlocks.push(`### ${section.title} (${sectionLines.length})\n\n${sectionLines.join('\n')}`);
+    }
+  }
+
+  const extraLines: string[] = [];
+  for (const [slug, entry] of bySlug.entries()) {
+    if (!usedSlugs.has(slug)) extraLines.push(entry.line);
+  }
+  if (extraLines.length > 0) {
+    categoryBlocks.push(`### More Components (${extraLines.length})\n\n${extraLines.join('\n')}`);
+  }
 
   const content = `# ShitUI
 
-> ShitUI is a free, open-source animated React UI component library built with Tailwind CSS, Motion, TypeScript, and official shadcn CLI registry support. Created by Swapnil Kalambe (@heyyswap), ShitUI provides copy-and-own interactive components, full React/Next.js blocks, and an open hosted MCP server for AI coding assistants.
+> ShitUI is a free, open-source React UI component library built with Tailwind CSS, Motion, and TypeScript. Created by Swapnil Kalambe (@heyyswap), ShitUI includes ${bySlug.size} copy-and-own components, 26 AI Elements for chat and agent interfaces, full shadcn CLI support (@shitui), and an open MCP server for AI coding tools.
 
-## Core Resources
+## Core Links
 
-- [Homepage](https://shitui.in): Explore live interactive component previews and gallery.
-- [Documentation](https://shitui.in/docs): Full installation, CLI, and component API guides.
-- [MCP Server Guide](https://shitui.in/docs/mcp): Connect Cursor, Claude, Codex, Windsurf, and VS Code to ShitUI via MCP.
-- [MCP Endpoint](https://shitui.in/api/mcp): Free hosted Streamable HTTP MCP server (MCP 2025-03-26) with 7 tools, 26 prompts, and component resources. No API key required.
-- [Components Index](https://shitui.in/docs/components/animated-tab): Complete interactive UI component catalog.
-- [Changelog](https://shitui.in/changelog): Release history, updates, and component additions.
-- [shadcn Registry](https://shitui.in/r/[name].json): Direct JSON registry endpoints for CLI installation.
-- [GitHub Repository](https://github.com/Codewithswappy/ShitUI): Open-source repository and issues.
+- [Homepage](https://shitui.in): Live interactive previews and component gallery.
+- [Components Index](https://shitui.in/components/ai-message-feedback): Browse all ${bySlug.size} components by category.
+- [Getting Started](https://shitui.in/introduction): Overview, setup, and design principles.
+- [Installation Guide](https://shitui.in/installation): Step-by-step setup for Next.js, React, Tailwind CSS, and shadcn CLI.
+- [MCP Server Guide](https://shitui.in/mcp): Connect Cursor, Claude, Codex, Windsurf, and VS Code to ShitUI.
+- [Public MCP Endpoint](https://shitui.in/api/mcp): Free Streamable HTTP MCP server with 7 tools, prompts, and resources (no API key needed).
+- [Registry Index](https://shitui.in/r/registry.json): Official shadcn-compatible JSON registry for all ${bySlug.size} components.
+- [Changelog](https://shitui.in/changelog): Latest releases, new components, and updates.
+- [GitHub Repository](https://github.com/Codewithswappy/ShitUI): Source code and issues.
 
-## Components (${componentLines.length} Official Components)
+## Components by Category (${bySlug.size} Total)
 
-${componentLines.join('\n')}
+${categoryBlocks.join('\n\n')}
 
-## Technical Stack & Architecture
+## Technical Stack
 
-- Framework: React 18 / 19, Next.js 14 / 15 / 16 (App Router & Pages Router)
-- Styling: Tailwind CSS (v3 and v4 compatible)
-- Animation: \`motion/react\` / \`framer-motion\`
-- TypeScript: 100% strictly typed
-- Accessibility: WAI-ARIA and WCAG 2.2 AA compliant
-- Distribution: Open-source, copy-and-own via shadcn CLI and hosted MCP server (\`https://shitui.in/api/mcp\`)
+- Framework: React 18 / 19, Next.js 14 / 15 / 16 (App Router)
+- Styling: Tailwind CSS v3 and v4
+- Animation: \`motion/react\` (respects \`prefers-reduced-motion\`)
+- Language: TypeScript
+- Accessibility: Keyboard navigation and WCAG 2.2 AA practices
+- Install CLI: \`npx shadcn@latest add @shitui/<component-name>\`
 
-## Key Questions Answered (AEO)
-
-### Does ShitUI have an MCP server?
-Yes. ShitUI provides a free hosted Streamable HTTP MCP server at \`https://shitui.in/api/mcp\` compatible with Cursor, Claude Code, Windsurf, VS Code, and Antigravity. It exposes tools to recommend component stacks, verify \`package.json\` compatibility, adapt components to custom brand hex colors, and fetch full docs and source code.
-
-### How do I connect ShitUI MCP to Cursor or Claude?
-Add \`"shitui": { "url": "https://shitui.in/api/mcp" }\` inside \`mcpServers\` in your editor's MCP config file (\`.cursor/mcp.json\`, \`.mcp.json\`, or \`mcp_config.json\`), then prompt your AI to install or scaffold any ShitUI component.
+## Quick Answers (AEO)
 
 ### What is ShitUI?
-ShitUI (formerly RareUI) is a free, open-source animated React UI component library created by Swapnil Kalambe (@heyyswap). It provides copy-paste and shadcn-installable interactive components built with Tailwind CSS and Motion.
+ShitUI (formerly RareUI) is a free, open-source React UI component library created by Swapnil Kalambe (@heyyswap). Developers copy components directly into their codebase or install them with the official shadcn CLI.
 
-### Is ShitUI completely free?
-Yes. ShitUI is 100% free for personal, commercial, and enterprise applications under the MIT License.
+### How do I install a ShitUI component?
+Run \`npx shadcn@latest add @shitui/<component-name>\` (for example, \`npx shadcn@latest add @shitui/liquid-button\` or \`npx shadcn@latest add @shitui/chat-thread\`). All required npm and nested UI dependencies are installed automatically.
 
-### Does ShitUI work with the official shadcn CLI?
-Yes. ShitUI uses the official shadcn registry format. Any component can be installed with \`npx shadcn@latest add @shitui/<component-name>\`.
+### What AI components does ShitUI have?
+ShitUI includes 26 AI Elements for building AI chat and coding agent apps: Chat Thread, Chat Message, Message Bubble, Message Scroller, Smart Prompt Input, Prompt Suggestions, Model Effort Selector, Reasoning Trace, Chain Of Thought, Activity Trace, Tool Call Inspector, Action Confirmation, Execution Plan, Task Queue, Live Task Row, Subagent Run, Command Terminal, Test Suite Results, Error Stack Trace, File Diff Tree, Conversation Checkpoint, Context Token Meter, Inline Citation, Source Links, Code Block, and Thinking Orb.
 
-### How do I add the Hold to Delete component to my project?
-Run \`npx shadcn@latest add @shitui/hold-to-delete\` (or \`npx shadcn@latest add https://shitui.in/r/hold-to-delete.json\`). It provides a WCAG 2.2 AA press-and-hold action pill with flowing water fill, danger/confirm/neutral variants, custom \`waveColor\`, Spacebar hold, and smooth backward wave reset via \`ref.reset()\`.
+### Does ShitUI have an MCP server?
+Yes. Connect any MCP client to \`https://shitui.in/api/mcp\` (no API key or login required) to search components, inspect source code, check dependencies, and get stack recommendations.
 
-### What happened to RareUI?
-RareUI officially rebranded to ShitUI with a revamped modern website, official shadcn CLI registry support, improved component animations, and updated docs at https://shitui.in.
+### Is ShitUI free for commercial projects?
+Yes. ShitUI is 100% free and open-source under the MIT License for personal, startup, and commercial projects.
 `;
 
   fs.writeFileSync(OUTPUT_FILE, content, 'utf8');
-  console.log(`✅ Generated public/llms.txt with ${componentLines.length} components`);
+  console.log(`✅ Generated public/llms.txt with ${bySlug.size} components`);
 }
 
 generateLlmsTxt();

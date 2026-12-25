@@ -4,11 +4,11 @@ category: AI Elements
 description: Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { PromptSuggestionsDemo } from '@/components/demos/ai-elements/prompt-suggestions-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { PromptSuggestionsDemo } from '@/app/demos/ai-elements/prompt-suggestions-demo';
 
 <Preview
   component="prompt-suggestions"
@@ -23,7 +23,7 @@ import { PromptSuggestionsDemo } from '@/components/demos/ai-elements/prompt-sug
   steps={[
     {
       title: 'Import the component',
-      code: `import { Suggestions, Suggestion } from '@/components/shitui/PromptSuggestions';`,
+      code: `import { Suggestions, Suggestion } from '@/components/ui/prompt-suggestions';`,
     },
     {
       title: 'Quick Start',

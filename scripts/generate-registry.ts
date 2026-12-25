@@ -1,10 +1,12 @@
 import fs from 'fs';
 import path from 'path';
+import { installSource } from '../lib/component-paths';
 
-const componentsDir = path.join(process.cwd(), 'components/shitui');
+const componentsDir = path.join(process.cwd(), 'components/ui');
 const registryDir = path.join(process.cwd(), 'public/r');
 
 interface RegistryComponent {
+  sourceName: string;
   $schema?: string;
   name: string;
   type: string;
@@ -20,30 +22,6 @@ interface RegistryComponent {
     target?: string;
   }>;
 }
-
-const SPECIAL_KEBAB: Record<string, string> = {
-  Book3D: 'book-3d',
-  LiquidWaveLazy: 'liquid-wave-lazy',
-  VaporSmokeText: 'vapor-smoke-text',
-  MagneticScatterText: 'magnetic-scatter-text',
-  ToastTabs: 'toast-tabs',
-  AnimatedTab: 'animated-tab',
-  SoundText: 'sound-text',
-  WordMagnet: 'word-magnet',
-  LiquidButton: 'liquid-button',
-  LiquidTooltip: 'liquid-tooltip',
-  LiquidWave: 'liquid-wave',
-  LoadingSpinner: 'loading-spinner',
-  FloatingNavigation: 'floating-navigation',
-  DynamicIslandNav: 'dynamic-island-nav',
-  InteractiveContactButton: 'interactive-contact-button',
-  PremiumButton: 'premium-button',
-  RetroPixelButton: 'retro-pixel-button',
-  SplitFaq: 'split-faq',
-  AiMessageFeedback: 'ai-message-feedback',
-  InviteField: 'invite-field',
-  KineticOtpInput: 'kinetic-otp-input',
-};
 
 const COMPONENT_TITLES: Record<string, string> = {
   'kinetic-otp-input': 'Kinetic OTP Input',
@@ -95,22 +73,22 @@ const COMPONENT_DESCRIPTIONS: Record<string, string> = {
   'word-magnet': 'Interactive magnetic word clouds that attract toward the cursor.',
 };
 
-// Convert PascalCase to kebab-case
-function pascalToKebab(str: string): string {
-  if (SPECIAL_KEBAB[str]) return SPECIAL_KEBAB[str];
-  return str
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
-    .toLowerCase();
+// Convert kebab-case filename to human-readable title
+function kebabToTitle(kebab: string): string {
+  if (COMPONENT_TITLES[kebab]) return COMPONENT_TITLES[kebab];
+  return kebab
+    .split('-')
+    .filter(Boolean)
+    .map((part) => (part.toLowerCase() === 'ai' ? 'AI' : part.charAt(0).toUpperCase() + part.slice(1)))
+    .join(' ');
 }
 
-// Convert PascalCase to human-readable title
-function pascalToTitle(str: string, kebab: string): string {
-  if (COMPONENT_TITLES[kebab]) return COMPONENT_TITLES[kebab];
-  return str
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2')
-    .trim();
+function kebabToPascal(kebab: string): string {
+  return kebab
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
 }
 
 // Map of packages that need @types/* packages
@@ -124,15 +102,15 @@ const TYPE_PACKAGES_MAP: Record<string, string> = {
 function extractDeps(content: string): { deps: string[]; registryDeps: string[] } {
   const deps = new Set<string>();
   const registryDeps = new Set<string>();
-  const regex = /from\s+['"]([^'"]+)['"]/g;
+  const regex = /(?:from\s+|import\(\s*)['"]([^'"]+)['"]/g;
   let match;
 
   while ((match = regex.exec(content)) !== null) {
     const importPath = match[1];
 
-    if (importPath.startsWith('@/components/shitui/')) {
+    if (importPath.startsWith('@/components/ui/')) {
       const compName = importPath.split('/').pop();
-      if (compName) registryDeps.add(`https://shitui.in/r/${pascalToKebab(compName)}.json`);
+      if (compName) registryDeps.add(`@shitui/${compName}`);
     } else if (!importPath.startsWith('.') && !importPath.startsWith('@/')) {
       let packageName = importPath;
       if (packageName.startsWith('@')) {
@@ -159,129 +137,66 @@ function getDevDeps(deps: string[]): string[] {
   return Array.from(devDeps);
 }
 
-const EXCLUDED_FOLDERS = [
-  'modal',
-  'search-context',
-  '3D elements',
-  'interactive-background',
-  'Sections',
-  'Text Animation',
-];
-
 function generate() {
-  if (!fs.existsSync(registryDir)) {
-    fs.mkdirSync(registryDir, { recursive: true });
-  } else {
-    // Clear out stale .json files in public/r
-    const existing = fs.readdirSync(registryDir);
-    for (const f of existing) {
-      if (f.endsWith('.json')) {
-        fs.unlinkSync(path.join(registryDir, f));
-      }
-    }
-  }
-
   const components: RegistryComponent[] = [];
-  const entries = fs.readdirSync(componentsDir, { withFileTypes: true });
+  const slugs = new Set<string>();
 
-  for (const entry of entries) {
-    if (entry.isDirectory()) {
-      if (EXCLUDED_FOLDERS.includes(entry.name)) continue;
+  // Source categories stay internal. Each registry item installs as a single UI file.
+  for (const category of fs.readdirSync(componentsDir, { withFileTypes: true })) {
+    if (!category.isDirectory()) continue;
+    const dir = path.join(componentsDir, category.name);
+    for (const file of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!file.isFile() || !file.name.endsWith('.tsx') || file.name.endsWith('.test.tsx')) continue;
+      const name = path.basename(file.name, '.tsx');
+      const sourceName = kebabToPascal(name);
+      if (slugs.has(name)) throw new Error('Duplicate component slug: ' + name);
+      slugs.add(name);
 
-      const folderPath = path.join(componentsDir, entry.name);
-      const files = fs.readdirSync(folderPath);
-      const componentFiles: any[] = [];
-      const allDeps = new Set<string>();
-      const allRegistryDeps = new Set<string>();
-
-      for (const file of files) {
-        if (file.endsWith('.test.tsx') || file.endsWith('.test.ts')) continue;
-        if (file.toLowerCase().includes('demo')) continue;
-        if (!file.endsWith('.tsx') && !file.endsWith('.ts')) continue;
-        // Skip index.ts re-export barrel files so users get a clean single component file like other libraries
-        if (file === 'index.ts' || file === 'index.tsx') continue;
-
-        const filePath = path.join(folderPath, file);
-        const rawContent = fs.readFileSync(filePath, 'utf-8');
-        const kebab = pascalToKebab(entry.name);
-
-        const { deps, registryDeps } = extractDeps(rawContent);
-        deps.forEach((d) => allDeps.add(d));
-        registryDeps.forEach((rd) => allRegistryDeps.add(rd));
-
-        // Rewrite internal @/components/shitui/<PascalName> imports to standard @/components/ui/<kebab>
-        // so shadcn CLI automatically maps them to the user's configured aliases.ui directory.
-        const content = rawContent.replace(
-          /from\s+(['"])@\/components\/shitui\/([^'"/]+)\1/g,
-          (_m, quote, compName) => `from ${quote}@/components/ui/${pascalToKebab(compName)}${quote}`
-        );
-
-        // Use standard shadcn "ui/<kebab>.tsx" path so shadcn CLI routes it directly to @/components/ui/<kebab>.tsx
-        componentFiles.push({
-          path: `ui/${kebab}.tsx`,
-          content,
-          type: 'registry:ui',
-        });
-      }
-
-      if (componentFiles.length > 0) {
-        const kebab = pascalToKebab(entry.name);
-        const depsArray = Array.from(allDeps);
-        const devDeps = getDevDeps(depsArray);
-
-        components.push({
-          $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-          name: kebab,
-          type: 'registry:ui',
-          title: pascalToTitle(entry.name, kebab),
-          description: COMPONENT_DESCRIPTIONS[kebab] || `${pascalToTitle(entry.name, kebab)} component for React.`,
-          dependencies: depsArray,
-          devDependencies: devDeps.length > 0 ? devDeps : undefined,
-          registryDependencies: Array.from(allRegistryDeps),
-          files: componentFiles,
-        });
-
-        // Also record folder name on component for alias generation
-        (components[components.length - 1] as any).folderName = entry.name;
-      }
+      const source = fs.readFileSync(path.join(dir, file.name), 'utf8');
+      const { deps, registryDeps } = extractDeps(source);
+      const devDeps = getDevDeps(deps);
+      const title = kebabToTitle(name);
+      components.push({
+        sourceName,
+        $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+        name,
+        type: 'registry:ui',
+        title,
+        description: COMPONENT_DESCRIPTIONS[name] || title + ' component for React.',
+        dependencies: deps,
+        devDependencies: devDeps.length > 0 ? devDeps : undefined,
+        registryDependencies: registryDeps,
+        files: [{ path: `ui/${name}.tsx`, content: installSource(source), type: 'registry:ui' }],
+      });
     }
   }
 
-  // Sort alphabetically by name
+  if (!components.length) throw new Error('No components found in ' + componentsDir);
+  for (const item of components) {
+    for (const url of item.registryDependencies ?? []) {
+      if (!slugs.has(path.basename(url, '.json'))) throw new Error('Missing dependency: ' + url);
+    }
+  }
+
   components.sort((a, b) => a.name.localeCompare(b.name));
-
-  // Write individual component files (both kebab-case and aliases for shadcn & shitui CLI compatibility)
-  components.forEach((comp) => {
-    const folderName = (comp as any).folderName || comp.name;
-    const cleanComp = { ...comp };
-    delete (cleanComp as any).folderName;
-
-    const jsonStr = JSON.stringify(cleanComp, null, 2);
-
-    // 1. Primary kebab-case (shadcn default: e.g. liquid-button.json)
-    fs.writeFileSync(path.join(registryDir, `${comp.name}.json`), jsonStr);
-
-    // 2. Pascal-case alias (e.g. LiquidButton.json, Book3D.json)
-    if (folderName && folderName !== comp.name) {
-      const pascalComp = { ...cleanComp, name: folderName };
-      fs.writeFileSync(path.join(registryDir, `${folderName}.json`), JSON.stringify(pascalComp, null, 2));
+  fs.mkdirSync(registryDir, { recursive: true });
+  const expected = new Set(['registry.json', 'index.json']);
+  for (const { sourceName, ...item } of components) {
+    const json = JSON.stringify(item, null, 2);
+    // Keep existing PascalCase and lowercase aliases for old install URLs.
+    for (const alias of new Set([item.name, sourceName, sourceName.toLowerCase()])) {
+      const file = alias + '.json';
+      expected.add(file);
+      fs.writeFileSync(path.join(registryDir, file), json);
     }
-
-    // 3. Lowercase-flat alias (e.g. book3d.json)
-    const flatLower = folderName.toLowerCase();
-    if (flatLower !== comp.name && flatLower !== folderName) {
-      fs.writeFileSync(path.join(registryDir, `${flatLower}.json`), jsonStr);
-    }
-  });
+  }
 
   // Write official shadcn registry root: public/r/registry.json
   const shadcnRegistry = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'shitui',
     homepage: 'https://shitui.in',
-    items: components.map((c) => {
-      const clean = { ...c };
-      delete (clean as any).folderName;
+    items: components.map((clean) => {
       return {
         name: clean.name,
         type: clean.type,
@@ -310,6 +225,10 @@ function generate() {
       2
     )
   );
+
+  for (const file of fs.readdirSync(registryDir)) {
+    if (file.endsWith('.json') && !expected.has(file)) fs.unlinkSync(path.join(registryDir, file));
+  }
 
   console.log(`✅ Generated shadcn-compatible registry for ${components.length} components`);
 }

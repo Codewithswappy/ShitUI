@@ -4,6 +4,10 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat"],
+  "ratelimits": [
+    { "name": "MCP_CALLS", "namespace_id": "8412701", "simple": { "limit": 60, "period": 60 } },
+    { "name": "MCP_CONNECTIONS", "namespace_id": "8412702", "simple": { "limit": 30, "period": 60 } }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

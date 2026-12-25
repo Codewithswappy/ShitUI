@@ -4,11 +4,11 @@ category: 3D Elements
 description: A 3D interactive book component that rotates on hover.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { Book3D } from '@/components/shitui/Book3D';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import { Book3D } from '@/components/ui/3d/book-3d';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="book-3d" cliCommand="npx shadcn@latest add @shitui/book-3d">
   <div className="flex items-center justify-center p-10">
@@ -20,7 +20,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import { Book3D } from '@/components/shitui/Book3D';`,
+      code: `import { Book3D } from '@/components/ui/book-3d';`,
     },
     {
       title: 'Use in your application',

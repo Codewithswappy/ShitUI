@@ -4,11 +4,11 @@ category: AI Elements
 description: Composable chat message container with role alignment, avatar anchoring, and footer actions.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ChatMessageDemo } from '@/components/demos/ai-elements/chat-message-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ChatMessageDemo } from '@/app/demos/ai-elements/chat-message-demo';
 
 <Preview
   component="chat-message"
@@ -23,7 +23,7 @@ import { ChatMessageDemo } from '@/components/demos/ai-elements/chat-message-dem
   steps={[
     {
       title: 'Import the component',
-      code: `import { Message, MessageAvatar, MessageContent, MessageFooter, MessageActions, MessageCopyButton } from '@/components/shitui/ChatMessage';`,
+      code: `import { Message, MessageAvatar, MessageContent, MessageFooter, MessageActions, MessageCopyButton } from '@/components/ui/chat-message';`,
     },
     {
       title: 'Quick Start',

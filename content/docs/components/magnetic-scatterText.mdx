@@ -4,11 +4,11 @@ category: Text Animation
 description: An interactive text animation that scatters on hover with magnetic spring effects.
 ---
 
-import { MagneticScatterText } from '@/components/shitui/MagneticScatterText';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { MagneticScatterText } from '@/components/ui/text/magnetic-scatter-text';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="magnetic-scatterText" cliCommand="npx shadcn@latest add @shitui/magnetic-scatter-text">
   <div className="w-full h-[300px] flex items-center justify-center">
@@ -20,7 +20,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import { MagneticScatterText } from "@/components/shitui/MagneticScatterText";`,
+      code: `import { MagneticScatterText } from "@/components/ui/magnetic-scatter-text";`,
     },
     {
       title: 'Use in your application',
@@ -38,7 +38,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
     title: "Controlled Animation",
     code: `"use client";
 import { useState } from 'react';
-import { MagneticScatterText } from "@/components/shitui/MagneticScatterText";
+import { MagneticScatterText } from "@/components/ui/magnetic-scatter-text";
 
 export default function ControlledAnimation() {
   const [show, setShow] = useState(false);

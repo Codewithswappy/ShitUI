@@ -129,30 +129,29 @@ npm run build:registry # Generate component registry
 ## 📁 Project Structure
 
 ```
-rareui/
-├── app/                    # Next.js app directory
+shitui/
+├── app/
 │   ├── page.tsx           # Homepage
-│   ├── layout.tsx         # Root layout
-│   └── docs/              # Documentation pages
+│   ├── landing/           # Navigation, footer and gallery
+│   ├── (pages)/           # One folder per supporting page, including sponsors and pricing
+│   ├── shared/            # Reusable UI, icons, effects and search
+│   ├── mdx/               # Reusable MDX components
+│   ├── demos/             # Public component examples
+│   ├── docs/              # Documentation routes and their UI
+│   ├── api/               # API routes
+│   ├── r/                 # Registry routes
+│   └── layout.tsx         # Root layout
 ├── components/
-│   ├── rareui/            # RareUI components ⭐
-│   │   ├── buttons/       # Button components
-│   │   ├── cards/         # Card components
-│   │   └── ...            # Other categories
-│   ├── landing/           # Landing page components
-│   └── ui/                # Base UI components
+│   └── ui/                # One .tsx per component, grouped by docs category
 ├── public/                # Static assets
-├── scripts/               # Build scripts
-└── ...
+└── scripts/               # Build and authoring scripts
 ```
 
-**Key Directories:**
-
-- `components/shitui/` - All public components live here
-- `components/landing/` - Website-specific components
-- `app/docs/` - Documentation pages
+Keep page-specific components and data beside their page. Place reusable site UI in `app/shared/`. Route folders under `app/(pages)/` keep their top-level URLs.
 
 ---
+
+The source folders in `components/ui/` match the sidebar (components, ai-elements, blocks, text, 3d, backgrounds). Registry installs use flat kebab-case filenames under the project’s UI alias, such as `components/ui/my-button.tsx`.
 
 ## 🎨 Component Guidelines
 
@@ -161,7 +160,7 @@ rareui/
 #### 1. File Structure
 
 ```
-components/shitui/buttons/MyButton.tsx
+components/ui/components/MyButton.tsx
 ```
 
 #### 2. Component Template

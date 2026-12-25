@@ -4,11 +4,11 @@ category: AI Elements
 description: Model and reasoning-effort picker with provider icons, capability tags, and keyboard search.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ModelEffortSelectorDemo } from '@/components/demos/ai-elements/model-effort-selector-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ModelEffortSelectorDemo } from '@/app/demos/ai-elements/model-effort-selector-demo';
 
 <Preview
   component="model-effort-selector"
@@ -23,7 +23,7 @@ import { ModelEffortSelectorDemo } from '@/components/demos/ai-elements/model-ef
   steps={[
     {
       title: 'Import the component',
-      code: `import { ModelEffortBar } from '@/components/shitui/ModelEffortSelector';`,
+      code: `import { ModelEffortBar } from '@/components/ui/model-effort-selector';`,
     },
     {
       title: 'Quick Start',

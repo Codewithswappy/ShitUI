@@ -4,11 +4,11 @@ category: Interactive Background
 description: A mesmerizing fluid dynamics background with interactive mouse-driven waves and customizable colors.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import LiquidWave from '@/components/shitui/LiquidWaveLazy';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import LiquidWave from '@/components/ui/backgrounds/liquid-wave-lazy';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="liquid-wave" expand cliCommand="npx shadcn@latest add @shitui/liquid-wave">
   <div className="w-full h-full min-h-[400px] relative">
@@ -21,7 +21,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import LiquidWave from "@/components/shitui/LiquidWave";`,
+      code: `import LiquidWave from "@/components/ui/liquid-wave";`,
     },
     {
       title: 'Use in your application',

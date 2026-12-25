@@ -4,11 +4,11 @@ category: AI Elements
 description: Agent todo queue split into collapsible To do and Completed sections with live shimmer progress.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { TaskQueueDemo } from '@/components/demos/ai-elements/task-queue-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { TaskQueueDemo } from '@/app/demos/ai-elements/task-queue-demo';
 
 <Preview
   component="task-queue"
@@ -23,7 +23,7 @@ import { TaskQueueDemo } from '@/components/demos/ai-elements/task-queue-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { Queue } from '@/components/shitui/TaskQueue';`,
+      code: `import { Queue } from '@/components/ui/task-queue';`,
     },
     {
       title: 'Quick Start',

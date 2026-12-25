@@ -1,9 +1,41 @@
 {
   "versions": [
     {
+      "version": "2.3.0",
+      "date": "Dec 25, 2026",
+      "latest": true,
+      "highlights": ["26 AI Elements", "MCP v2 Upgrade", "kebab-case & Favicons"],
+      "groups": [
+        {
+          "title": "Christmas Special: 26 AI Elements Drop",
+          "entries": [
+            "Shipped 26 AI-native React components for chat apps and AI agents: Chat Thread, Chat Message, Message Bubble, Message Scroller, Smart Prompt Input, Prompt Suggestions, Model Effort Selector, Reasoning Trace, Chain Of Thought, Activity Trace, Tool Call Inspector, Action Confirmation, Execution Plan, Task Queue, Live Task Row, Subagent Run, Command Terminal, Test Suite Results, Error Stack Trace, File Diff Tree, Conversation Checkpoint, Context Token Meter, Inline Citation, Source Links, Code Block, and Thinking Orb.",
+            "Moved Avatar, Dropdown Menu, Marker, and Status Badge into the main Components section as reusable building blocks.",
+            "Added the Special Drop 3-column live showcase in Lab alongside festive Christmas logo and gift drop animations."
+          ]
+        },
+        {
+          "title": "MCP Server v2 & Registry Improvements",
+          "entries": [
+            "Fixed Cloudflare Worker component discovery and added category-aware search, aliases, smarter stack recommendations, and clean AI-ready docs.",
+            "Added origin checks, request size limits, Cloudflare rate limiting, and automated MCP regression tests (npm run test:mcp).",
+            "Standardized all CLI install commands to npx shadcn@latest add @shitui/<component> across docs, copy buttons, and MCP outputs."
+          ]
+        },
+        {
+          "title": "Codebase, SEO & Brand Polish",
+          "entries": [
+            "Renamed all 53 component files to kebab-case, switched to direct file imports (removing barrel index.ts files), and updated Task Queue for wider TypeScript target compatibility.",
+            "Replaced old brand logos with shituilogo.svg and generated crisp, padded favicons (.svg, .ico, .png) that never clip in browser tabs or Google Search.",
+            "Upgraded SEO, AEO, and GEO structured data, accurate sitemap dates, and categorized llms.txt indexing."
+          ]
+        }
+      ]
+    },
+    {
       "version": "2.2.0",
       "date": "Dec 07, 2026",
-      "latest": true,
+      "latest": false,
       "highlights": ["MCP Server", "Hold to Delete", "WCAG 2.2 AA"],
       "groups": [
         {
@@ -23,7 +55,7 @@
         {
           "title": "Documentation & Layout Polish",
           "entries": [
-            "Added dedicated MCP Server documentation (/docs/mcp) and updated llms.txt and sitemap indexing for AI coding assistants.",
+            "Added dedicated MCP Server documentation (/mcp) and updated llms.txt and sitemap indexing for AI coding assistants.",
             "Hid the component details panel on Get Started and guide pages while preserving center layout width and bottom sponsor card visibility."
           ]
         }

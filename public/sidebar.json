@@ -4,20 +4,20 @@
     "items": [
       {
         "title": "Introduction",
-        "href": "/docs/introduction"
+        "href": "/introduction"
       },
       {
         "title": "Installation",
-        "href": "/docs/installation"
+        "href": "/installation"
       },
       {
         "title": "MCP",
-        "href": "/docs/mcp",
+        "href": "/mcp",
         "badge": "New"
       },
       {
         "title": "RareUI is now ShitUI",
-        "href": "/docs/rareui-is-now-shitui"
+        "href": "/rareui-is-now-shitui"
       }
     ]
   },
@@ -26,76 +26,76 @@
     "items": [
       {
         "title": "AI Message Feedback",
-        "href": "/docs/components/ai-message-feedback"
+        "href": "/components/ai-message-feedback"
       },
       {
         "title": "Animated Tab",
-        "href": "/docs/components/animated-tab"
+        "href": "/components/animated-tab"
       },
       {
         "title": "Avatar",
-        "href": "/docs/components/avatar"
+        "href": "/components/avatar"
       },
       {
         "title": "Dropdown Menu",
-        "href": "/docs/components/dropdown-menu"
+        "href": "/components/dropdown-menu"
       },
       {
         "title": "Dynamic Island Navigation",
-        "href": "/docs/components/dynamic-island-nav"
+        "href": "/components/dynamic-island-nav"
       },
       {
         "title": "Floating Navigation",
-        "href": "/docs/components/floating-navigation"
+        "href": "/components/floating-navigation"
       },
       {
         "title": "Hold to Delete",
-        "href": "/docs/components/hold-to-delete",
+        "href": "/components/hold-to-delete",
         "badge": "New"
       },
       {
         "title": "Interactive Contact Button",
-        "href": "/docs/components/interactive-contact-button"
+        "href": "/components/interactive-contact-button"
       },
       {
         "title": "Invite Field & Avatar Stack",
-        "href": "/docs/components/invite-field"
+        "href": "/components/invite-field"
       },
       {
         "title": "Kinetic OTP Input",
-        "href": "/docs/components/kinetic-otp-input"
+        "href": "/components/kinetic-otp-input"
       },
       {
         "title": "Liquid Button",
-        "href": "/docs/components/liquid-button"
+        "href": "/components/liquid-button"
       },
       {
         "title": "Liquid Tooltip",
-        "href": "/docs/components/liquid-tooltip"
+        "href": "/components/liquid-tooltip"
       },
       {
         "title": "Loading Spinner",
-        "href": "/docs/components/loading-spinner"
+        "href": "/components/loading-spinner"
       },
       {
         "title": "Marker",
-        "href": "/docs/components/marker"
+        "href": "/components/marker"
       },
       {
         "title": "Premium Button",
-        "href": "/docs/components/premium-button"
+        "href": "/components/premium-button"
       },
       {
         "title": "Retro Pixel Button",
-        "href": "/docs/components/retro-pixel-button"
+        "href": "/components/retro-pixel-button"
       },
       {
         "title": "Status Badge",
-        "href": "/docs/components/status-badge"
+        "href": "/components/status-badge"
       },
       {
         "title": "Toast Tabs",
-        "href": "/docs/components/toast-tabs"
+        "href": "/components/toast-tabs"
       }
     ]
   },
@@ -104,107 +104,107 @@
     "items": [
       {
         "title": "Action Confirmation",
-        "href": "/docs/components/action-confirmation"
+        "href": "/components/action-confirmation"
       },
       {
         "title": "Activity Trace",
-        "href": "/docs/components/activity-trace"
+        "href": "/components/activity-trace"
       },
       {
         "title": "Chain of Thought",
-        "href": "/docs/components/chain-of-thought"
+        "href": "/components/chain-of-thought"
       },
       {
         "title": "Chat Message",
-        "href": "/docs/components/chat-message"
+        "href": "/components/chat-message"
       },
       {
         "title": "Chat Thread",
-        "href": "/docs/components/chat-thread"
+        "href": "/components/chat-thread"
       },
       {
         "title": "Code Block",
-        "href": "/docs/components/code-block"
+        "href": "/components/code-block"
       },
       {
         "title": "Command Terminal",
-        "href": "/docs/components/command-terminal"
+        "href": "/components/command-terminal"
       },
       {
         "title": "Context Token Meter",
-        "href": "/docs/components/context-token-meter"
+        "href": "/components/context-token-meter"
       },
       {
         "title": "Conversation Checkpoint",
-        "href": "/docs/components/conversation-checkpoint"
+        "href": "/components/conversation-checkpoint"
       },
       {
         "title": "Error Stack Trace",
-        "href": "/docs/components/error-stack-trace"
+        "href": "/components/error-stack-trace"
       },
       {
         "title": "Execution Plan",
-        "href": "/docs/components/execution-plan"
+        "href": "/components/execution-plan"
       },
       {
         "title": "File Diff Tree",
-        "href": "/docs/components/file-diff-tree"
+        "href": "/components/file-diff-tree"
       },
       {
         "title": "Inline Citation",
-        "href": "/docs/components/inline-citation"
+        "href": "/components/inline-citation"
       },
       {
         "title": "Live Task Row",
-        "href": "/docs/components/live-task-row"
+        "href": "/components/live-task-row"
       },
       {
         "title": "Message Bubble",
-        "href": "/docs/components/message-bubble"
+        "href": "/components/message-bubble"
       },
       {
         "title": "Message Scroller",
-        "href": "/docs/components/message-scroller"
+        "href": "/components/message-scroller"
       },
       {
         "title": "Model Effort Selector",
-        "href": "/docs/components/model-effort-selector"
+        "href": "/components/model-effort-selector"
       },
       {
         "title": "Prompt Suggestions",
-        "href": "/docs/components/prompt-suggestions"
+        "href": "/components/prompt-suggestions"
       },
       {
         "title": "Reasoning Trace",
-        "href": "/docs/components/reasoning-trace"
+        "href": "/components/reasoning-trace"
       },
       {
         "title": "Smart Prompt Input",
-        "href": "/docs/components/smart-prompt-input"
+        "href": "/components/smart-prompt-input"
       },
       {
         "title": "Source Links",
-        "href": "/docs/components/source-links"
+        "href": "/components/source-links"
       },
       {
         "title": "Subagent Run",
-        "href": "/docs/components/subagent-run"
+        "href": "/components/subagent-run"
       },
       {
         "title": "Task Queue",
-        "href": "/docs/components/task-queue"
+        "href": "/components/task-queue"
       },
       {
         "title": "Test Suite Results",
-        "href": "/docs/components/test-suite-results"
+        "href": "/components/test-suite-results"
       },
       {
         "title": "Thinking Orb",
-        "href": "/docs/components/thinking-orb"
+        "href": "/components/thinking-orb"
       },
       {
         "title": "Tool Call Inspector",
-        "href": "/docs/components/tool-call-inspector"
+        "href": "/components/tool-call-inspector"
       }
     ]
   },
@@ -213,11 +213,11 @@
     "items": [
       {
         "title": "Chat Onboarding",
-        "href": "/docs/components/chat-onboarding"
+        "href": "/components/chat-onboarding"
       },
       {
         "title": "Split FAQ",
-        "href": "/docs/components/split-faq"
+        "href": "/components/split-faq"
       }
     ]
   },
@@ -226,19 +226,19 @@
     "items": [
       {
         "title": "Magnetic Scatter Text",
-        "href": "/docs/components/magnetic-scatterText"
+        "href": "/components/magnetic-scatterText"
       },
       {
         "title": "Sound Text",
-        "href": "/docs/components/sound-text"
+        "href": "/components/sound-text"
       },
       {
         "title": "Vapor Smoke Text",
-        "href": "/docs/components/vapor-smokeText"
+        "href": "/components/vapor-smokeText"
       },
       {
         "title": "Word Magnet",
-        "href": "/docs/components/word-magnet"
+        "href": "/components/word-magnet"
       }
     ]
   },
@@ -247,7 +247,7 @@
     "items": [
       {
         "title": "Book 3D",
-        "href": "/docs/components/book-3d"
+        "href": "/components/book-3d"
       }
     ]
   },
@@ -256,7 +256,7 @@
     "items": [
       {
         "title": "Liquid Wave",
-        "href": "/docs/components/liquid-wave"
+        "href": "/components/liquid-wave"
       }
     ]
   }

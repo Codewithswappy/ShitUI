@@ -4,11 +4,11 @@ category: AI Elements
 description: Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ErrorStackTraceDemo } from '@/components/demos/ai-elements/error-stack-trace-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ErrorStackTraceDemo } from '@/app/demos/ai-elements/error-stack-trace-demo';
 
 <Preview
   component="error-stack-trace"
@@ -23,7 +23,7 @@ import { ErrorStackTraceDemo } from '@/components/demos/ai-elements/error-stack-
   steps={[
     {
       title: 'Import the component',
-      code: `import { StackTrace } from '@/components/shitui/ErrorStackTrace';`,
+      code: `import { StackTrace } from '@/components/ui/error-stack-trace';`,
     },
     {
       title: 'Quick Start',

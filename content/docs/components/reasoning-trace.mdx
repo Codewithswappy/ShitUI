@@ -4,11 +4,11 @@ category: AI Elements
 description: Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ReasoningTraceDemo } from '@/components/demos/ai-elements/reasoning-trace-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ReasoningTraceDemo } from '@/app/demos/ai-elements/reasoning-trace-demo';
 
 <Preview
   component="reasoning-trace"
@@ -23,7 +23,7 @@ import { ReasoningTraceDemo } from '@/components/demos/ai-elements/reasoning-tra
   steps={[
     {
       title: 'Import the component',
-      code: `import { ReasoningStream, ReasoningTrigger, ReasoningContent } from '@/components/shitui/ReasoningTrace';`,
+      code: `import { ReasoningStream, ReasoningTrigger, ReasoningContent } from '@/components/ui/reasoning-trace';`,
     },
     {
       title: 'Quick Start',

@@ -1,4 +1,6 @@
 // scripts/promote-draft.ts
+import { componentSection } from './component-section';
+import { pascalToKebab } from '../lib/component-paths';
 import fs from 'fs';
 import path from 'path';
 
@@ -35,8 +37,8 @@ let description = `Interactive ${title} component built with Motion and Tailwind
 let tags: string[] = ['React', 'Motion', 'Tailwind', 'Interactive'];
 let category = 'Components';
 
-// 1. Read metadata from components/lab/registry.ts if available
-const registryFile = path.join(process.cwd(), 'components/lab/registry.ts');
+// 1. Read metadata from app/(pages)/lab/registry.ts if available
+const registryFile = path.join(process.cwd(), 'app/(pages)/lab/registry.ts');
 if (fs.existsSync(registryFile)) {
   const regContent = fs.readFileSync(registryFile, 'utf-8');
   // Look for draft object matching id: 'draftId'
@@ -55,18 +57,7 @@ if (fs.existsSync(registryFile)) {
 
     const catMatch = block.match(/category:\s*['"\`]([^'"\`]+)['"\`]/);
     if (catMatch) {
-      const rawCat = catMatch[1].toLowerCase();
-      if (['accordion', 'faq', 'blocks', 'block'].includes(rawCat)) {
-        category = 'Blocks';
-      } else if (rawCat.includes('text')) {
-        category = 'Text';
-      } else if (rawCat.includes('3d')) {
-        category = '3D';
-      } else if (rawCat.includes('background')) {
-        category = 'Backgrounds';
-      } else {
-        category = 'Components';
-      }
+      category = componentSection(catMatch[1]).title;
     }
 
     const tagsMatch = block.match(/tags:\s*\[([^\]]+)\]/);
@@ -80,7 +71,7 @@ if (fs.existsSync(registryFile)) {
   }
 }
 
-const draftsDir = path.join(process.cwd(), 'components/lab/drafts');
+const draftsDir = path.join(process.cwd(), 'app/(pages)/lab/drafts');
 let sourceFile = path.join(draftsDir, `${pascalName}.tsx`);
 
 if (!fs.existsSync(sourceFile)) {
@@ -94,18 +85,18 @@ if (!fs.existsSync(sourceFile)) {
   if (match) {
     sourceFile = path.join(draftsDir, match);
   } else {
-    console.log(`❌ Source draft not found: components/lab/drafts/${pascalName}.tsx`);
+    console.log(`❌ Source draft not found: app/(pages)/lab/drafts/${pascalName}.tsx`);
     process.exit(1);
   }
 }
 
 // 2. Destination directories
-const targetCompDir = path.join(process.cwd(), 'components/shitui', pascalName);
+const { folder } = componentSection(category);
+const slug = pascalToKebab(pascalName);
+const targetCompDir = path.join(process.cwd(), 'components/ui', folder);
 const targetCompFile = path.join(targetCompDir, `${pascalName}.tsx`);
-const targetCompIndex = path.join(targetCompDir, 'index.ts');
-const targetCompBridge = path.join(process.cwd(), 'components/shitui', `${pascalName}.tsx`);
 const docsDir = path.join(process.cwd(), 'content/docs/components');
-const docsFile = path.join(docsDir, `${draftId}.mdx`);
+const docsFile = path.join(docsDir, `${slug}.mdx`);
 
 if (!fs.existsSync(targetCompDir)) {
   fs.mkdirSync(targetCompDir, { recursive: true });
@@ -117,19 +108,7 @@ if (!fs.existsSync(docsDir)) {
 // 3. Copy component source
 fs.copyFileSync(sourceFile, targetCompFile);
 
-// 4. Create index.ts
-const indexContent = `export * from './${pascalName}';
-export { default } from './${pascalName}';
-`;
-fs.writeFileSync(targetCompIndex, indexContent, 'utf-8');
-
-// 5. Create compatibility bridge
-const bridgeContent = `export { default } from './${pascalName}/index';
-export * from './${pascalName}/index';
-`;
-fs.writeFileSync(targetCompBridge, bridgeContent, 'utf-8');
-
-// 6. Create docs template
+// 4. Create docs template
 const docsContent = `---
 title: ${title}
 category: ${category}
@@ -137,13 +116,13 @@ badge: New
 description: ${description}
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ${pascalName} } from '@/components/shitui/${pascalName}';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ${pascalName} } from '@/components/ui/${folder}/${pascalName}';
 
-<Preview component="${draftId}" cliCommand="npx shadcn@latest add @shitui/${draftId}">
+<Preview component="${slug}" cliCommand="npx shadcn@latest add @shitui/${slug}">
   <div className="w-full flex items-center justify-center py-6 sm:py-10">
     <${pascalName} />
   </div>
@@ -153,7 +132,7 @@ import { ${pascalName} } from '@/components/shitui/${pascalName}';
   steps={[
     {
       title: 'Import the component',
-      code: \`import { ${pascalName} } from '@/components/shitui/${pascalName}';\`,
+      code: \`import { ${pascalName} } from '@/components/ui/${slug}';\`,
     },
     {
       title: 'Use in your application',
@@ -198,13 +177,13 @@ if (!fs.existsSync(docsFile)) {
   fs.writeFileSync(docsFile, docsContent, 'utf-8');
 }
 
-// 7. Register in components/new-design-components/component-credits-data.ts
-const creditsFile = path.join(process.cwd(), 'components/new-design-components/component-credits-data.ts');
+// 5. Register in app/docs/component-credits-data.ts
+const creditsFile = path.join(process.cwd(), 'app/docs/component-credits-data.ts');
 if (fs.existsSync(creditsFile)) {
   let creditsContent = fs.readFileSync(creditsFile, 'utf-8');
-  if (!creditsContent.includes(`'${draftId}':`)) {
+  if (!creditsContent.includes(`'${slug}':`)) {
     const formattedTags = JSON.stringify(tags);
-    const newEntry = `  '${draftId}': {
+    const newEntry = `  '${slug}': {
     title: '${title}',
     description:
       '${description.replace(/'/g, "\\'")}',
@@ -212,8 +191,8 @@ if (fs.existsSync(creditsFile)) {
     version: 'v1.0.0',
     lastUpdated: 'Nov 2026',
     related: [
-      { title: 'Liquid Wave', href: '/docs/components/liquid-wave' },
-      { title: 'Animated Tab', href: '/docs/components/animated-tab' },
+      { title: 'Liquid Wave', href: '/components/liquid-wave' },
+      { title: 'Animated Tab', href: '/components/animated-tab' },
     ],
     credit: DEFAULT_CREDIT,
   },
@@ -228,6 +207,6 @@ if (fs.existsSync(creditsFile)) {
 }
 
 console.log(`\n🎉 Successfully promoted "${draftId}" to official ShitUI library!`);
-console.log(`   📁 Component: components/shitui/${pascalName}/`);
-console.log(`   📄 Docs: content/docs/components/${draftId}.mdx`);
+console.log(`   📁 Component: components/ui/${folder}/${pascalName}.tsx`);
+console.log(`   📄 Docs: content/docs/components/${slug}.mdx`);
 console.log(`\nRun "pnpm build:all" to regenerate sidebar and registry entries.`);

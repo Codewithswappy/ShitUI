@@ -13,8 +13,8 @@
     "@types/react"
   ],
   "registryDependencies": [
-    "https://shitui.in/r/thinking-orb.json",
-    "https://shitui.in/r/activity-trace.json"
+    "@shitui/thinking-orb",
+    "@shitui/activity-trace"
   ],
   "files": [
     {

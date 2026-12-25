@@ -4,11 +4,11 @@ category: AI Elements
 description: Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ActionConfirmationDemo } from '@/components/demos/ai-elements/action-confirmation-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ActionConfirmationDemo } from '@/app/demos/ai-elements/action-confirmation-demo';
 
 <Preview
   component="action-confirmation"
@@ -23,7 +23,7 @@ import { ActionConfirmationDemo } from '@/components/demos/ai-elements/action-co
   steps={[
     {
       title: 'Import the component',
-      code: `import { ActionConfirmation } from '@/components/shitui/ActionConfirmation';`,
+      code: `import { ActionConfirmation } from '@/components/ui/action-confirmation';`,
     },
     {
       title: 'Quick Start',

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Home, Search, BookOpen } from 'lucide-react';
 import { Metadata } from 'next';
-import { GoBackButton } from '@/components/new-design-components';
+import { GoBackButton } from '@/app/shared/GoBackButton';
 
 export const metadata: Metadata = {
   title: '404 - Page Not Found | ShitUI',
@@ -43,7 +43,7 @@ export default function NotFound() {
             Go Home
           </Link>
           <Link
-            href="/docs/introduction"
+            href="/introduction"
             className="bg-muted text-foreground hover:bg-muted inline-flex items-center justify-center gap-2 rounded-lg border-[0.5px] border-gray-200 px-6 py-3 font-medium transition-all"
           >
             <BookOpen className="h-4 w-4" />

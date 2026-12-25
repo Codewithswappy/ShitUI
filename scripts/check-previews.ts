@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { SHOWCASE_REGISTRY } from '../components/new-design-components/showcase.config';
+import { SHOWCASE_REGISTRY } from '../app/landing/showcase.config';
 
 interface CheckResult {
   id: string;
@@ -260,7 +260,7 @@ async function main() {
     console.log(`🛠️  --fix enabled: Writing real dimensions back to showcase.config.tsx...`);
     const configPath = path.resolve(
       process.cwd(),
-      'components/new-design-components/showcase.config.tsx'
+      'app/landing/showcase.config.tsx'
     );
     let content = fs.readFileSync(configPath, 'utf8');
 

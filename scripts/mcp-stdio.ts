@@ -1,70 +1,52 @@
-import readline from 'readline';
-import { z } from 'zod';
-import { handleMcpRequest, type JsonRpcRequest } from '../lib/mcp/core';
+import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import { handleMcpRequest } from '../lib/mcp/core';
+import { JsonRpcRequestSchema } from '../lib/mcp/schemas';
+import { err } from '../lib/mcp/rpc';
 
 const MAX_LINE_BYTES = 64 * 1024;
 
-const JsonRpcRequestSchema = z.object({
-  jsonrpc: z.literal('2.0'),
-  id: z.union([z.string(), z.number(), z.null()]).optional(),
-  method: z.string().min(1).max(100),
-  params: z.record(z.string(), z.unknown()).optional(),
-});
-
-const rl = readline.createInterface({
-  input: process.stdin,
-  crlfDelay: Infinity,
-});
-
-function writeJsonRpc(payload: unknown) {
-  process.stdout.write(`${JSON.stringify(payload)}\n`);
+async function reply(payload: unknown) {
+  if (!process.stdout.write(JSON.stringify(payload) + '\n')) await once(process.stdout, 'drain');
 }
 
-rl.on('line', async (line) => {
-  const trimmed = line.trim();
-  if (!trimmed) return;
-
-  if (Buffer.byteLength(trimmed, 'utf-8') > MAX_LINE_BYTES) {
-    writeJsonRpc({
-      jsonrpc: '2.0',
-      id: null,
-      error: { code: -32600, message: 'Message exceeds maximum size limit' },
-    });
-    return;
-  }
-
-  let parsedJson: unknown;
+async function handleLine(line: string) {
+  if (!line.trim()) return;
+  let value: unknown;
   try {
-    parsedJson = JSON.parse(trimmed);
+    value = JSON.parse(line);
   } catch {
-    writeJsonRpc({
-      jsonrpc: '2.0',
-      id: null,
-      error: { code: -32700, message: 'Parse error: invalid JSON' },
-    });
-    return;
+    return reply(err(null, -32700, 'Invalid JSON'));
   }
+  const request = JsonRpcRequestSchema.safeParse(value);
+  if (!request.success) return reply(err(null, -32600, 'Invalid JSON-RPC request'));
+  const result = await handleMcpRequest(request.data);
+  if (result) await reply(result);
+}
 
-  const parsed = JsonRpcRequestSchema.safeParse(parsedJson);
-  if (!parsed.success) {
-    writeJsonRpc({
-      jsonrpc: '2.0',
-      id: null,
-      error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
-    });
-    return;
-  }
-
-  try {
-    const response = await handleMcpRequest(parsed.data as JsonRpcRequest);
-    if (response) {
-      writeJsonRpc(response);
+async function main() {
+  if (!existsSync('public/mcp/catalog.json')) await import('./generate-mcp');
+  // Discard oversized frames as they arrive. Resume at the next newline.
+  let pending = '';
+  let bytes = 0;
+  process.stdin.setEncoding('utf8');
+  for await (const chunk of process.stdin) {
+    const lines = String(chunk).split('\n');
+    for (const [i, part] of lines.entries()) {
+      bytes += Buffer.byteLength(part);
+      if (bytes <= MAX_LINE_BYTES) pending += part;
+      if (i === lines.length - 1) continue;
+      if (bytes > MAX_LINE_BYTES) await reply(err(null, -32600, 'Message too large'));
+      else await handleLine(pending);
+      pending = '';
+      bytes = 0;
     }
-  } catch {
-    writeJsonRpc({
-      jsonrpc: '2.0',
-      id: parsed.data.id ?? null,
-      error: { code: -32603, message: 'Internal error' },
-    });
   }
+  if (bytes > MAX_LINE_BYTES) await reply(err(null, -32600, 'Message too large'));
+  else await handleLine(pending);
+}
+
+main().catch(() => {
+  console.error('Unable to run ShitUI MCP. Check the working directory and generated catalog.');
+  process.exitCode = 1;
 });

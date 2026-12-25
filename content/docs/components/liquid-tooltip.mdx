@@ -3,12 +3,12 @@ title: Liquid Tooltip
 description: A toolip component with a liquid-like spring physics effect that reacts to mouse movement.
 ---
 
-import { LiquidTooltip } from '@/components/shitui/LiquidTooltip';
-import { LiquidTooltipDemo } from '@/components/demos/liquid-tooltip-demo';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { LiquidTooltip } from '@/components/ui/components/liquid-tooltip';
+import { LiquidTooltipDemo } from '@/app/demos/liquid-tooltip-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="liquid-tooltip" cliCommand="npx shadcn@latest add @shitui/liquid-tooltip">
   <LiquidTooltipDemo />
@@ -20,7 +20,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import { LiquidTooltip } from "@/components/shitui/LiquidTooltip";`,
+      code: `import { LiquidTooltip } from "@/components/ui/liquid-tooltip";`,
     },
     {
       title: 'Use in your application',

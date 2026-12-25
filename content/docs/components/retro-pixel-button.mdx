@@ -3,11 +3,11 @@ title: Retro Pixel Button
 description: A retro-styled animated button with a sliding pixel block, smooth transitions, and customizable colors.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import RetroPixelButton from '@/components/shitui/RetroPixelButton';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import RetroPixelButton from '@/components/ui/components/retro-pixel-button';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="retro-pixel-button" cliCommand="npx shadcn@latest add @shitui/retro-pixel-button">
   <RetroPixelButton />
@@ -17,7 +17,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import RetroPixelButton from '@/components/shitui/RetroPixelButton';`,
+      code: `import RetroPixelButton from '@/components/ui/retro-pixel-button';`,
     },
     {
       title: 'Use in your application',

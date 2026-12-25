@@ -4,11 +4,11 @@ category: AI Elements
 description: Streaming shell command trace with live output, exit-code error states, and copyable terminal output.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { CommandTerminalDemo } from '@/components/demos/ai-elements/command-terminal-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { CommandTerminalDemo } from '@/app/demos/ai-elements/command-terminal-demo';
 
 <Preview
   component="command-terminal"
@@ -23,7 +23,7 @@ import { CommandTerminalDemo } from '@/components/demos/ai-elements/command-term
   steps={[
     {
       title: 'Import the component',
-      code: `import { Terminal } from '@/components/shitui/CommandTerminal';`,
+      code: `import { Terminal } from '@/components/ui/command-terminal';`,
     },
     {
       title: 'Quick Start',

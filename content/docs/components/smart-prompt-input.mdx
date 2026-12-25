@@ -4,11 +4,11 @@ category: AI Elements
 description: Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { SmartPromptInputDemo } from '@/components/demos/ai-elements/smart-prompt-input-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { SmartPromptInputDemo } from '@/app/demos/ai-elements/smart-prompt-input-demo';
 
 <Preview
   component="smart-prompt-input"
@@ -23,7 +23,7 @@ import { SmartPromptInputDemo } from '@/components/demos/ai-elements/smart-promp
   steps={[
     {
       title: 'Import the component',
-      code: `import { SmartPromptInput } from '@/components/shitui/SmartPromptInput';`,
+      code: `import { SmartPromptInput } from '@/components/ui/smart-prompt-input';`,
     },
     {
       title: 'Quick Start',

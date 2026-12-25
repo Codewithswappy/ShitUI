@@ -4,18 +4,14 @@ const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    turbopackPluginRuntimeStrategy: 'workerThreads',
-  },
   outputFileTracingRoot: process.cwd(),
   outputFileTracingIncludes: {
     '/api/mcp': [
       './public/r/**/*',
-      './content/docs/components/**/*',
-      './data/changelog.json',
+      './public/mcp/**/*',
     ],
     '/docs/[[...slug]]': [
-      './components/shitui/**/*',
+      './components/ui/**/*',
       './public/r/**/*',
       './content/docs/**/*',
     ],
@@ -104,18 +100,23 @@ const nextConfig = {
     ]
   },
 
-  // Redirects for SEO & Root Docs paths
+  // Redirects for SEO & legacy /docs paths
   async redirects() {
     return [
       {
         source: '/docs',
-        destination: '/docs/introduction',
-        permanent: false,
+        destination: '/introduction',
+        permanent: true,
       },
       {
         source: '/docs/components',
-        destination: '/docs/components/animated-tab',
-        permanent: false,
+        destination: '/components/ai-message-feedback',
+        permanent: true,
+      },
+      {
+        source: '/docs/:path*',
+        destination: '/:path*',
+        permanent: true,
       },
     ];
   },

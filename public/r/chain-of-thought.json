@@ -13,9 +13,9 @@
     "@types/react"
   ],
   "registryDependencies": [
-    "https://shitui.in/r/activity-trace.json",
-    "https://shitui.in/r/status-badge.json",
-    "https://shitui.in/r/thinking-orb.json"
+    "@shitui/activity-trace",
+    "@shitui/status-badge",
+    "@shitui/thinking-orb"
   ],
   "files": [
     {

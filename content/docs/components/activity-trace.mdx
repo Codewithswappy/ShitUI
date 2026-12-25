@@ -4,11 +4,11 @@ category: AI Elements
 description: Collapsible timeline trace for displaying nested agent steps, durations, and streaming status.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ActivityTraceDemo } from '@/components/demos/ai-elements/activity-trace-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ActivityTraceDemo } from '@/app/demos/ai-elements/activity-trace-demo';
 
 <Preview
   component="activity-trace"
@@ -23,7 +23,7 @@ import { ActivityTraceDemo } from '@/components/demos/ai-elements/activity-trace
   steps={[
     {
       title: 'Import the component',
-      code: `import { Trace, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLine, TraceIcon, TraceTitle } from '@/components/shitui/ActivityTrace';`,
+      code: `import { Trace, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLine, TraceIcon, TraceTitle } from '@/components/ui/activity-trace';`,
     },
     {
       title: 'Quick Start',

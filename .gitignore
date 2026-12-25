@@ -48,3 +48,6 @@ next-env.d.ts
 
 # local agent skills
 .agents/
+
+# Generated MCP assets
+/public/mcp/

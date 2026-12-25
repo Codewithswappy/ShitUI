@@ -1,229 +1,189 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
 import {
   getAllMcpPrompts,
   handleMcpRequest,
   MCP_PROTOCOL_VERSION,
   MCP_SERVER_INFO,
   MCP_TOOLS,
-  type JsonRpcRequest,
+  modern,
+  supportedVersions,
   type JsonRpcResponse,
 } from '@/lib/mcp/core';
+import { JsonRpcRequestSchema } from '@/lib/mcp/schemas';
+import { err } from '@/lib/mcp/rpc';
+import { readBody, requestContext, responseHeaders, validateHeaders } from '@/lib/mcp/security';
 
-const MAX_BODY_BYTES = 64 * 1024; // 64 KB cap to prevent memory/DoS abuse
-const MAX_BATCH_SIZE = 10;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 60;
-
-// In-memory sliding window rate limiter per client IP
-const rateLimitMap = new Map<string, number[]>();
-
-function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.headers.get('x-real-ip') || 'anonymous';
+function forbidden() {
+  return new Response(null, {
+    status: 403,
+    headers: { 'Cache-Control': 'no-store', Vary: 'Origin' },
+  });
 }
 
-function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number } {
-  const now = Date.now();
-  const windowStart = now - RATE_LIMIT_WINDOW_MS;
-  const timestamps = (rateLimitMap.get(ip) || []).filter((t) => t > windowStart);
+function rateLimited(headers: Headers) {
+  headers.set('Retry-After', '60');
+  return Response.json(err(null, -32000, 'Too many requests. Retry in 60 seconds.'), {
+    status: 429,
+    headers,
+  });
+}
 
-  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
-    const oldest = timestamps[0];
-    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
-    rateLimitMap.set(ip, timestamps);
-    return { allowed: false, retryAfterSec };
-  }
+export async function OPTIONS(req: Request) {
+  const headers = responseHeaders(req);
+  return headers ? new Response(null, { status: 204, headers }) : forbidden();
+}
 
-  timestamps.push(now);
-  rateLimitMap.set(ip, timestamps);
+function acceptsEventStream(headers: Headers) {
+  const accept = headers.get('accept')?.trim() ?? '';
+  // Codex sends a wildcard for its MCP notification stream. Keep ordinary
+  // wildcard requests (e.g. curl) on the JSON metadata response.
+  if (accept === '*/*' && headers.has('mcp-protocol-version')) return true;
 
-  // Prevent unbounded map growth across many IPs
-  if (rateLimitMap.size > 5000) {
-    for (const [key, times] of rateLimitMap.entries()) {
-      if (times.every((t) => t <= windowStart)) {
-        rateLimitMap.delete(key);
+  return accept
+    .toLowerCase()
+    .split(',')
+    .some((entry) => {
+      const [type, ...params] = entry.split(';');
+      if (type.trim() !== 'text/event-stream') return false;
+      const quality = params.find((param) => /^\s*q\s*=/.test(param));
+      return quality === undefined || Number(quality.split('=')[1]) > 0;
+    });
+}
+
+function openEventStream(signal: AbortSignal, headers: Headers) {
+  // Tool replies travel over POST. SSE comments keep the optional notification
+  // stream open without sending a fake JSON-RPC message to the client.
+  const encoder = new TextEncoder();
+  const heartbeat = encoder.encode(': keep-alive\n\n');
+  let cleanup: () => void;
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      if (signal.aborted) {
+        controller.close();
+        return;
       }
-    }
-  }
 
-  return { allowed: true };
-}
+      // Suggest a 10-second delay if the connection is interrupted.
+      controller.enqueue(encoder.encode(': connected\nretry: 10000\n\n'));
+      const timer = setInterval(() => {
+        if ((controller.desiredSize ?? 0) > 0) controller.enqueue(heartbeat);
+      }, 15_000);
 
-const SECURITY_HEADERS: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id',
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
-  'Referrer-Policy': 'no-referrer',
-  'Cache-Control': 'no-store',
-  'Content-Type': 'application/json; charset=utf-8',
-};
-
-const JsonRpcRequestSchema = z.object({
-  jsonrpc: z.literal('2.0'),
-  id: z.union([z.string(), z.number(), z.null()]).optional(),
-  method: z.string().min(1).max(100),
-  params: z.record(z.string(), z.unknown()).optional(),
-});
-
-export async function OPTIONS() {
-  return new NextResponse(null, { status: 204, headers: SECURITY_HEADERS });
-}
-
-export async function GET() {
-  return NextResponse.json(
-    {
-      server: MCP_SERVER_INFO,
-      protocolVersion: MCP_PROTOCOL_VERSION,
-      transport: 'streamable-http',
-      endpoint: '/api/mcp',
-      tools: MCP_TOOLS.map((t) => ({ name: t.name, description: t.description })),
-      prompts: getAllMcpPrompts().map((p) => ({ name: p.name, description: p.description })),
-      configExample: {
-        mcpServers: {
-          shitui: {
-            url: 'https://shitui.in/api/mcp',
-          },
-        },
-      },
+      const onAbort = () => {
+        cleanup();
+        controller.close();
+      };
+      cleanup = () => {
+        clearInterval(timer);
+        signal.removeEventListener('abort', onAbort);
+      };
+      signal.addEventListener('abort', onAbort, { once: true });
     },
-    { status: 200, headers: SECURITY_HEADERS }
-  );
+    cancel() {
+      cleanup();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      ...Object.fromEntries(headers),
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-store, no-transform',
+      'X-Accel-Buffering': 'no',
+    },
+  });
 }
 
-export async function POST(req: NextRequest) {
-  const ip = getClientIp(req);
-  const rate = checkRateLimit(ip);
-  if (!rate.allowed) {
-    return NextResponse.json(
-      {
-        jsonrpc: '2.0',
-        id: null,
-        error: { code: -32000, message: 'Rate limit exceeded. Please retry shortly.' },
-      },
-      {
-        status: 429,
-        headers: {
-          ...SECURITY_HEADERS,
-          'Retry-After': String(rate.retryAfterSec ?? 60),
-        },
-      }
+export async function GET(req: Request) {
+  const headers = responseHeaders(req);
+  if (!headers) return forbidden();
+  const ctx = requestContext(req);
+  if (!(await ctx.allow())) return rateLimited(headers);
+  const version = req.headers.get('mcp-protocol-version');
+  // Codex can open its notification stream with the legacy header before
+  // initialize completes, even while negotiating 2025-06-18 for POST.
+  const streaming = req.method === 'GET' && acceptsEventStream(req.headers);
+  const legacyStream = streaming && version === '2024-11-05';
+  if (version && !legacyStream && !supportedVersions.includes(version)) {
+    return Response.json(
+      err(null, -32022, 'Unsupported protocol version', {
+        supported: supportedVersions,
+        requested: version,
+      }),
+      { status: 400, headers }
     );
   }
-
-  const contentType = req.headers.get('content-type') || '';
-  if (!contentType.toLowerCase().includes('application/json')) {
-    return NextResponse.json(
-      {
-        jsonrpc: '2.0',
-        id: null,
-        error: { code: -32600, message: 'Unsupported Media Type: expected application/json' },
-      },
-      { status: 415, headers: SECURITY_HEADERS }
-    );
+  if (streaming) {
+    if (version === modern) {
+      headers.set('Allow', 'POST, OPTIONS');
+      return new Response(null, { status: 405, headers });
+    }
+    return openEventStream(req.signal, headers);
   }
-
-  const contentLength = Number(req.headers.get('content-length') || 0);
-  if (contentLength > MAX_BODY_BYTES) {
-    return NextResponse.json(
-      {
-        jsonrpc: '2.0',
-        id: null,
-        error: { code: -32600, message: 'Payload too large' },
-      },
-      { status: 413, headers: SECURITY_HEADERS }
-    );
-  }
-
-  let rawText = '';
   try {
-    rawText = await req.text();
+    return Response.json(
+      {
+        server: MCP_SERVER_INFO,
+        protocolVersion: MCP_PROTOCOL_VERSION,
+        supportedVersions,
+        transport: 'streamable-http',
+        endpoint: '/api/mcp',
+        tools: MCP_TOOLS.map(({ name, description }) => ({ name, description })),
+        prompts: (await getAllMcpPrompts(ctx.catalog)).map(({ name, description }) => ({
+          name,
+          description,
+        })),
+        configExample: { mcpServers: { shitui: { url: 'https://shitui.in/api/mcp' } } },
+      },
+      { headers }
+    );
   } catch {
-    return NextResponse.json(
-      { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Failed to read request body' } },
-      { status: 400, headers: SECURITY_HEADERS }
-    );
+    return Response.json(err(null, -32603, 'ShitUI data unavailable'), { status: 503, headers });
   }
+}
 
-  if (Buffer.byteLength(rawText, 'utf-8') > MAX_BODY_BYTES) {
-    return NextResponse.json(
-      { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Payload too large' } },
-      { status: 413, headers: SECURITY_HEADERS }
-    );
+export async function POST(req: Request) {
+  const headers = responseHeaders(req);
+  if (!headers) return forbidden();
+  const ctx = requestContext(req);
+  if (!(await ctx.allow())) return rateLimited(headers);
+  const fail = (status: number, message: string, code = -32600) =>
+    Response.json(err(null, code, message), { status, headers });
+  if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return fail(415, 'Expected application/json');
   }
-
   let body: unknown;
   try {
-    body = JSON.parse(rawText);
+    const text = await readBody(req);
+    if (text === null) return fail(413, 'Payload too large');
+    body = JSON.parse(text);
   } catch {
-    return NextResponse.json(
-      { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error: invalid JSON' } },
-      { status: 400, headers: SECURITY_HEADERS }
-    );
+    return fail(400, 'Invalid JSON', -32700);
   }
-
-  try {
-    if (Array.isArray(body)) {
-      if (body.length === 0 || body.length > MAX_BATCH_SIZE) {
-        return NextResponse.json(
-          {
-            jsonrpc: '2.0',
-            id: null,
-            error: { code: -32600, message: `Invalid batch size (1-${MAX_BATCH_SIZE})` },
-          },
-          { status: 400, headers: SECURITY_HEADERS }
-        );
-      }
-
-      const responses: JsonRpcResponse[] = [];
-      for (const item of body) {
-        const parsed = JsonRpcRequestSchema.safeParse(item);
-        if (!parsed.success) {
-          responses.push({
-            jsonrpc: '2.0',
-            id: null,
-            error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
-          });
-          continue;
-        }
-        const res = await handleMcpRequest(parsed.data as JsonRpcRequest);
-        if (res) responses.push(res);
-      }
-
-      if (responses.length === 0) {
-        return new NextResponse(null, { status: 202, headers: SECURITY_HEADERS });
-      }
-      return NextResponse.json(responses, { status: 200, headers: SECURITY_HEADERS });
-    }
-
-    const parsed = JsonRpcRequestSchema.safeParse(body);
+  const batch = Array.isArray(body);
+  const messages = Array.isArray(body) ? body : [body];
+  const version = req.headers.get('mcp-protocol-version');
+  if (
+    !messages.length ||
+    messages.length > 10 ||
+    (batch && version && version !== MCP_PROTOCOL_VERSION)
+  ) {
+    return fail(400, 'Expected one request or a legacy batch of up to 10');
+  }
+  const replies: JsonRpcResponse[] = [];
+  for (let i = 0; i < messages.length; i++) {
+    if (i && !(await ctx.allow())) return rateLimited(headers);
+    const parsed = JsonRpcRequestSchema.safeParse(messages[i]);
     if (!parsed.success) {
-      return NextResponse.json(
-        {
-          jsonrpc: '2.0',
-          id: null,
-          error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
-        },
-        { status: 400, headers: SECURITY_HEADERS }
-      );
+      if (!batch) return fail(400, 'Invalid JSON-RPC request');
+      replies.push(err(null, -32600, 'Invalid JSON-RPC request'));
+      continue;
     }
-
-    const res = await handleMcpRequest(parsed.data as JsonRpcRequest);
-    if (!res) {
-      return new NextResponse(null, { status: 202, headers: SECURITY_HEADERS });
-    }
-
-    return NextResponse.json(res, { status: 200, headers: SECURITY_HEADERS });
-  } catch {
-    // Never leak internal paths or stack traces to external clients
-    return NextResponse.json(
-      { jsonrpc: '2.0', id: null, error: { code: -32603, message: 'Internal error' } },
-      { status: 500, headers: SECURITY_HEADERS }
-    );
+    const invalid = validateHeaders(req.headers, parsed.data);
+    if (invalid) return Response.json(invalid, { status: 400, headers });
+    const response = await handleMcpRequest(parsed.data, ctx.catalog);
+    if (response) replies.push(response);
   }
+  if (!replies.length) return new Response(null, { status: 202, headers });
+  const status = version === modern && replies[0].error?.code === -32601 ? 404 : 200;
+  return Response.json(batch ? replies : replies[0], { status, headers });
 }

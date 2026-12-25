@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "Marker",
+  "name": "marker",
   "type": "registry:ui",
   "title": "Marker",
   "description": "Marker component for React.",

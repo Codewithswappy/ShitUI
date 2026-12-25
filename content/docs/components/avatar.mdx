@@ -4,11 +4,11 @@ category: Components
 description: Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { AvatarDemo } from '@/components/demos/avatar-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { AvatarDemo } from '@/app/demos/avatar-demo';
 
 <Preview
   component="avatar"
@@ -23,7 +23,7 @@ import { AvatarDemo } from '@/components/demos/avatar-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/shitui/Avatar';`,
+      code: `import { Avatar, AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount } from '@/components/ui/avatar';`,
     },
     {
       title: 'Quick Start',

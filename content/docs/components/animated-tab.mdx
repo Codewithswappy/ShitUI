@@ -3,11 +3,11 @@ title: Animated Tab
 description: A smooth, animated tab component with glassmorphism design and spring animations.
 ---
 
-import { AnimatedTabsDemo } from '@/components/demos/animated-tabs-demo';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { AnimatedTabsDemo } from '@/app/demos/animated-tabs-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="animated-tab" cliCommand="npx shadcn@latest add @shitui/animated-tab">
   <AnimatedTabsDemo />
@@ -18,7 +18,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
     title: "Import the component",
     code: `'use client';
 import { useState } from 'react';
-import { AnimatedTabs } from '@/components/shitui/AnimatedTabs';`
+import { AnimatedTabs } from '@/components/ui/animated-tab';`
   },
   {
     title: "Define tabs and render",

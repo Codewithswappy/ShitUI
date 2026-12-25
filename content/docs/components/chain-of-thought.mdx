@@ -4,11 +4,11 @@ category: AI Elements
 description: Structured multi-step reasoning chain with collapsible tool badges and search previews.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ChainOfThoughtDemo } from '@/components/demos/ai-elements/chain-of-thought-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ChainOfThoughtDemo } from '@/app/demos/ai-elements/chain-of-thought-demo';
 
 <Preview
   component="chain-of-thought"
@@ -23,7 +23,7 @@ import { ChainOfThoughtDemo } from '@/components/demos/ai-elements/chain-of-thou
   steps={[
     {
       title: 'Import the component',
-      code: `import { ChainOfThought, ChainOfThoughtHeader, ChainOfThoughtContent, ChainOfThoughtStep } from '@/components/shitui/ChainOfThought';`,
+      code: `import { ChainOfThought, ChainOfThoughtHeader, ChainOfThoughtContent, ChainOfThoughtStep } from '@/components/ui/chain-of-thought';`,
     },
     {
       title: 'Quick Start',

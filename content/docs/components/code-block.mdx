@@ -4,11 +4,11 @@ category: AI Elements
 description: Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { CodeBlockDemo } from '@/components/demos/ai-elements/code-block-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { CodeBlockDemo } from '@/app/demos/ai-elements/code-block-demo';
 
 <Preview
   component="code-block"
@@ -23,7 +23,7 @@ import { CodeBlockDemo } from '@/components/demos/ai-elements/code-block-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent } from '@/components/shitui/CodeBlock';`,
+      code: `import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent } from '@/components/ui/code-block';`,
     },
     {
       title: 'Quick Start',

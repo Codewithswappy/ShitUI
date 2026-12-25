@@ -3,11 +3,11 @@ title: Toast Tabs
 description: A unique tab switching component that displays content like a toast message, with an animated avatar switcher.
 ---
 
-import ToastTabs from '@/components/shitui/ToastTabs';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import ToastTabs from '@/components/ui/components/toast-tabs';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="toast-tabs" cliCommand="npx shadcn@latest add @shitui/toast-tabs">
   <div className="w-full flex items-center justify-center py-10">
@@ -19,7 +19,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import ToastTabs from "@/components/shitui/ToastTabs";`,
+      code: `import ToastTabs from "@/components/ui/toast-tabs";`,
     },
     {
       title: 'Use in your application',

@@ -4,11 +4,11 @@ category: AI Elements
 description: Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { LiveTaskRowDemo } from '@/components/demos/ai-elements/live-task-row-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { LiveTaskRowDemo } from '@/app/demos/ai-elements/live-task-row-demo';
 
 <Preview
   component="live-task-row"
@@ -23,7 +23,7 @@ import { LiveTaskRowDemo } from '@/components/demos/ai-elements/live-task-row-de
   steps={[
     {
       title: 'Import the component',
-      code: `import { Task } from '@/components/shitui/LiveTaskRow';`,
+      code: `import { Task } from '@/components/ui/live-task-row';`,
     },
     {
       title: 'Quick Start',

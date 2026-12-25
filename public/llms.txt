@@ -1,101 +1,113 @@
 # ShitUI
 
-> ShitUI is a free, open-source animated React UI component library built with Tailwind CSS, Motion, TypeScript, and official shadcn CLI registry support. Created by Swapnil Kalambe (@heyyswap), ShitUI provides copy-and-own interactive components, full React/Next.js blocks, and an open hosted MCP server for AI coding assistants.
+> ShitUI is a free, open-source React UI component library built with Tailwind CSS, Motion, and TypeScript. Created by Swapnil Kalambe (@heyyswap), ShitUI includes 52 copy-and-own components, 26 AI Elements for chat and agent interfaces, full shadcn CLI support (@shitui), and an open MCP server for AI coding tools.
 
-## Core Resources
+## Core Links
 
-- [Homepage](https://shitui.in): Explore live interactive component previews and gallery.
-- [Documentation](https://shitui.in/docs): Full installation, CLI, and component API guides.
-- [MCP Server Guide](https://shitui.in/docs/mcp): Connect Cursor, Claude, Codex, Windsurf, and VS Code to ShitUI via MCP.
-- [MCP Endpoint](https://shitui.in/api/mcp): Free hosted Streamable HTTP MCP server (MCP 2025-03-26) with 7 tools, 26 prompts, and component resources. No API key required.
-- [Components Index](https://shitui.in/docs/components/animated-tab): Complete interactive UI component catalog.
-- [Changelog](https://shitui.in/changelog): Release history, updates, and component additions.
-- [shadcn Registry](https://shitui.in/r/[name].json): Direct JSON registry endpoints for CLI installation.
-- [GitHub Repository](https://github.com/Codewithswappy/ShitUI): Open-source repository and issues.
+- [Homepage](https://shitui.in): Live interactive previews and component gallery.
+- [Components Index](https://shitui.in/components/ai-message-feedback): Browse all 52 components by category.
+- [Getting Started](https://shitui.in/introduction): Overview, setup, and design principles.
+- [Installation Guide](https://shitui.in/installation): Step-by-step setup for Next.js, React, Tailwind CSS, and shadcn CLI.
+- [MCP Server Guide](https://shitui.in/mcp): Connect Cursor, Claude, Codex, Windsurf, and VS Code to ShitUI.
+- [Public MCP Endpoint](https://shitui.in/api/mcp): Free Streamable HTTP MCP server with 7 tools, prompts, and resources (no API key needed).
+- [Registry Index](https://shitui.in/r/registry.json): Official shadcn-compatible JSON registry for all 52 components.
+- [Changelog](https://shitui.in/changelog): Latest releases, new components, and updates.
+- [GitHub Repository](https://github.com/Codewithswappy/ShitUI): Source code and issues.
 
-## Components (52 Official Components)
+## Components by Category (52 Total)
 
-- [Action Confirmation](https://shitui.in/docs/components/action-confirmation): Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions. CLI: `npx shadcn@latest add @shitui/action-confirmation`
-- [Activity Trace](https://shitui.in/docs/components/activity-trace): Collapsible timeline trace for displaying nested agent steps, durations, and streaming status. CLI: `npx shadcn@latest add @shitui/activity-trace`
-- [AI Message Feedback](https://shitui.in/docs/components/ai-message-feedback): Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer. CLI: `npx shadcn@latest add @shitui/ai-message-feedback`
-- [Animated Tab](https://shitui.in/docs/components/animated-tab): A smooth, animated tab component with glassmorphism design and spring animations. CLI: `npx shadcn@latest add @shitui/animated-tab`
-- [Avatar](https://shitui.in/docs/components/avatar): Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts. CLI: `npx shadcn@latest add @shitui/avatar`
-- [Book 3D](https://shitui.in/docs/components/book-3d): A 3D interactive book component that rotates on hover. CLI: `npx shadcn@latest add @shitui/book-3d`
-- [Chain of Thought](https://shitui.in/docs/components/chain-of-thought): Structured multi-step reasoning chain with collapsible tool badges and search previews. CLI: `npx shadcn@latest add @shitui/chain-of-thought`
-- [Chat Message](https://shitui.in/docs/components/chat-message): Composable chat message container with role alignment, avatar anchoring, and footer actions. CLI: `npx shadcn@latest add @shitui/chat-message`
-- [Chat Onboarding](https://shitui.in/docs/components/chat-onboarding): Fluid onboarding experience that begins with a single input pill and smoothly morphs into an interactive multi-step chat flow. CLI: `npx shadcn@latest add @shitui/chat-onboarding`
-- [Chat Thread](https://shitui.in/docs/components/chat-thread): Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer. CLI: `npx shadcn@latest add @shitui/chat-thread`
-- [Code Block](https://shitui.in/docs/components/code-block): Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy. CLI: `npx shadcn@latest add @shitui/code-block`
-- [Command Terminal](https://shitui.in/docs/components/command-terminal): Streaming shell command trace with live output, exit-code error states, and copyable terminal output. CLI: `npx shadcn@latest add @shitui/command-terminal`
-- [Context Token Meter](https://shitui.in/docs/components/context-token-meter): Interactive context window usage meter with segmented category breakdown and hover card. CLI: `npx shadcn@latest add @shitui/context-token-meter`
-- [Conversation Checkpoint](https://shitui.in/docs/components/conversation-checkpoint): Conversation branch marker allowing users to restore thread state back to an earlier turn. CLI: `npx shadcn@latest add @shitui/conversation-checkpoint`
-- [Dropdown Menu](https://shitui.in/docs/components/dropdown-menu): Accessible floating menu with keyboard navigation, nested submenus, checkboxes, and radio groups. CLI: `npx shadcn@latest add @shitui/dropdown-menu`
-- [Dynamic Island Navigation](https://shitui.in/docs/components/dynamic-island-nav): An iOS-inspired adaptive Dynamic Island navigation bar with fluid physics, scroll morphing, and mobile drawer. CLI: `npx shadcn@latest add @shitui/dynamic-island-nav`
-- [Error Stack Trace](https://shitui.in/docs/components/error-stack-trace): Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering. CLI: `npx shadcn@latest add @shitui/error-stack-trace`
-- [Execution Plan](https://shitui.in/docs/components/execution-plan): Step-by-step agent execution plan with progress counters, live running status, and collapsible details. CLI: `npx shadcn@latest add @shitui/execution-plan`
-- [File Diff Tree](https://shitui.in/docs/components/file-diff-tree): Interactive file-system tree displaying agent-modified, added, and deleted files with diff indicators. CLI: `npx shadcn@latest add @shitui/file-diff-tree`
-- [Floating Navigation](https://shitui.in/docs/components/floating-navigation): A sleek, floating navigation bar with fluid hover effects and animated icons. CLI: `npx shadcn@latest add @shitui/floating-navigation`
-- [Hold to Delete](https://shitui.in/docs/components/hold-to-delete): WCAG 2.2 AA press-and-hold action pill with flowing water fill, SVG ring indicator, danger/confirm/neutral variants, custom wave colors, and smooth recede reset. CLI: `npx shadcn@latest add @shitui/hold-to-delete`
-- [Inline Citation](https://shitui.in/docs/components/inline-citation): Compact inline source badge with multi-slide hover card, domain favicons, and keyboard navigation. CLI: `npx shadcn@latest add @shitui/inline-citation`
-- [Interactive Contact Button](https://shitui.in/docs/components/interactive-contact-button): A tactile floating contact trigger that expands into an interactive profile badge with instant email copy and booking integration. CLI: `npx shadcn@latest add @shitui/interactive-contact-button`
-- [Invite Field & Avatar Stack](https://shitui.in/docs/components/invite-field): Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack. CLI: `npx shadcn@latest add @shitui/invite-field`
-- [Kinetic OTP Input](https://shitui.in/docs/components/kinetic-otp-input): 6-digit verification code input with sliding magnetic focus ring, left-to-right shimmer verification wave, green confirmation glow, merged Verified state, and error collapse-shake. CLI: `npx shadcn@latest add @shitui/kinetic-otp-input`
-- [Liquid Button](https://shitui.in/docs/components/liquid-button): A button with a liquid gooey effect on hover. CLI: `npx shadcn@latest add @shitui/liquid-button`
-- [Liquid Tooltip](https://shitui.in/docs/components/liquid-tooltip): A toolip component with a liquid-like spring physics effect that reacts to mouse movement. CLI: `npx shadcn@latest add @shitui/liquid-tooltip`
-- [Liquid Wave](https://shitui.in/docs/components/liquid-wave): A mesmerizing fluid dynamics background with interactive mouse-driven waves and customizable colors. CLI: `npx shadcn@latest add @shitui/liquid-wave`
-- [Live Task Row](https://shitui.in/docs/components/live-task-row): Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete. CLI: `npx shadcn@latest add @shitui/live-task-row`
-- [Loading Spinner](https://shitui.in/docs/components/loading-spinner): A customizable loading spinner with light and dark mode support and smooth animations. CLI: `npx shadcn@latest add @shitui/loading-spinner`
-- [Magnetic Scatter Text](https://shitui.in/docs/components/magnetic-scatterText): An interactive text animation that scatters on hover with magnetic spring effects. CLI: `npx shadcn@latest add @shitui/magnetic-scatterText`
-- [Marker](https://shitui.in/docs/components/marker): Inline conversation marker supporting default, bordered, labeled separator, shimmer status, and link variants. CLI: `npx shadcn@latest add @shitui/marker`
-- [Message Bubble](https://shitui.in/docs/components/message-bubble): Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps. CLI: `npx shadcn@latest add @shitui/message-bubble`
-- [Message Scroller](https://shitui.in/docs/components/message-scroller): Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill. CLI: `npx shadcn@latest add @shitui/message-scroller`
-- [Model Effort Selector](https://shitui.in/docs/components/model-effort-selector): Model and reasoning-effort picker with provider icons, capability tags, and keyboard search. CLI: `npx shadcn@latest add @shitui/model-effort-selector`
-- [Premium Button](https://shitui.in/docs/components/premium-button): A premium button with a dynamic gradient background and hover effects. CLI: `npx shadcn@latest add @shitui/premium-button`
-- [Prompt Suggestions](https://shitui.in/docs/components/prompt-suggestions): Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling. CLI: `npx shadcn@latest add @shitui/prompt-suggestions`
-- [Reasoning Trace](https://shitui.in/docs/components/reasoning-trace): Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace. CLI: `npx shadcn@latest add @shitui/reasoning-trace`
-- [Retro Pixel Button](https://shitui.in/docs/components/retro-pixel-button): A retro-styled animated button with a sliding pixel block, smooth transitions, and customizable colors. CLI: `npx shadcn@latest add @shitui/retro-pixel-button`
-- [Smart Prompt Input](https://shitui.in/docs/components/smart-prompt-input): Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state. CLI: `npx shadcn@latest add @shitui/smart-prompt-input`
-- [Sound Text](https://shitui.in/docs/components/sound-text): An interactive text animation that plays generated audio frequencies on hover. CLI: `npx shadcn@latest add @shitui/sound-text`
-- [Source Links](https://shitui.in/docs/components/source-links): Collapsible cited-sources bar with stacked domain favicons and expandable reference list. CLI: `npx shadcn@latest add @shitui/source-links`
-- [Split FAQ](https://shitui.in/docs/components/split-faq): Grouped FAQ that splits on click. Open question detaches into its own card while others regroup and merge back. CLI: `npx shadcn@latest add @shitui/split-faq`
-- [Status Badge](https://shitui.in/docs/components/status-badge): Compact semantic status pill for agent states, counts, links, and metadata labels. CLI: `npx shadcn@latest add @shitui/status-badge`
-- [Subagent Run](https://shitui.in/docs/components/subagent-run): Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output. CLI: `npx shadcn@latest add @shitui/subagent-run`
-- [Task Queue](https://shitui.in/docs/components/task-queue): Agent todo queue split into collapsible To do and Completed sections with live shimmer progress. CLI: `npx shadcn@latest add @shitui/task-queue`
-- [Test Suite Results](https://shitui.in/docs/components/test-suite-results): Test runner trace summarizing passed and failed suites with expandable failure stack traces. CLI: `npx shadcn@latest add @shitui/test-suite-results`
-- [Thinking Orb](https://shitui.in/docs/components/thinking-orb): Animated AI presence orb with 9 distinct particle states and optional cursor gravity. CLI: `npx shadcn@latest add @shitui/thinking-orb`
-- [Toast Tabs](https://shitui.in/docs/components/toast-tabs): A unique tab switching component that displays content like a toast message, with an animated avatar switcher. CLI: `npx shadcn@latest add @shitui/toast-tabs`
-- [Tool Call Inspector](https://shitui.in/docs/components/tool-call-inspector): Collapsible tool-call inspector with input/output JSON payloads, approval flow, and error states. CLI: `npx shadcn@latest add @shitui/tool-call-inspector`
-- [Vapor Smoke Text](https://shitui.in/docs/components/vapor-smokeText): A smoky text animation with blur and spring effects that creates an ethereal appearance. CLI: `npx shadcn@latest add @shitui/vapor-smokeText`
-- [Word Magnet](https://shitui.in/docs/components/word-magnet): A text component where words are repelled by the cursor and snap back with physics-based animations. CLI: `npx shadcn@latest add @shitui/word-magnet`
+### Components (18)
 
-## Technical Stack & Architecture
+- [AI Message Feedback](https://shitui.in/components/ai-message-feedback): Compact AI chat message action bar featuring morphing copy, version switcher pagination, thumbs up/down reason sheet, and audio playback equalizer. Install: `npx shadcn@latest add @shitui/ai-message-feedback`
+- [Animated Tab](https://shitui.in/components/animated-tab): A smooth, animated tab component with glassmorphism design and spring animations. Install: `npx shadcn@latest add @shitui/animated-tab`
+- [Avatar](https://shitui.in/components/avatar): Adaptive user and AI assistant avatar with status ring, fallback initials, and avatar group counts. Install: `npx shadcn@latest add @shitui/avatar`
+- [Dropdown Menu](https://shitui.in/components/dropdown-menu): Accessible floating menu with keyboard navigation, nested submenus, checkboxes, and radio groups. Install: `npx shadcn@latest add @shitui/dropdown-menu`
+- [Dynamic Island Navigation](https://shitui.in/components/dynamic-island-nav): An iOS-inspired adaptive Dynamic Island navigation bar with fluid physics, scroll morphing, and mobile drawer. Install: `npx shadcn@latest add @shitui/dynamic-island-nav`
+- [Floating Navigation](https://shitui.in/components/floating-navigation): A sleek, floating navigation bar with fluid hover effects and animated icons. Install: `npx shadcn@latest add @shitui/floating-navigation`
+- [Hold to Delete](https://shitui.in/components/hold-to-delete): WCAG 2.2 AA press-and-hold action pill with flowing water fill, SVG ring indicator, danger/confirm/neutral variants, custom wave colors, and smooth recede reset. Install: `npx shadcn@latest add @shitui/hold-to-delete`
+- [Interactive Contact Button](https://shitui.in/components/interactive-contact-button): A tactile floating contact trigger that expands into an interactive profile badge with instant email copy and booking integration. Install: `npx shadcn@latest add @shitui/interactive-contact-button`
+- [Invite Field & Avatar Stack](https://shitui.in/components/invite-field): Overlapping avatar stack and native SwiftUI-style invite key that fluidly morphs into an email field, launching new teammates physically into the stack. Install: `npx shadcn@latest add @shitui/invite-field`
+- [Kinetic OTP Input](https://shitui.in/components/kinetic-otp-input): 6-digit verification code input with sliding magnetic focus ring, left-to-right shimmer verification wave, green confirmation glow, merged Verified state, and error collapse-shake. Install: `npx shadcn@latest add @shitui/kinetic-otp-input`
+- [Liquid Button](https://shitui.in/components/liquid-button): A button with a liquid gooey effect on hover. Install: `npx shadcn@latest add @shitui/liquid-button`
+- [Liquid Tooltip](https://shitui.in/components/liquid-tooltip): A toolip component with a liquid-like spring physics effect that reacts to mouse movement. Install: `npx shadcn@latest add @shitui/liquid-tooltip`
+- [Loading Spinner](https://shitui.in/components/loading-spinner): A customizable loading spinner with light and dark mode support and smooth animations. Install: `npx shadcn@latest add @shitui/loading-spinner`
+- [Marker](https://shitui.in/components/marker): Inline conversation marker supporting default, bordered, labeled separator, shimmer status, and link variants. Install: `npx shadcn@latest add @shitui/marker`
+- [Premium Button](https://shitui.in/components/premium-button): A premium button with a dynamic gradient background and hover effects. Install: `npx shadcn@latest add @shitui/premium-button`
+- [Retro Pixel Button](https://shitui.in/components/retro-pixel-button): A retro-styled animated button with a sliding pixel block, smooth transitions, and customizable colors. Install: `npx shadcn@latest add @shitui/retro-pixel-button`
+- [Status Badge](https://shitui.in/components/status-badge): Compact semantic status pill for agent states, counts, links, and metadata labels. Install: `npx shadcn@latest add @shitui/status-badge`
+- [Toast Tabs](https://shitui.in/components/toast-tabs): A unique tab switching component that displays content like a toast message, with an animated avatar switcher. Install: `npx shadcn@latest add @shitui/toast-tabs`
 
-- Framework: React 18 / 19, Next.js 14 / 15 / 16 (App Router & Pages Router)
-- Styling: Tailwind CSS (v3 and v4 compatible)
-- Animation: `motion/react` / `framer-motion`
-- TypeScript: 100% strictly typed
-- Accessibility: WAI-ARIA and WCAG 2.2 AA compliant
-- Distribution: Open-source, copy-and-own via shadcn CLI and hosted MCP server (`https://shitui.in/api/mcp`)
+### AI Elements (26)
 
-## Key Questions Answered (AEO)
+- [Action Confirmation](https://shitui.in/components/action-confirmation): Interactive human-in-the-loop approval card for confirming or rejecting sensitive AI tool actions. Install: `npx shadcn@latest add @shitui/action-confirmation`
+- [Activity Trace](https://shitui.in/components/activity-trace): Collapsible timeline trace for displaying nested agent steps, durations, and streaming status. Install: `npx shadcn@latest add @shitui/activity-trace`
+- [Chain of Thought](https://shitui.in/components/chain-of-thought): Structured multi-step reasoning chain with collapsible tool badges and search previews. Install: `npx shadcn@latest add @shitui/chain-of-thought`
+- [Chat Message](https://shitui.in/components/chat-message): Composable chat message container with role alignment, avatar anchoring, and footer actions. Install: `npx shadcn@latest add @shitui/chat-message`
+- [Chat Thread](https://shitui.in/components/chat-thread): Full-height conversational thread layout with header, empty state, auto-scrolling viewport, and composer. Install: `npx shadcn@latest add @shitui/chat-thread`
+- [Code Block](https://shitui.in/components/code-block): Syntax-highlighted code block with diff lines, line numbers, wrap toggle, download, and copy. Install: `npx shadcn@latest add @shitui/code-block`
+- [Command Terminal](https://shitui.in/components/command-terminal): Streaming shell command trace with live output, exit-code error states, and copyable terminal output. Install: `npx shadcn@latest add @shitui/command-terminal`
+- [Context Token Meter](https://shitui.in/components/context-token-meter): Interactive context window usage meter with segmented category breakdown and hover card. Install: `npx shadcn@latest add @shitui/context-token-meter`
+- [Conversation Checkpoint](https://shitui.in/components/conversation-checkpoint): Conversation branch marker allowing users to restore thread state back to an earlier turn. Install: `npx shadcn@latest add @shitui/conversation-checkpoint`
+- [Error Stack Trace](https://shitui.in/components/error-stack-trace): Expandable runtime error card with parsed stack frames, file paths, and internal frame filtering. Install: `npx shadcn@latest add @shitui/error-stack-trace`
+- [Execution Plan](https://shitui.in/components/execution-plan): Step-by-step agent execution plan with progress counters, live running status, and collapsible details. Install: `npx shadcn@latest add @shitui/execution-plan`
+- [File Diff Tree](https://shitui.in/components/file-diff-tree): Interactive file-system tree displaying agent-modified, added, and deleted files with diff indicators. Install: `npx shadcn@latest add @shitui/file-diff-tree`
+- [Inline Citation](https://shitui.in/components/inline-citation): Compact inline source badge with multi-slide hover card, domain favicons, and keyboard navigation. Install: `npx shadcn@latest add @shitui/inline-citation`
+- [Live Task Row](https://shitui.in/components/live-task-row): Streaming agent task row with sequential step progression, file pills, and smooth collapse-on-complete. Install: `npx shadcn@latest add @shitui/live-task-row`
+- [Message Bubble](https://shitui.in/components/message-bubble): Clean message bubble with sender/receiver alignment, grouping, reactions, and timestamps. Install: `npx shadcn@latest add @shitui/message-bubble`
+- [Message Scroller](https://shitui.in/components/message-scroller): Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill. Install: `npx shadcn@latest add @shitui/message-scroller`
+- [Model Effort Selector](https://shitui.in/components/model-effort-selector): Model and reasoning-effort picker with provider icons, capability tags, and keyboard search. Install: `npx shadcn@latest add @shitui/model-effort-selector`
+- [Prompt Suggestions](https://shitui.in/components/prompt-suggestions): Clickable starter prompt chips and compact follow-up suggestions with horizontal edge-fade scrolling. Install: `npx shadcn@latest add @shitui/prompt-suggestions`
+- [Reasoning Trace](https://shitui.in/components/reasoning-trace): Collapsible AI thinking block with live word streaming, duration timer, and step-by-step trace. Install: `npx shadcn@latest add @shitui/reasoning-trace`
+- [Smart Prompt Input](https://shitui.in/components/smart-prompt-input): Auto-resizing AI prompt composer with slash commands, @mentions, horizontal attachments, and stop state. Install: `npx shadcn@latest add @shitui/smart-prompt-input`
+- [Source Links](https://shitui.in/components/source-links): Collapsible cited-sources bar with stacked domain favicons and expandable reference list. Install: `npx shadcn@latest add @shitui/source-links`
+- [Subagent Run](https://shitui.in/components/subagent-run): Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output. Install: `npx shadcn@latest add @shitui/subagent-run`
+- [Task Queue](https://shitui.in/components/task-queue): Agent todo queue split into collapsible To do and Completed sections with live shimmer progress. Install: `npx shadcn@latest add @shitui/task-queue`
+- [Test Suite Results](https://shitui.in/components/test-suite-results): Test runner trace summarizing passed and failed suites with expandable failure stack traces. Install: `npx shadcn@latest add @shitui/test-suite-results`
+- [Thinking Orb](https://shitui.in/components/thinking-orb): Animated AI presence orb with 9 distinct particle states and optional cursor gravity. Install: `npx shadcn@latest add @shitui/thinking-orb`
+- [Tool Call Inspector](https://shitui.in/components/tool-call-inspector): Collapsible tool-call inspector with input/output JSON payloads, approval flow, and error states. Install: `npx shadcn@latest add @shitui/tool-call-inspector`
 
-### Does ShitUI have an MCP server?
-Yes. ShitUI provides a free hosted Streamable HTTP MCP server at `https://shitui.in/api/mcp` compatible with Cursor, Claude Code, Windsurf, VS Code, and Antigravity. It exposes tools to recommend component stacks, verify `package.json` compatibility, adapt components to custom brand hex colors, and fetch full docs and source code.
+### Blocks (2)
 
-### How do I connect ShitUI MCP to Cursor or Claude?
-Add `"shitui": { "url": "https://shitui.in/api/mcp" }` inside `mcpServers` in your editor's MCP config file (`.cursor/mcp.json`, `.mcp.json`, or `mcp_config.json`), then prompt your AI to install or scaffold any ShitUI component.
+- [Chat Onboarding](https://shitui.in/components/chat-onboarding): Fluid onboarding experience that begins with a single input pill and smoothly morphs into an interactive multi-step chat flow. Install: `npx shadcn@latest add @shitui/chat-onboarding`
+- [Split FAQ](https://shitui.in/components/split-faq): Grouped FAQ that splits on click. Open question detaches into its own card while others regroup and merge back. Install: `npx shadcn@latest add @shitui/split-faq`
+
+### Text (4)
+
+- [Magnetic Scatter Text](https://shitui.in/components/magnetic-scatterText): An interactive text animation that scatters on hover with magnetic spring effects. Install: `npx shadcn@latest add @shitui/magnetic-scatterText`
+- [Sound Text](https://shitui.in/components/sound-text): An interactive text animation that plays generated audio frequencies on hover. Install: `npx shadcn@latest add @shitui/sound-text`
+- [Vapor Smoke Text](https://shitui.in/components/vapor-smokeText): A smoky text animation with blur and spring effects that creates an ethereal appearance. Install: `npx shadcn@latest add @shitui/vapor-smokeText`
+- [Word Magnet](https://shitui.in/components/word-magnet): A text component where words are repelled by the cursor and snap back with physics-based animations. Install: `npx shadcn@latest add @shitui/word-magnet`
+
+### 3D (1)
+
+- [Book 3D](https://shitui.in/components/book-3d): A 3D interactive book component that rotates on hover. Install: `npx shadcn@latest add @shitui/book-3d`
+
+### Backgrounds (1)
+
+- [Liquid Wave](https://shitui.in/components/liquid-wave): A mesmerizing fluid dynamics background with interactive mouse-driven waves and customizable colors. Install: `npx shadcn@latest add @shitui/liquid-wave`
+
+## Technical Stack
+
+- Framework: React 18 / 19, Next.js 14 / 15 / 16 (App Router)
+- Styling: Tailwind CSS v3 and v4
+- Animation: `motion/react` (respects `prefers-reduced-motion`)
+- Language: TypeScript
+- Accessibility: Keyboard navigation and WCAG 2.2 AA practices
+- Install CLI: `npx shadcn@latest add @shitui/<component-name>`
+
+## Quick Answers (AEO)
 
 ### What is ShitUI?
-ShitUI (formerly RareUI) is a free, open-source animated React UI component library created by Swapnil Kalambe (@heyyswap). It provides copy-paste and shadcn-installable interactive components built with Tailwind CSS and Motion.
+ShitUI (formerly RareUI) is a free, open-source React UI component library created by Swapnil Kalambe (@heyyswap). Developers copy components directly into their codebase or install them with the official shadcn CLI.
 
-### Is ShitUI completely free?
-Yes. ShitUI is 100% free for personal, commercial, and enterprise applications under the MIT License.
+### How do I install a ShitUI component?
+Run `npx shadcn@latest add @shitui/<component-name>` (for example, `npx shadcn@latest add @shitui/liquid-button` or `npx shadcn@latest add @shitui/chat-thread`). All required npm and nested UI dependencies are installed automatically.
 
-### Does ShitUI work with the official shadcn CLI?
-Yes. ShitUI uses the official shadcn registry format. Any component can be installed with `npx shadcn@latest add @shitui/<component-name>`.
+### What AI components does ShitUI have?
+ShitUI includes 26 AI Elements for building AI chat and coding agent apps: Chat Thread, Chat Message, Message Bubble, Message Scroller, Smart Prompt Input, Prompt Suggestions, Model Effort Selector, Reasoning Trace, Chain Of Thought, Activity Trace, Tool Call Inspector, Action Confirmation, Execution Plan, Task Queue, Live Task Row, Subagent Run, Command Terminal, Test Suite Results, Error Stack Trace, File Diff Tree, Conversation Checkpoint, Context Token Meter, Inline Citation, Source Links, Code Block, and Thinking Orb.
 
-### How do I add the Hold to Delete component to my project?
-Run `npx shadcn@latest add @shitui/hold-to-delete` (or `npx shadcn@latest add https://shitui.in/r/hold-to-delete.json`). It provides a WCAG 2.2 AA press-and-hold action pill with flowing water fill, danger/confirm/neutral variants, custom `waveColor`, Spacebar hold, and smooth backward wave reset via `ref.reset()`.
+### Does ShitUI have an MCP server?
+Yes. Connect any MCP client to `https://shitui.in/api/mcp` (no API key or login required) to search components, inspect source code, check dependencies, and get stack recommendations.
 
-### What happened to RareUI?
-RareUI officially rebranded to ShitUI with a revamped modern website, official shadcn CLI registry support, improved component animations, and updated docs at https://shitui.in.
+### Is ShitUI free for commercial projects?
+Yes. ShitUI is 100% free and open-source under the MIT License for personal, startup, and commercial projects.

@@ -5,11 +5,11 @@ badge: New
 description: WCAG 2.2 AA press-and-hold action pill with flowing water fill, SVG ring indicator, danger/confirm/neutral variants, custom wave colors, and smooth recede reset.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import HoldToDeleteDemo from '@/components/demos/hold-to-delete-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import HoldToDeleteDemo from '@/app/demos/hold-to-delete-demo';
 
 <Preview component="hold-to-delete" cliCommand="npx shadcn@latest add @shitui/hold-to-delete">
   <HoldToDeleteDemo />
@@ -19,7 +19,7 @@ import HoldToDeleteDemo from '@/components/demos/hold-to-delete-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { HoldToDelete, type HoldToDeleteHandle } from '@/components/shitui/HoldToDelete';`,
+      code: `import { HoldToDelete, type HoldToDeleteHandle } from '@/components/ui/hold-to-delete';`,
     },
     {
       title: 'Destructive delete (default)',

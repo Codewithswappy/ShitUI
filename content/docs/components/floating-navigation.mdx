@@ -3,11 +3,11 @@ title: Floating Navigation
 description: A sleek, floating navigation bar with fluid hover effects and animated icons.
 ---
 
-import FloatingNavigation from '@/components/shitui/FloatingNavigation';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import FloatingNavigation from '@/components/ui/components/floating-navigation';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="floating-navigation" cliCommand="npx shadcn@latest add @shitui/floating-navigation">
   <div className="w-full h-[200px] relative flex items-center justify-center">
@@ -19,7 +19,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import FloatingNavigation from "@/components/shitui/FloatingNavigation";`,
+      code: `import FloatingNavigation from "@/components/ui/floating-navigation";`,
     },
     {
       title: 'Use in your application',

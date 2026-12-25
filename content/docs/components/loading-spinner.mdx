@@ -3,11 +3,11 @@ title: Loading Spinner
 description: A customizable loading spinner with light and dark mode support and smooth animations.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import LoadingSpinner from '@/components/shitui/LoadingSpinner';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import LoadingSpinner from '@/components/ui/components/loading-spinner';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="loading-spinner" cliCommand="npx shadcn@latest add @shitui/loading-spinner">
   <div className="flex h-full w-full min-h-[220px] items-center justify-center p-8">
@@ -21,7 +21,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import LoadingSpinner from "@/components/shitui/LoadingSpinner";`,
+      code: `import LoadingSpinner from "@/components/ui/loading-spinner";`,
     },
     {
       title: 'Use in your application',

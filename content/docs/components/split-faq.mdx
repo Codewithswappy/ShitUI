@@ -4,11 +4,11 @@ category: Blocks
 description: Grouped FAQ that splits on click. Open question detaches into its own card while others regroup and merge back.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { SplitFaq } from '@/components/shitui/SplitFaq';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { SplitFaq } from '@/components/ui/blocks/split-faq';
 
 <Preview component="split-faq" cliCommand="npx shadcn@latest add @shitui/split-faq">
   <div className="w-full flex items-center justify-center py-6 sm:py-10">
@@ -20,7 +20,7 @@ import { SplitFaq } from '@/components/shitui/SplitFaq';
   steps={[
     {
       title: 'Import the component',
-      code: `import { SplitFaq } from '@/components/shitui/SplitFaq';`,
+      code: `import { SplitFaq } from '@/components/ui/split-faq';`,
     },
     {
       title: 'Use in your application',
@@ -36,7 +36,7 @@ import { SplitFaq } from '@/components/shitui/SplitFaq';
     {
       title: 'Custom Questions & Config',
       description: 'Pass your own questions, answers, and duotone icons.',
-      code: `import { SplitFaq, type SplitFaqItem } from '@/components/shitui/SplitFaq';
+      code: `import { SplitFaq, type SplitFaqItem } from '@/components/ui/split-faq';
 
 const customFaq: SplitFaqItem[] = [
   {

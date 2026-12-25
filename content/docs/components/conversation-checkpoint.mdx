@@ -4,11 +4,11 @@ category: AI Elements
 description: Conversation branch marker allowing users to restore thread state back to an earlier turn.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { ConversationCheckpointDemo } from '@/components/demos/ai-elements/conversation-checkpoint-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { ConversationCheckpointDemo } from '@/app/demos/ai-elements/conversation-checkpoint-demo';
 
 <Preview
   component="conversation-checkpoint"
@@ -23,7 +23,7 @@ import { ConversationCheckpointDemo } from '@/components/demos/ai-elements/conve
   steps={[
     {
       title: 'Import the component',
-      code: `import { Checkpoint, restoreMessagesAtCheckpoint } from '@/components/shitui/ConversationCheckpoint';`,
+      code: `import { Checkpoint, restoreMessagesAtCheckpoint } from '@/components/ui/conversation-checkpoint';`,
     },
     {
       title: 'Quick Start',

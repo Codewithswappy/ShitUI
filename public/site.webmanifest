@@ -10,7 +10,7 @@
     "icons": [
         {
             "src": "/favicon.png",
-            "sizes": "48x48",
+            "sizes": "96x96",
             "type": "image/png"
         },
         {

@@ -13,7 +13,7 @@
     "@types/react"
   ],
   "registryDependencies": [
-    "https://shitui.in/r/thinking-orb.json"
+    "@shitui/thinking-orb"
   ],
   "files": [
     {

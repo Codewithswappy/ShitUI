@@ -3,12 +3,12 @@ title: Dynamic Island Navigation
 description: An iOS-inspired adaptive Dynamic Island navigation bar with fluid physics, scroll morphing, and mobile drawer.
 ---
 
-import DynamicIslandNav from '@/components/shitui/DynamicIslandNav';
-import { DynamicIslandNavDemo } from '@/components/demos/dynamic-island-nav-demo';
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import DynamicIslandNav from '@/components/ui/components/dynamic-island-nav';
+import { DynamicIslandNavDemo } from '@/app/demos/dynamic-island-nav-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="dynamic-island-nav" expand cliCommand="npx shadcn@latest add @shitui/dynamic-island-nav">
   <DynamicIslandNavDemo />
@@ -18,7 +18,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import DynamicIslandNav from "@/components/shitui/DynamicIslandNav";`,
+      code: `import DynamicIslandNav from "@/components/ui/dynamic-island-nav";`,
     },
     {
       title: 'Use in your application',

@@ -4,11 +4,11 @@ category: AI Elements
 description: Test runner trace summarizing passed and failed suites with expandable failure stack traces.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { TestSuiteResultsDemo } from '@/components/demos/ai-elements/test-suite-results-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { TestSuiteResultsDemo } from '@/app/demos/ai-elements/test-suite-results-demo';
 
 <Preview
   component="test-suite-results"
@@ -23,7 +23,7 @@ import { TestSuiteResultsDemo } from '@/components/demos/ai-elements/test-suite-
   steps={[
     {
       title: 'Import the component',
-      code: `import { TestResults } from '@/components/shitui/TestSuiteResults';`,
+      code: `import { TestResults } from '@/components/ui/test-suite-results';`,
     },
     {
       title: 'Quick Start',

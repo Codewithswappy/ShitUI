@@ -4,11 +4,11 @@ category: AI Elements
 description: Smart auto-scrolling message viewport with sticky-bottom detection and jump-to-latest pill.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { MessageScrollerDemo } from '@/components/demos/ai-elements/message-scroller-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { MessageScrollerDemo } from '@/app/demos/ai-elements/message-scroller-demo';
 
 <Preview
   component="message-scroller"
@@ -23,7 +23,7 @@ import { MessageScrollerDemo } from '@/components/demos/ai-elements/message-scro
   steps={[
     {
       title: 'Import the component',
-      code: `import { MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton } from '@/components/shitui/MessageScroller';`,
+      code: `import { MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton } from '@/components/ui/message-scroller';`,
     },
     {
       title: 'Quick Start',

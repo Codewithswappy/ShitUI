@@ -12,10 +12,10 @@ const STATIC_SECTIONS = [
   {
     title: 'Getting Started',
     items: [
-      { title: 'Introduction', href: '/docs/introduction' },
-      { title: 'Installation', href: '/docs/installation' },
-      { title: 'MCP', href: '/docs/mcp', badge: 'New' },
-      { title: 'RareUI is now ShitUI', href: '/docs/rareui-is-now-shitui' },
+      { title: 'Introduction', href: '/introduction' },
+      { title: 'Installation', href: '/installation' },
+      { title: 'MCP', href: '/mcp', badge: 'New' },
+      { title: 'RareUI is now ShitUI', href: '/rareui-is-now-shitui' },
     ],
   },
 ];
@@ -67,7 +67,7 @@ async function buildSidebar() {
 
     grouped[category].push({
       title,
-      href: `/docs/components/${fileName}`,
+      href: `/components/${fileName}`,
       ...(badge && { badge }),
     });
   }

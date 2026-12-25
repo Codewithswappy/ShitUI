@@ -3,10 +3,10 @@ title: Premium Button
 description: A premium button with a dynamic gradient background and hover effects.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PremiumButton } from '@/components/shitui/PremiumButton';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
+import { Preview } from '@/app/mdx/preview';
+import { PremiumButton } from '@/components/ui/components/premium-button';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
 
 <Preview component="premium-button" cliCommand="npx shadcn@latest add @shitui/premium-button">
   <PremiumButton />
@@ -16,7 +16,7 @@ import { FeaturesList } from '@/components/mdx/FeaturesList';
   steps={[
     {
       title: 'Import the component',
-      code: `import { PremiumButton } from '@/components/shitui/premium-button';`,
+      code: `import { PremiumButton } from '@/components/ui/premium-button';`,
     },
     {
       title: 'Use in your application',

@@ -13,9 +13,9 @@
     "@types/react"
   ],
   "registryDependencies": [
-    "https://shitui.in/r/message-scroller.json",
-    "https://shitui.in/r/chat-message.json",
-    "https://shitui.in/r/message-bubble.json"
+    "@shitui/message-scroller",
+    "@shitui/chat-message",
+    "@shitui/message-bubble"
   ],
   "files": [
     {

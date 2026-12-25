@@ -4,10 +4,10 @@ category: Blocks
 description: Fluid onboarding experience that begins with a single input pill and smoothly morphs into an interactive multi-step chat flow.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { ChatOnboardingDemo } from '@/components/demos/chat-onboarding-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { ChatOnboardingDemo } from '@/app/demos/chat-onboarding-demo';
 
 <Preview component="chat-onboarding" cliCommand="npx shadcn@latest add @shitui/chat-onboarding">
   <ChatOnboardingDemo />
@@ -17,7 +17,7 @@ import { ChatOnboardingDemo } from '@/components/demos/chat-onboarding-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { ChatOnboarding } from '@/components/shitui/ChatOnboarding';`,
+      code: `import { ChatOnboarding } from '@/components/ui/chat-onboarding';`,
     },
     {
       title: 'Quick Start',
@@ -39,7 +39,7 @@ import { ChatOnboardingDemo } from '@/components/demos/chat-onboarding-demo';
     {
       title: 'Custom Questions & Types',
       description: 'Pass your own questions with single-select, multi-select, and custom validation.',
-      code: `import { ChatOnboarding, type OnboardingStep } from '@/components/shitui/ChatOnboarding';
+      code: `import { ChatOnboarding, type OnboardingStep } from '@/components/ui/chat-onboarding';
 
 const customSteps: OnboardingStep[] = [
   {

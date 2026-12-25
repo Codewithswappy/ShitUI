@@ -43,7 +43,7 @@ async function generateLatestComponent() {
       const componentSlug = file.replace('.mdx', '');
       components.push({
         name: title,
-        href: `/docs/${dir}/${componentSlug}`,
+        href: `/${dir}/${componentSlug}`,
         dateAdded: stats.mtime.toISOString().split('T')[0],
         modifiedTime: stats.mtimeMs,
         hasNewBadge,

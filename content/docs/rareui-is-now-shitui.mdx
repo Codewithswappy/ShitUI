@@ -34,32 +34,13 @@ Now, every ShitUI component is accessible directly using the **official Shadcn C
 <Step>
 ### Using the `@shitui` Registry Namespace
 
-Configure your `components.json`:
-
-```json title="components.json"
-{
-  "registries": {
-    "@shitui": "https://shitui.in/r/{name}.json"
-  }
-}
-```
-
-Then add any component directly:
+The shadcn CLI finds @shitui automatically.
 
 ```bash
 npx shadcn@latest add @shitui/liquid-button
 ```
 </Step>
 
-<Step>
-### Or Using Direct Registry URL
-
-You can also install any component without touching your config using its direct URL:
-
-```bash
-npx shadcn@latest add https://shitui.in/r/liquid-button.json
-```
-</Step>
 </Steps>
 
 ---
@@ -68,9 +49,8 @@ npx shadcn@latest add https://shitui.in/r/liquid-button.json
 
 If your existing projects still reference `rareui.in`, update them to `shitui.in`:
 
-- **Web Traffic**: Update bookmarks and links from `rareui.in/docs/...` to `shitui.in/docs/...`.
-- **Registry URLs**: Point direct component endpoints to `https://shitui.in/r/...`.
-- **`components.json` Registries**: Replace `"@rareui": "https://rareui.in/r/{name}.json"` with `"@shitui": "https://shitui.in/r/{name}.json"`.
+- **Web Traffic**: Update bookmarks and links from `rareui.in/docs/...` to `shitui.in/...` (for example `/components/...`, `/introduction`, `/installation`).
+- Use `@shitui/<component-name>` for new installations. Remove obsolete `@rareui` entries once you have migrated your commands.
 
 ---
 

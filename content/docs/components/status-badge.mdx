@@ -4,11 +4,11 @@ category: Components
 description: Compact semantic status pill for agent states, counts, links, and metadata labels.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { StatusBadgeDemo } from '@/components/demos/status-badge-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { StatusBadgeDemo } from '@/app/demos/status-badge-demo';
 
 <Preview
   component="status-badge"
@@ -23,7 +23,7 @@ import { StatusBadgeDemo } from '@/components/demos/status-badge-demo';
   steps={[
     {
       title: 'Import the component',
-      code: `import { Badge } from '@/components/shitui/StatusBadge';`,
+      code: `import { Badge } from '@/components/ui/status-badge';`,
     },
     {
       title: 'Quick Start',

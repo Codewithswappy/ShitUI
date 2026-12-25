@@ -4,11 +4,11 @@ category: AI Elements
 description: Nested subagent execution trace displaying delegated task, model pill, tool calls, and final output.
 ---
 
-import { Preview } from '@/components/mdx/preview';
-import { PropsTable } from '@/components/mdx/PropsTable';
-import { UsageGuide } from '@/components/mdx/UsageGuide';
-import { FeaturesList } from '@/components/mdx/FeaturesList';
-import { SubagentRunDemo } from '@/components/demos/ai-elements/subagent-run-demo';
+import { Preview } from '@/app/mdx/preview';
+import { PropsTable } from '@/app/mdx/PropsTable';
+import { UsageGuide } from '@/app/mdx/UsageGuide';
+import { FeaturesList } from '@/app/mdx/FeaturesList';
+import { SubagentRunDemo } from '@/app/demos/ai-elements/subagent-run-demo';
 
 <Preview
   component="subagent-run"
@@ -23,7 +23,7 @@ import { SubagentRunDemo } from '@/components/demos/ai-elements/subagent-run-dem
   steps={[
     {
       title: 'Import the component',
-      code: `import { Subagent } from '@/components/shitui/SubagentRun';`,
+      code: `import { Subagent } from '@/components/ui/subagent-run';`,
     },
     {
       title: 'Quick Start',
